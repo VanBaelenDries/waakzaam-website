@@ -31,6 +31,17 @@ body = re.sub(r'<sc-if value="\{\{ sent \}\}"[^>]*>', '<div id="wl-bedankt" hidd
 body = body.replace('</sc-if>', '</div>')
 # Contact in het menu springt naar de voettekst met het contactadres, tot er een contactpagina is.
 body = body.replace('<footer id="privacy"', '<footer id="contact"')
+# Menu bovenaan: link naar een eigen pagina zodra die goedgekeurd is (tools/paginas.json).
+import json, os
+_klaar = {x['pad'] for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paginas.json'), encoding='utf-8'))['paginas']}
+_menu = {'#hoe': 'hoe-het-werkt', '#formules': 'formules', '#veilig': 'veiligheid', '#vragen': 'vragen'}
+def _nav(m):
+    nav = m.group(0)
+    for anker, pad in _menu.items():
+        if pad in _klaar:
+            nav = nav.replace('href="%s"' % anker, 'href="/%s"' % pad)
+    return nav
+body = re.sub(r'<nav.*?</nav>', _nav, body, count=1, flags=re.S)
 assert '{{' not in body and 'sc-if' not in body, 'template left'
 body = body.replace('href="#privacy">Privacyverklaring', 'href="/privacy">Privacyverklaring').replace('href="#privacy">privacyverklaring', 'href="/privacy">privacyverklaring').replace('href="#privacy">Cookies', 'href="/privacy#cookies">Cookies')
 html = f'''<!doctype html>
