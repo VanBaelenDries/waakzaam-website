@@ -19,7 +19,7 @@ def word_path(x0, base):
 # eerst meten
 _, b, _ = word_path(0, 0)
 base = 36 - (b[1]+b[3])/2   # verticaal centreren op het schild
-d, b, xend = word_path(84, base)
+d, b, xend = word_path(76, base)  # 6 px tussenruimte bij schild van 32 px (zoals de website)
 W = round(b[2] + 2); 
 B="#1B3FA8"; G="#2E9E78"; INK="#121A33"; WIT="#FFFFFF"
 def schild(L=B, R=G, C=WIT):

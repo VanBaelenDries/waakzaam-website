@@ -1,6 +1,6 @@
 # Huisstijl en communicatiestijl van Waakzaam
 
-Versie 1.2, 21 december 2026. Goedgekeurd ontwerp: **logovariant V01**.
+Versie 1.3, 21 december 2026. Goedgekeurd ontwerp: **logovariant V01**.
 
 Visueel overzicht van logo, kleuren en blokken: `voorbeelden.html` (of `voorbeelden.png`). Bestanden om mee te werken: zie hoofdstuk 7.
 
@@ -27,7 +27,7 @@ Het logo bestaat uit een **schild** en het **woordmerk** `waakzaam`.
 
 - **Schild:** twee helften met een smalle verticale spleet ertussen. Linkerhelft Waakzaam-blauw, rechterhelft Waakzaam-groen, met een wit vinkje dat over beide helften loopt. De twee helften staan voor "samen": de klant en Waakzaam, of de senior en de familie.
 - **Woordmerk:** Plus Jakarta Sans, gewicht 800 (ExtraBold), kleine letters, letterafstand −0,03em, kleur Inkt (`#121A33`) op een lichte achtergrond.
-- **Opstelling:** schild links, woordmerk rechts, verticaal gecentreerd. Afstand tussen schild en woord: ongeveer 0,4 keer de hoogte van het woord.
+- **Opstelling:** schild links, woordmerk rechts, verticaal gecentreerd. Afstand tussen schild en woord: 6 px bij een schild van 32 px breed (ongeveer 0,19 keer de schildbreedte). Zichtbaar is dat ongeveer 10 px, omdat het schild zelf al wat witruimte aan de zijkant heeft.
 
 ### Bronbestand van het schild (SVG)
 
