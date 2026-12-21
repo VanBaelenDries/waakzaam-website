@@ -38,17 +38,18 @@
 
 /* Waakzaam componenten (horen bij tokens.css) */
 .wz-bovenkop{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wz-groen-tekst)}
-.wz-h1{margin:0;font-family:var(--wz-font-titel);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.035em}
+.wz-h1{margin:0;font-family:var(--wz-font-titel);font-weight:800;font-size:clamp(36px,4.4vw,52px);line-height:1.05;letter-spacing:-.035em}
 .wz-h1 span{color:var(--wz-blauw)}
-.wz-h2{margin:0;font-family:var(--wz-font-titel);font-weight:800;font-size:clamp(28px,3.4vw,36px);line-height:1.15;letter-spacing:-.025em}
+.wz-h2{margin:0;font-family:var(--wz-font-titel);font-weight:800;font-size:clamp(27px,2.8vw,34px);line-height:1.15;letter-spacing:-.025em}
 .wz-kaart{background:var(--wz-wit);border:1px solid var(--wz-rand);border-radius:var(--wz-hoek-kaart);padding:28px;display:flex;flex-direction:column;gap:12px}
 .wz-kaart.wz-donker{background:var(--wz-inkt);border-color:var(--wz-inkt);color:var(--wz-wit)} .wz-donker .zacht{color:var(--wz-tekst-op-donker)}
 .wz-kaarttitel{font-family:var(--wz-font-titel);font-weight:800;font-size:21px;letter-spacing:-.01em}
 .wz-blok{background:var(--wz-wit);border:1px solid var(--wz-rand);border-radius:var(--wz-hoek-blok);padding:18px 22px}
 details.wz-blok summary{font-weight:700;cursor:pointer} details.wz-blok p{margin:10px 0 0}
-.wz-knop{display:inline-block;background:var(--wz-blauw);color:var(--wz-wit);text-decoration:none;font-weight:600;font-size:18px;padding:15px 24px;border-radius:var(--wz-hoek-knop);box-shadow:var(--wz-schaduw-knop);min-height:48px}
+.wz-knop{display:inline-block;background:var(--wz-blauw);color:var(--wz-wit);text-decoration:none;font-weight:600;font-size:17px;padding:13px 22px;border-radius:var(--wz-hoek-knop);box-shadow:var(--wz-schaduw-knop);min-height:48px}
+@media (max-width:640px){.wz-prijs{font-size:34px}.wz-knop,.wz-knop-2{display:block;text-align:center}}
 .wz-knop:hover{background:var(--wz-blauw-donker);color:var(--wz-wit)}
-.wz-knop-2{display:inline-block;background:var(--wz-wit);color:var(--wz-inkt);text-decoration:none;font-weight:600;font-size:18px;padding:14px 22px;border-radius:var(--wz-hoek-knop);border:1.5px solid var(--wz-rand-knop);min-height:48px}
+.wz-knop-2{display:inline-block;background:var(--wz-wit);color:var(--wz-inkt);text-decoration:none;font-weight:600;font-size:17px;padding:11px 20px;border-radius:var(--wz-hoek-knop);border:1.5px solid var(--wz-rand-knop);min-height:48px}
 .wz-knop:focus-visible,.wz-knop-2:focus-visible,.wz-veld:focus-visible{outline:none;box-shadow:var(--wz-focus)}
 .wz-veld{font:inherit;font-size:18px;padding:13px 14px;border:1.5px solid var(--wz-rand-invoer);border-radius:var(--wz-hoek-veld);background:var(--wz-wit);color:var(--wz-inkt)}
 .wz-label{display:inline-block;font-size:13px;font-weight:600;color:var(--wz-groen-tekst);background:var(--wz-groen-tint);padding:3px 10px;border-radius:var(--wz-hoek-pil)}
@@ -57,6 +58,7 @@ details.wz-blok summary{font-weight:700;cursor:pointer} details.wz-blok p{margin
 .wz-pil i{width:10px;height:10px;border-radius:5px;background:var(--wz-groen);box-shadow:0 0 0 4px var(--wz-groen-tint)}
 .wz-stap{width:44px;height:44px;border-radius:14px;background:var(--wz-blauw);color:var(--wz-wit);font-family:var(--wz-font-titel);font-weight:700;display:flex;align-items:center;justify-content:center}
 .wz-ico-tegel{width:52px;height:52px;border-radius:16px;background:var(--wz-blauw-tint);display:flex;align-items:center;justify-content:center}
+.wz-prijs{font-family:var(--wz-font-titel);font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.1}
 .wz-cijfer{font-family:var(--wz-font-titel);font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1.1;color:var(--wz-blauw)}
 .wz-vinklijst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .wz-vinklijst li{display:flex;gap:12px;align-items:flex-start} .wz-vink{flex:none;margin-top:3px}
@@ -155,8 +157,8 @@ footer{margin-top:56px;border-top:1px solid var(--wz-rand);padding-top:18px}
 
 <h3>Formules en uitleg na een oefening</h3>
 <div class="raster-3">
-  <div class="wz-kaart"><div style="height:26px"></div><div class="wz-kaarttitel">Start</div><span class="zacht">6 maanden</span><div class="wz-cijfer klein-cijfer">[PRIJS]</div><ul class="wz-vinklijst"><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Twee oefeningen per maand</span></li><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eindrapport</span></li></ul></div>
-  <div class="wz-kaart wz-donker"><span class="wz-badge">Aanbevolen</span><div class="wz-kaarttitel">Compleet</div><span class="zacht">12 maanden</span><div class="wz-cijfer klein-cijfer">[PRIJS]</div><ul class="wz-vinklijst"><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen-licht)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ook oefenbrieven in de bus</span></li><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen-licht)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rapport elk kwartaal</span></li></ul></div>
+  <div class="wz-kaart"><div style="height:26px"></div><div class="wz-kaarttitel">Start</div><span class="zacht">6 maanden</span><div class="wz-prijs">[PRIJS]</div><ul class="wz-vinklijst"><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Twee oefeningen per maand</span></li><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eindrapport</span></li></ul></div>
+  <div class="wz-kaart wz-donker"><span class="wz-badge">Aanbevolen</span><div class="wz-kaarttitel">Compleet</div><span class="zacht">12 maanden</span><div class="wz-prijs">[PRIJS]</div><ul class="wz-vinklijst"><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen-licht)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ook oefenbrieven in de bus</span></li><li><svg class="wz-vink" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--wz-groen-licht)"/><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rapport elk kwartaal</span></li></ul></div>
   <div class="wz-kaart wz-uitleg"><div class="uitleg-kop"><svg height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" role="img"><title>Waakzaam</title><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"/><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"/><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <strong>Goed gezien!</strong></div><p class="zacht">Dit was een oefening van Waakzaam. Je herkende het vreemde webadres en het kleine bedrag dat haast moest maken.</p><div><span class="wz-label">vreemd webadres</span> <span class="wz-label">haast</span></div></div>
 </div>

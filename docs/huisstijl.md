@@ -1,6 +1,6 @@
 # Huisstijl en communicatiestijl van Waakzaam
 
-Versie 1.1, 21 december 2026. Goedgekeurd ontwerp: **logovariant V01**.
+Versie 1.2, 21 december 2026. Goedgekeurd ontwerp: **logovariant V01**.
 
 Visueel overzicht van logo, kleuren en blokken: `voorbeelden.html` (of `voorbeelden.png`). Bestanden om mee te werken: zie hoofdstuk 7.
 
@@ -125,11 +125,15 @@ Rood gebruiken we bewust niet als merkkleur. Rood en alarmkleuren horen bij opli
 |---|---|---|
 | Lopende tekst | **18 px** | Regelhoogte 1,6 |
 | Kleinste tekst (bronnen, hints) | 14 tot 16 px | Nooit kleiner dan 14 px |
-| H1 | 40 tot 64 px (schaalt mee) | Gewicht 800, letterafstand −0,035em, regelhoogte 1,05 |
-| H2 | 30 tot 40 px | Gewicht 800, letterafstand −0,025em |
+| H1 startpagina | 36 tot 52 px (`clamp(36px, 4.4vw, 52px)`) | Gewicht 800, letterafstand −0,035em, regelhoogte 1,05 |
+| H1 andere pagina's | 32 tot 44 px (`clamp(32px, 3.8vw, 44px)`) | Idem |
+| H2 | 27 tot 34 px (`clamp(27px, 2.8vw, 34px)`) | Gewicht 800, letterafstand −0,025em |
+| Prijzen | 38 px (gsm 34 px) | Plus Jakarta 800 |
 | H3 / kaarttitel | 20 tot 24 px | Gewicht 800 |
 | Bovenkop (eyebrow) | 14 px | Gewicht 700, HOOFDLETTERS, letterafstand 0,08em, Groen tekst |
-| Knoppen | 17 tot 18 px | Gewicht 600 |
+| Knoppen | 17 px (menuknop en menu 16 px) | Gewicht 600 |
+
+Schermbreedtes: vanaf 1024 px breed (laptop) de volle opmaak; onder 1024 px (tablet) worden 4 kolommen 2; onder 860 px wordt alles één kolom; onder 640 px (gsm) is H1 34 px, H2 27 px en zijn secties 48 × 18 px opgevuld en lopen knoppen over de volle breedte. Lopende tekst blijft overal 18 px.
 
 In print (brieven, folders): lopende tekst minstens **12 pt**, titels 18 pt of meer.
 
@@ -139,7 +143,7 @@ In print (brieven, folders): lopende tekst minstens **12 pt**, titels 18 pt of m
 
 - **Afgeronde hoeken:** kaarten 24 px, kleinere kaarten en FAQ-blokken 18 px, knoppen en invoervelden 12 tot 14 px, labels en badges volledig rond (pil).
 - **Kaarten:** wit, dunne rand `#E3E7F0`, geen of heel zachte schaduw.
-- **Knoppen:** hoofdknop Waakzaam-blauw met witte tekst; tweede knop wit met rand `#DCE1EC` en tekst in Inkt. Knoppen zijn groot (minstens 48 px hoog) en hebben een duidelijke tekst ("Zet me op de wachtlijst", niet "Verzenden").
+- **Knoppen:** hoofdknop Waakzaam-blauw met witte tekst; tweede knop wit met rand `#DCE1EC` en tekst in Inkt. Hoofdknop: padding 13 × 22 px; tweede knop: 11 × 20 px, rand 1,5 px; menuknop 10 × 18 px. Alle knoppen minstens 48 px hoog en hebben een duidelijke tekst ("Zet me op de wachtlijst", niet "Verzenden").
 - **Focus:** altijd een zichtbare rand van 3 px in Waakzaam-groen.
 - **Iconen:** lijniconen, lijndikte ongeveer 1,9 op 24 px, afgeronde uiteinden, in Waakzaam-blauw of -groen, vaak op een tegel in Blauw tint.
 - **Vinkjes in lijsten:** groen bolletje met wit vinkje.
