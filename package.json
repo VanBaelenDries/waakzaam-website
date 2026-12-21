@@ -1,0 +1,15 @@
+{
+  "name": "waakzaam-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.js",
+    "lint:html": "html-validate \"public/**/*.html\"",
+    "check": "npm test && npm run lint:html && wrangler deploy --dry-run --outdir dist"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "wrangler": "^4.176.0"
+  }
+}

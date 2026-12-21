@@ -1,0 +1,33 @@
+name: Controle
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tests
+        run: npm test
+      - name: HTML-controle
+        run: npm run lint:html
+      - name: Bouwcontrole Cloudflare
+        run: npx wrangler deploy --dry-run --outdir dist
+      - name: Geen geheimen in de code
+        run: |
+          if grep -rInE "(xkeysib-|api[_-]?key\s*[:=]\s*['\"][A-Za-z0-9]{16,})" --exclude-dir=node_modules --exclude-dir=.git . ; then
+            echo "Mogelijk geheim gevonden in de code"; exit 1
+          fi

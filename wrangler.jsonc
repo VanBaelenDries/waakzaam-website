@@ -1,0 +1,28 @@
+{
+  // Configuratie voor Cloudflare Workers. Zie README.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "waakzaam-website",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  // Elke versie krijgt een eigen testadres op workers.dev.
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  "vars": {
+    // Alleen op deze adressen gaan inschrijvingen naar de echte wachtlijst.
+    "PRODUCTIE_HOSTS": "waakzaam.com",
+    // Lijst- en template-nummers uit Brevo (geen geheimen). Leeg = nog niet ingesteld.
+    "BREVO_LIJST_ID": "",
+    "BREVO_TEST_LIJST_ID": "",
+    "BREVO_DOI_TEMPLATE_ID": ""
+  }
+  // Geheimen (BREVO_API_KEY, TURNSTILE_SECRET) staan NIET hier,
+  // maar in Cloudflare: Workers > waakzaam-website > Settings > Variables and Secrets.
+}
