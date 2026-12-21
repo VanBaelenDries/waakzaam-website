@@ -53,6 +53,7 @@ html = f'''<!doctype html>
 <meta name="description" content="Waakzaam helpt senioren in Vlaanderen phishing en oplichting herkennen met veilige oefenberichten, uitleg en een twijfellijn.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/responsief.css">
 <style>
 {style}
 .wl-hp{{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}}

@@ -104,6 +104,7 @@ for p in lijst:
 <title>{p['titel']} · Waakzaam</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/responsief.css">
 <style>
 {style}{extra_css}
 </style>{extra_js}
