@@ -29,6 +29,8 @@ body = body.replace('<button type="submit"',
 body = re.sub(r'<sc-if value="\{\{ notSent \}\}"[^>]*>', '<div id="wl-formblok">', body)
 body = re.sub(r'<sc-if value="\{\{ sent \}\}"[^>]*>', '<div id="wl-bedankt" hidden tabindex="-1">', body)
 body = body.replace('</sc-if>', '</div>')
+# Contact in het menu springt naar de voettekst met het contactadres, tot er een contactpagina is.
+body = body.replace('<footer id="privacy"', '<footer id="contact"')
 assert '{{' not in body and 'sc-if' not in body, 'template left'
 body = body.replace('href="#privacy">Privacyverklaring', 'href="/privacy">Privacyverklaring').replace('href="#privacy">privacyverklaring', 'href="/privacy">privacyverklaring').replace('href="#privacy">Cookies', 'href="/privacy#cookies">Cookies')
 html = f'''<!doctype html>
