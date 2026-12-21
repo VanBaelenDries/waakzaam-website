@@ -79,7 +79,8 @@ header nav { font-size: 16px !important; }
 .tabel-schuif:focus-visible { outline: 3px solid #1B3FA8; outline-offset: 2px; }
 .tabel-tip { display: none; margin: 0 0 -8px; font-size: 16px; color: #4A5472; }
 @media (max-width: 760px) {
-  .tabel-schuif table { min-width: 640px; }
+  /* overflow: hidden op de tabel zelf zou het vastzetten van de eerste kolom breken. */
+  .tabel-schuif table { min-width: 640px; overflow: visible !important; border-radius: 0 !important; }
   .tabel-schuif th:first-child, .tabel-schuif td:first-child {
     position: sticky; left: 0; z-index: 1; background: #FFFFFF; box-shadow: 1px 0 0 #E3E7F0; width: 130px; min-width: 130px; max-width: 130px; font-size: 16px;
   }
