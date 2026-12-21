@@ -22,7 +22,17 @@
     "BREVO_LIJST_ID": "",
     "BREVO_TEST_LIJST_ID": "",
     "BREVO_DOI_TEMPLATE_ID": ""
-  }
+  },
+  // Testversies (Worker Previews): niets is productie, dus het formulier verstuurt nooit
+  // naar de echte wachtlijst. Vul BREVO_TEST_LIJST_ID in om testinschrijvingen in Brevo te zien.
+  "previews": {
+    "vars": {
+      "PRODUCTIE_HOSTS": "",
+      "BREVO_LIJST_ID": "",
+      "BREVO_TEST_LIJST_ID": "",
+      "BREVO_DOI_TEMPLATE_ID": ""
+    }
+  },
   // Geheimen (BREVO_API_KEY, TURNSTILE_SECRET) staan NIET hier,
   // maar in Cloudflare: Workers > waakzaam-website > Settings > Variables and Secrets.
 }
