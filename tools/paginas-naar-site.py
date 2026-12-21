@@ -29,12 +29,13 @@ LINKS = {
     'Privacyverklaring': '/privacy', 'privacyverklaring': '/privacy',
     'Lees onze volledige privacyverklaring →': '/privacy',
     'Cookies': '/privacy#cookies',
+    'Voorwaarden': '/voorwaarden', 'Algemene voorwaarden': '/voorwaarden',
 }
 # Onderwerpen op de pagina Vragen: link naar de kop op dezelfde pagina.
 ONDERWERPEN = {'Algemeen': 'algemeen', 'Oefeningen': 'oefeningen',
                'Prijs en betalen': 'prijs', 'Privacy en gegevens': 'privacy'}
 LINKS.update({tekst: '#' + anker for tekst, anker in ONDERWERPEN.items()})
-ZONDER_LINK = {'Voorwaarden'}  # pagina bestaat nog niet: tekst zonder link
+ZONDER_LINK = set()  # teksten die (nog) geen link krijgen
 
 def links(body, bron):
     def vervang(m):
