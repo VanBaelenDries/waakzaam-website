@@ -1,0 +1,96 @@
+/* Opmaak voor gsm en tablet.
+   De pagina's komen uit het ontwerp met de opmaak in de HTML zelf (inline). Deze regels passen
+   die aan op kleinere schermen. Ze worden door de omzetscripts in elke pagina gezet. */
+
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video { max-width: 100%; }
+input, textarea, select { max-width: 100%; min-width: 0; box-sizing: border-box; }
+* { min-width: 0; }
+
+/* Iets compacter op alle schermen (vraag Dries, 21 dec): koppen en knoppen kleiner,
+   lopende tekst blijft minstens 18 px. */
+h1[style*="64px"] { font-size: clamp(36px, 4.4vw, 52px) !important; }
+h1[style*="54px"], h1[style*="46px)"] { font-size: clamp(32px, 3.8vw, 44px) !important; }
+h2[style*="clamp(30px"] { font-size: clamp(27px, 2.8vw, 34px) !important; }
+[style*="font-size: 46px"] { font-size: 38px !important; }
+[style*="font-size: 20px"]:not([style*="Plus Jakarta"]) { font-size: 18px !important; }
+button[style*="padding: 17px 24px"], a[style*="padding: 16px 26px"], a[style*="padding: 16px 24px"] {
+  font-size: 17px !important; padding: 13px 22px !important;
+}
+a[style*="padding: 15px 22px"] { font-size: 17px !important; padding: 11px 20px !important; }
+header a[style*="padding: 11px 20px"] { font-size: 16px; padding: 10px 18px !important; }
+header nav { font-size: 16px !important; }
+
+/* Tablet en kleiner */
+@media (max-width: 1024px) {
+  [style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr 1fr !important; }
+  [style*="grid-template-columns: 2fr 1fr 1fr 1fr"] > :first-child { grid-column: 1 / -1; }
+  [style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+  [style*="grid-template-columns: 260px 1fr"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+  [style*="grid-template-columns: 260px 1fr"] > nav { flex-direction: row !important; flex-wrap: wrap; gap: 8px !important; }
+  [style*="padding: 88px 24px"], [style*="padding: 96px 24px"] { padding-top: 64px !important; padding-bottom: 64px !important; }
+}
+
+/* Smalle tablet en grote gsm */
+@media (max-width: 860px) {
+  [style*="grid-template-columns: 1.3fr 1fr"],
+  [style*="grid-template-columns: repeat(3, 1fr)"] { grid-template-columns: 1fr !important; }
+  [style*="minmax(min(420px"], [style*="minmax(min(440px"], [style*="minmax(min(480px"] { grid-template-columns: 1fr !important; }
+
+  /* Tijdlijn (Hoe het werkt): de week staat boven de tekst in plaats van ernaast. */
+  [style*="grid-template-columns: 160px 28px 1fr"] { grid-template-columns: 20px 1fr !important; gap: 4px 14px !important; }
+  [style*="grid-template-columns: 160px 28px 1fr"] > :first-child { grid-column: 2; text-align: left !important; }
+  [style*="grid-template-columns: 160px 28px 1fr"] > :nth-child(2) { grid-column: 1; grid-row: 1 / span 2; }
+  [style*="grid-template-columns: 160px 28px 1fr"] > :nth-child(3) { grid-column: 2; }
+
+}
+
+/* Gsm */
+@media (max-width: 640px) {
+  [style*="grid-template-columns"]:not([style*="160px 28px 1fr"]) { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns: 2fr 1fr 1fr 1fr"] > :first-child { grid-column: auto; }
+
+  /* Minder lucht rond secties en kaarten. */
+  [style*="padding: 88px 24px"], [style*="padding: 96px 24px"] { padding: 48px 18px !important; }
+  [style*="padding: 80px 24px 96px"] { padding: 48px 18px 56px !important; }
+  [style*="padding: 56px 24px 64px"], [style*="padding: 48px 24px 40px"] { padding: 36px 18px 40px !important; }
+  [style*="padding: 0 24px 88px"] { padding: 0 18px 48px !important; }
+  [style*="padding: 36px"], [style*="padding: 30px"], [style*="padding: 32px"] { padding: 22px !important; }
+  [style*="border-radius: 28px"] { border-radius: 20px !important; }
+
+  /* Kop met menu: logo boven, menu eronder, knop over de volle breedte. */
+  header > div { gap: 10px !important; padding: 12px 18px !important; }
+  header nav { gap: 6px 18px !important; width: 100%; }
+  header nav > a:last-child { width: 100%; text-align: center; margin-top: 6px; }
+
+  /* Grote koppen iets kleiner zodat woorden niet afbreken. */
+  h1[style] { font-size: 34px !important; }
+  h2[style*="clamp("] { font-size: 27px !important; }
+  [style*="font-size: 46px"] { font-size: 34px !important; }
+
+  /* Knoppen makkelijk aan te tikken. */
+  button, [style*="padding: 16px 26px"] { width: 100%; text-align: center; box-sizing: border-box; }
+
+  table { display: block; overflow-x: auto; }
+}
+
+/* Vergelijkingstabel: schuift opzij op smalle schermen. */
+.tabel-schuif { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 24px; }
+.tabel-schuif:focus-visible { outline: 3px solid #1B3FA8; outline-offset: 2px; }
+.tabel-tip { display: none; margin: 0 0 -8px; font-size: 16px; color: #4A5472; }
+@media (max-width: 760px) {
+  /* overflow: hidden op de tabel zelf zou het vastzetten van de eerste kolom breken. */
+  .tabel-schuif table { min-width: 640px; overflow: visible !important; border-radius: 0 !important; }
+  .tabel-schuif th:first-child, .tabel-schuif td:first-child {
+    position: sticky; left: 0; z-index: 1; background: #FFFFFF; box-shadow: 1px 0 0 #E3E7F0; width: 130px; min-width: 130px; max-width: 130px; font-size: 16px;
+  }
+  .tabel-tip { display: block; }
+}
+
+/* Menu onderaan de startpagina. */
+.menu-onder { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: 16px; }
+.menu-onder a { color: #1B3FA8; }
+#cadeau { scroll-margin-top: 16px; }
+.menu-onder .naar-boven { font-weight: 700; text-decoration: none; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

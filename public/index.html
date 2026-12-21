@@ -7,6 +7,8 @@
 <meta name="description" content="Waakzaam helpt senioren in Vlaanderen phishing en oplichting herkennen met veilige oefenberichten, uitleg en een twijfellijn.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/responsief.css">
+<script src="/js/anker.js" defer></script>
 <style>
 body{margin:0}
 a{color:#1B3FA8}a:hover{color:#122C78}
@@ -17,18 +19,18 @@ details[open] summary{color:#1B3FA8}
 </style>
 <script src="/js/wachtlijst.js" defer></script>
 </head>
-<body>
+<body id="boven">
 <div style="background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #121A33; font-size: 18px; line-height: 1.6">
 
   <header style="background: rgba(255,255,255,0.92); border-bottom: 1px solid #E3E7F0">
     <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
       <a href="#top" aria-label="Waakzaam, naar boven" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="32" height="36" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #121A33">waakzaam</span></a>
-      <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 17px; font-weight: 500">
+      <nav aria-label="Hoofdmenu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 17px; font-weight: 500">
         <a href="/hoe-het-werkt" style="color: #2A3350; text-decoration: none">Hoe het werkt</a>
         <a href="/formules" style="color: #2A3350; text-decoration: none">Formules</a>
         <a href="/veiligheid" style="color: #2A3350; text-decoration: none">Veiligheid</a>
         <a href="/vragen" style="color: #2A3350; text-decoration: none">Vragen</a>
-        <a href="#contact" style="color: #2A3350; text-decoration: none">Contact</a>
+        <a href="/contact" style="color: #2A3350; text-decoration: none">Contact</a>
         <a href="#wachtlijst" style="background: #1B3FA8; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 12px">Op de wachtlijst</a>
       </nav>
     </div>
@@ -193,7 +195,7 @@ details[open] summary{color:#1B3FA8}
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: 15px; color: #3A4462">
         <div style="display: flex; flex-direction: column; gap: 10px">
           <div style="display: flex; align-items: center; gap: 10px"><svg width="26" height="29" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #121A33">waakzaam</span></div>
-          <div>Samen waakzaam tegen oplichting.</div>
+          <div>Samen waakzaam tegen oplichting.</div><nav aria-label="Menu onderaan" class="menu-onder"><a href="/hoe-het-werkt">Hoe het werkt</a><a href="/formules">Formules</a><a href="/veiligheid">Veiligheid</a><a href="/vragen">Vragen</a><a href="/contact">Contact</a><a href="#wachtlijst">Op de wachtlijst</a><a href="#boven" class="naar-boven">↑ Naar boven</a></nav>
         </div>
         <div style="display: flex; flex-direction: column; gap: 4px; text-align: right">
           <div>Waakzaam is in opstart. Een initiatief van Dries Van Baelen · info@waakzaam.com</div>
