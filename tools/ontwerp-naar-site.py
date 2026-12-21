@@ -68,6 +68,7 @@ html = f'''<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/responsief.css">
+<script src="/js/anker.js" defer></script>
 <style>
 {style}
 .wl-hp{{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}}

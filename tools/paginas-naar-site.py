@@ -109,6 +109,7 @@ for p in lijst:
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/responsief.css">
+<script src="/js/anker.js" defer></script>
 <style>
 {style}{extra_css}
 </style>{extra_js}
