@@ -97,3 +97,15 @@ test('www wordt doorgestuurd en pagina krijgt beveiligingsheaders', async () => 
   const r3 = await worker.fetch(new Request('https://test.workers.dev/'), env);
   assert.equal(r3.headers.get('X-Robots-Tag'), 'noindex, nofollow');
 });
+
+test('alle keuzes in het formulier zijn bekend bij de controle', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { VOOR_WIE, KANALEN, FORMULES } = await import('../src/validatie.js');
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  const lijsten = { voorwie: VOOR_WIE, kanaal: KANALEN, formule: FORMULES };
+  const gevonden = [...html.matchAll(/value="([^"]*)" type="(?:radio|checkbox)" name="(voorwie|kanaal|formule)"/g)];
+  assert.ok(gevonden.length >= 9, 'formulierkeuzes niet gevonden');
+  for (const [, waarde, naam] of gevonden) {
+    assert.ok(lijsten[naam].includes(waarde), `${naam}: "${waarde}" ontbreekt in src/validatie.js`);
+  }
+});
