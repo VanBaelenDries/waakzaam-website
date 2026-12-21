@@ -34,7 +34,7 @@ body = body.replace('<footer id="privacy"', '<footer id="contact"')
 # Menu bovenaan: link naar een eigen pagina zodra die goedgekeurd is (tools/paginas.json).
 import json, os
 _klaar = {x['pad'] for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'paginas.json'), encoding='utf-8'))['paginas']}
-_menu = {'#hoe': 'hoe-het-werkt', '#formules': 'formules', '#veilig': 'veiligheid', '#vragen': 'vragen'}
+_menu = {'#hoe': 'hoe-het-werkt', '#formules': 'formules', '#veilig': 'veiligheid', '#vragen': 'vragen', '#contact': 'contact'}
 def _nav(m):
     nav = m.group(0)
     for anker, pad in _menu.items():
