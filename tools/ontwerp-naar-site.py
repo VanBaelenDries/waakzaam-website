@@ -52,6 +52,9 @@ _onder = ('<nav aria-label="Menu onderaan" class="menu-onder">'
               ('/contact' if 'contact' in _klaar else '#contact', 'Contact'),
               ('#wachtlijst', 'Op de wachtlijst')])
           + '<a href="#boven" class="naar-boven">↑ Naar boven</a></nav>')
+# Algemene voorwaarden in de voettekst van de startpagina.
+assert len(re.findall(r'<a href="[^"]*">Cookies</a>', body)) == 1
+body = re.sub(r'(<a href="[^"]*">Cookies</a>)', r'\1 · <a href="/voorwaarden">Voorwaarden</a>', body)
 assert body.count('Samen waakzaam tegen oplichting.</div>') == 1
 body = body.replace('Samen waakzaam tegen oplichting.</div>', 'Samen waakzaam tegen oplichting.</div>' + _onder)
 # (het anker 'boven' staat op <body>, want de kop blijft bovenaan plakken)
