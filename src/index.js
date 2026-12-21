@@ -2,6 +2,7 @@
 // Statische pagina's komen uit /public. Deze code behandelt alleen /api/*.
 
 import { controleer } from './validatie.js';
+import { controleerContact } from './contact.js';
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -63,7 +64,8 @@ async function naarBrevo(inschrijving, lijstId, env, siteUrl) {
   return false;
 }
 
-async function wachtlijst(request, env) {
+/** Controleert methode, formaat, grootte en herkomst. Geeft een foutantwoord terug, of null als alles goed is. */
+function controleerVerzoek(request, url) {
   if (request.method !== 'POST') {
     return antwoord(405, { ok: false, fout: 'Methode niet toegestaan.' });
   }
@@ -75,12 +77,17 @@ async function wachtlijst(request, env) {
   if (lengte > 10_000) {
     return antwoord(413, { ok: false, fout: 'Te veel gegevens.' });
   }
-
-  const url = new URL(request.url);
   const origin = request.headers.get('Origin');
   if (origin && new URL(origin).host !== url.host) {
     return antwoord(403, { ok: false, fout: 'Niet toegestaan.' });
   }
+  return null;
+}
+
+async function wachtlijst(request, env) {
+  const url = new URL(request.url);
+  const geweigerd = controleerVerzoek(request, url);
+  if (geweigerd) return geweigerd;
 
   let invoer;
   try {
@@ -112,6 +119,48 @@ async function wachtlijst(request, env) {
 
   const ok = await naarBrevo(resultaat.inschrijving, lijstId, env, url.origin);
   if (!ok) {
+    return antwoord(502, { ok: false, fout: 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.' });
+  }
+  return antwoord(200, { ok: true });
+}
+
+async function contact(request, env) {
+  const url = new URL(request.url);
+  const geweigerd = controleerVerzoek(request, url);
+  if (geweigerd) return geweigerd;
+
+  let invoer;
+  try {
+    invoer = await request.json();
+  } catch {
+    return antwoord(400, { ok: false, fout: 'Ongeldig bericht.' });
+  }
+  const resultaat = controleerContact(invoer);
+  if (!resultaat.ok) return antwoord(400, resultaat);
+  if (resultaat.spam) return antwoord(200, { ok: true });
+
+  // Testversies versturen nooit een echte mail.
+  if (!isProductie(url, env)) return antwoord(200, { ok: true, testmodus: true });
+  if (!env.BREVO_API_KEY || !env.CONTACT_NAAR || !env.CONTACT_VAN) {
+    console.error('Contactformulier is niet volledig ingesteld');
+    return antwoord(503, { ok: false, fout: 'Versturen lukt nu niet. Mail ons gerust rechtstreeks.' });
+  }
+
+  const b = resultaat.bericht;
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'Waakzaam website', email: env.CONTACT_VAN },
+      to: [{ email: env.CONTACT_NAAR }],
+      replyTo: { email: b.email, name: b.naam },
+      subject: `Contactformulier: ${b.onderwerp}`,
+      textContent: `Naam: ${b.naam}\nE-mail: ${b.email}\nTelefoon: ${b.telefoon || '-'}\nOnderwerp: ${b.onderwerp}\n\n${b.bericht}\n`,
+    }),
+  });
+  if (!res.ok) {
+    // Geen persoonsgegevens loggen, alleen de status.
+    console.error('Brevo-fout (contact)', res.status);
     return antwoord(502, { ok: false, fout: 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.' });
   }
   return antwoord(200, { ok: true });
@@ -159,6 +208,7 @@ export default {
     const productie = isProductie(url, env);
     let response;
     if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env);
+    else if (url.pathname === '/api/contact') response = await contact(request, env);
     else if (url.pathname.startsWith('/api/')) response = antwoord(404, { ok: false, fout: 'Niet gevonden.' });
     else response = await env.ASSETS.fetch(request);
     return metHeaders(response, productie);
