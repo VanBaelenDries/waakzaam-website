@@ -21,7 +21,10 @@
     // Lijst- en template-nummers uit Brevo (geen geheimen). Leeg = nog niet ingesteld.
     "BREVO_LIJST_ID": "",
     "BREVO_TEST_LIJST_ID": "",
-    "BREVO_DOI_TEMPLATE_ID": ""
+    "BREVO_DOI_TEMPLATE_ID": "",
+    // Contactformulier: berichten gaan naar CONTACT_NAAR, verstuurd via Brevo vanaf CONTACT_VAN (domein moet in Brevo geverifieerd zijn).
+    "CONTACT_NAAR": "info@waakzaam.com",
+    "CONTACT_VAN": "website@waakzaam.com"
   },
   // Testversies (Worker Previews): niets is productie, dus het formulier verstuurt nooit
   // naar de echte wachtlijst. Vul BREVO_TEST_LIJST_ID in om testinschrijvingen in Brevo te zien.
@@ -30,7 +33,9 @@
       "PRODUCTIE_HOSTS": "",
       "BREVO_LIJST_ID": "",
       "BREVO_TEST_LIJST_ID": "",
-      "BREVO_DOI_TEMPLATE_ID": ""
+      "BREVO_DOI_TEMPLATE_ID": "",
+      "CONTACT_NAAR": "",
+      "CONTACT_VAN": ""
     }
   },
   // Geheimen (BREVO_API_KEY, TURNSTILE_SECRET) staan NIET hier,

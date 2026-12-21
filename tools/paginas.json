@@ -15,6 +15,16 @@
       "bron": "Pagina-Vragen.dc.html",
       "pad": "vragen",
       "titel": "Vragen"
+    },
+    {
+      "bron": "Pagina-Veiligheid.dc.html",
+      "pad": "veiligheid",
+      "titel": "Veiligheid"
+    },
+    {
+      "bron": "Pagina-Contact.dc.html",
+      "pad": "contact",
+      "titel": "Contact"
     }
   ]
 }

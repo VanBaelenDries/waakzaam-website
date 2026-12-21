@@ -17,7 +17,7 @@ Landingspagina met wachtlijst. Draait als Cloudflare Worker met statische bestan
 | Pad | Inhoud |
 | --- | --- |
 | `public/` | De pagina's, lettertypes (zelf gehost), afbeeldingen en `js/wachtlijst.js` |
-| `src/index.js` | Worker: beveiligingsheaders, www-doorsturing, `/api/wachtlijst` |
+| `src/index.js` | Worker: beveiligingsheaders, www-doorsturing, `/api/wachtlijst`, `/api/contact` (mailt naar CONTACT_NAAR via Brevo; testversies versturen nooit) |
 | `src/validatie.js` | Controle van een inschrijving |
 | `test/` | Tests (`npm test`) |
 | `wrangler.jsonc` | Cloudflare-instellingen |
