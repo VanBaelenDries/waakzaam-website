@@ -67,7 +67,7 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waakzaam: samen waakzaam tegen oplichting</title>
-<meta name="description" content="Waakzaam helpt senioren in Vlaanderen phishing en oplichting herkennen met veilige oefenberichten, uitleg en een twijfellijn.">
+<meta name="description" content="Waakzaam helpt senioren in Vlaanderen oplichting herkennen, met veilige oefenberichten per e-mail, sms, telefoon en brief, en duidelijke uitleg in gewone taal.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/responsief.css">
