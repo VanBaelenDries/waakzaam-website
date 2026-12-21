@@ -10,6 +10,11 @@
       "bron": "Pagina-Formules.dc.html",
       "pad": "formules",
       "titel": "Formules"
+    },
+    {
+      "bron": "Pagina-Vragen.dc.html",
+      "pad": "vragen",
+      "titel": "Vragen"
     }
   ]
 }

@@ -29,6 +29,10 @@ LINKS = {
     'Lees onze volledige privacyverklaring →': '/privacy',
     'Cookies': '/privacy#cookies',
 }
+# Onderwerpen op de pagina Vragen: link naar de kop op dezelfde pagina.
+ONDERWERPEN = {'Algemeen': 'algemeen', 'Oefeningen': 'oefeningen',
+               'Prijs en betalen': 'prijs', 'Privacy en gegevens': 'privacy'}
+LINKS.update({tekst: '#' + anker for tekst, anker in ONDERWERPEN.items()})
 ZONDER_LINK = {'Voorwaarden'}  # pagina bestaat nog niet: tekst zonder link
 
 def links(body, bron):
@@ -48,6 +52,11 @@ for p in lijst:
     style = re.search(r'<style>(.*?)</style>', helmet, re.S).group(1).strip()
     body = re.search(r'</helmet>\s*(.*?)\s*</x-dc>', src, re.S).group(1)
     body = links(body, p['bron'])
+    # Geef de koppen van de onderwerpen een anker, zodat de links hierboven werken.
+    body = re.sub(r'<h2([^>]*)>(' + '|'.join(map(re.escape, ONDERWERPEN)) + r')</h2>',
+                  lambda m: f'<h2 id="{ONDERWERPEN[m.group(2)]}"{m.group(1)}>{m.group(2)}</h2>', body)
+    # Een menu zonder naam heet "Hoofdmenu", zodat een schermlezer de menu's uit elkaar houdt.
+    body = re.sub(r'<nav(?![^>]*aria-label)', '<nav aria-label="Hoofdmenu"', body)
     # Een aria-label op een gewone <span> leest een schermlezer niet voor: maak er een beeld van.
     body = re.sub(r'<span((?:(?!role=)[^>])*?) aria-label="', r'<span\1 role="img" aria-label="', body)
     assert '{{' not in body and 'sc-if' not in body and 'href="#"' not in body, p['bron']
