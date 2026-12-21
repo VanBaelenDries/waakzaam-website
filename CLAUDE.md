@@ -7,3 +7,4 @@
 - Testversies (alles behalve `PRODUCTIE_HOSTS`) mogen nooit naar de echte Brevo-lijst schrijven.
 - Voor elke wijziging: `npm run check` moet slagen.
 - Placeholders zoals `[PRIJS START]`, `[NAAM]` en `[E-MAILADRES]` vult alleen Dries in.
+- Huisstijl en communicatiestijl: volg `docs/huisstijl.md` (logo V01, kleuren, lettertypen, toon) voor elke tekst- of ontwerpwijziging.
