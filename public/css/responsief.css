@@ -90,7 +90,7 @@ header nav { font-size: 16px !important; }
 /* Menu onderaan de startpagina. */
 .menu-onder { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: 16px; }
 .menu-onder a { color: #1B3FA8; }
-[id] { scroll-margin-top: 90px; }
+#cadeau { scroll-margin-top: 16px; }
 .menu-onder .naar-boven { font-weight: 700; text-decoration: none; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
