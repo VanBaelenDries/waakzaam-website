@@ -94,3 +94,7 @@ header nav { font-size: 16px !important; }
 .menu-onder .naar-boven { font-weight: 700; text-decoration: none; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Logo: schild en woordmerk dichter bij elkaar (vraag Dries, 21 dec).
+   Het schild heeft zelf al wat witruimte rond de vorm, dus 6 px oogt als ongeveer 10 px. */
+:is(a, div):has(> svg[viewBox="0 0 64 72"] + span) { gap: 6px !important; }
