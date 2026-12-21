@@ -17,12 +17,13 @@ LINKS = {
     '': '/', 'Start': '/', 'waakzaam': '/',
     'Hoe het werkt': pagina('hoe-het-werkt', '/#hoe'),
     'Formules': pagina('formules', '/#formules'),
-    'Cadeau geven': pagina('formules', '/#formules'),
+    'Cadeau geven': pagina('formules', '/#formules') + ('#cadeau' if 'formules' in klaar else ''),
     'Meer over cadeau geven →': pagina('formules', '/#formules'),
     'Veiligheid': pagina('veiligheid', '/#veilig'),
     'Vragen': pagina('vragen', '/#vragen'),
     'Veelgestelde vragen': pagina('vragen', '/#vragen'),
     'Contact': pagina('contact', '/#contact'),
+    'Neem contact op': pagina('contact', '/#contact'),
     'Op de wachtlijst': '/#wachtlijst',
     'Zet me op de wachtlijst': '/#wachtlijst',
     'Privacyverklaring': '/privacy', 'privacyverklaring': '/privacy',
@@ -83,6 +84,9 @@ for p in lijst:
     body = links(body, p['bron'])
     # Een telefoonnummer mag niet over twee regels breken.
     body = re.sub(r'(<a href="tel:[^"]*"[^>]*>)([^<]+)', lambda m: m.group(1) + m.group(2).replace(' ', '&nbsp;'), body)
+    # Een brede tabel mag op gsm opzij schuiven, in plaats van de hele pagina breder te maken.
+    body = re.sub(r'(<table\b.*?</table>)', r'<p class="tabel-tip">Schuif de tabel opzij om alle formules te zien →</p>'
+                  r'<div class="tabel-schuif" role="region" aria-label="Vergelijkingstabel, schuif opzij om alles te zien" tabindex="0">\1</div>', body, flags=re.S)
     extra_css, extra_js = '', ''
     if p['pad'] == 'contact':
         body = contactformulier(body, p['bron'])

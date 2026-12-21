@@ -73,3 +73,23 @@ header nav { font-size: 16px !important; }
 
   table { display: block; overflow-x: auto; }
 }
+
+/* Vergelijkingstabel: schuift opzij op smalle schermen. */
+.tabel-schuif { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 24px; }
+.tabel-schuif:focus-visible { outline: 3px solid #1B3FA8; outline-offset: 2px; }
+.tabel-tip { display: none; margin: 0 0 -8px; font-size: 16px; color: #4A5472; }
+@media (max-width: 760px) {
+  .tabel-schuif table { min-width: 640px; }
+  .tabel-schuif th:first-child, .tabel-schuif td:first-child {
+    position: sticky; left: 0; z-index: 1; background: #FFFFFF; box-shadow: 1px 0 0 #E3E7F0; width: 130px; min-width: 130px; max-width: 130px; font-size: 16px;
+  }
+  .tabel-tip { display: block; }
+}
+
+/* Menu onderaan de startpagina. */
+.menu-onder { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: 16px; }
+.menu-onder a { color: #1B3FA8; }
+[id] { scroll-margin-top: 90px; }
+.menu-onder .naar-boven { font-weight: 700; text-decoration: none; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
