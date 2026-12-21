@@ -48,6 +48,8 @@ for p in lijst:
     style = re.search(r'<style>(.*?)</style>', helmet, re.S).group(1).strip()
     body = re.search(r'</helmet>\s*(.*?)\s*</x-dc>', src, re.S).group(1)
     body = links(body, p['bron'])
+    # Een aria-label op een gewone <span> leest een schermlezer niet voor: maak er een beeld van.
+    body = re.sub(r'<span((?:(?!role=)[^>])*?) aria-label="', r'<span\1 role="img" aria-label="', body)
     assert '{{' not in body and 'sc-if' not in body and 'href="#"' not in body, p['bron']
     html = f'''<!doctype html>
 <html lang="nl-BE">

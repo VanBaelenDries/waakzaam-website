@@ -1,6 +1,15 @@
 {
   "_uitleg": "Pagina's die Dries heeft goedgekeurd. Bron: /mnt/project-files/website/paginas/<bron>. Omzetten: python3 tools/paginas-naar-site.py <bronmap>",
   "paginas": [
-    {"bron": "Pagina-HoeHetWerkt.dc.html", "pad": "hoe-het-werkt", "titel": "Hoe het werkt"}
+    {
+      "bron": "Pagina-HoeHetWerkt.dc.html",
+      "pad": "hoe-het-werkt",
+      "titel": "Hoe het werkt"
+    },
+    {
+      "bron": "Pagina-Formules.dc.html",
+      "pad": "formules",
+      "titel": "Formules"
+    }
   ]
 }
