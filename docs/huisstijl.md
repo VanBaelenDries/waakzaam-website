@@ -1,6 +1,8 @@
 # Huisstijl en communicatiestijl van Waakzaam
 
-Versie 1.0, 21 december 2026. Goedgekeurd ontwerp: **logovariant V01**.
+Versie 1.1, 21 december 2026. Goedgekeurd ontwerp: **logovariant V01**.
+
+Visueel overzicht van logo, kleuren en blokken: `voorbeelden.html` (of `voorbeelden.png`). Bestanden om mee te werken: zie hoofdstuk 7.
 
 Dit document is de enige bron voor hoe Waakzaam eruitziet en klinkt: op de website, in e-mails, sms'en, brieven, oefenrapporten, presentaties en advertenties. Alle andere logo- en kleurvoorstellen uit de ontwerpfase (richtingen A, B, D tot J en varianten V02 tot V10) zijn vervallen en worden niet meer gebruikt.
 
@@ -223,7 +225,26 @@ Deze regels staan ook op de website, zodat klanten ze kennen. Breek ze nooit, oo
 
 ---
 
-## 7. Snelle controlelijst
+## 7. Visuele bestanden
+
+Alle bestanden staan in de projectmap `huisstijl/` en in de repository onder `docs/huisstijl/` (zonder PNG-bestanden; die staan alleen in de projectmap).
+
+| Bestand | Waarvoor |
+|---|---|
+| `logo/waakzaam-logo.svg` (+ `.png`) | Standaardlogo op wit of mist. Woordmerk omgezet naar lijnen, dus werkt zonder lettertype. |
+| `logo/waakzaam-logo-op-donker.svg` | Logo op inkt of blauw. |
+| `logo/waakzaam-logo-wit.svg`, `logo/waakzaam-logo-inkt.svg` | Eén kleur, alleen als kleur niet kan. |
+| `logo/waakzaam-schild.svg` (+ `.png`, 1024 px) | Favicon, app-icoon, profielfoto, stempel. |
+| `tokens.css` | Alle kleuren, lettertypen, hoeken en schaduwen als CSS-variabelen (`--wz-...`). Voor website en app. |
+| `tokens.json` | Dezelfde waarden voor de app of een ontwerpprogramma. |
+| `componenten.css` | De blokken van de website als klassen (`.wz-knop`, `.wz-kaart`, `.wz-label`, `.wz-letop`, ...). Gebruikt `tokens.css`. |
+| `voorbeelden.html` / `voorbeelden.png` | Visueel overzicht: logo, kleurstalen, letters en alle blokken. Om te bekijken of door te sturen naar een drukker of ontwerper. |
+
+Voor brochures: gebruik de SVG-logo's (scherp op elke grootte) en de hexcodes uit hoofdstuk 3. Voor drukwerk vraagt de drukker soms CMYK-waarden; laat die door de drukker omzetten vanuit de hexcodes en vraag een proefdruk.
+
+**Werkafspraak voor Claude:** lees voor kleuren en blokken `tokens.css` en `componenten.css` (klein). Open `voorbeelden.html` niet als tekst: de lettertypen zitten erin en maken het bestand groot. Bekijk hem als beeld (`voorbeelden.png`) als dat echt nodig is.
+
+## 8. Snelle controlelijst
 
 Voor je iets publiceert of verstuurt:
 
