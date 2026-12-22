@@ -6,6 +6,9 @@ export const FORMULES = ['Digitaal', 'Compleet', 'Thuis', 'Weet ik nog niet'];
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
 
+// Bron van het bezoek, bijvoorbeeld "folder-hasselt" of "google/campagne/advertentie".
+const BRON = /^[a-z0-9_-]{1,40}(\/[a-z0-9_-]{1,40}){0,2}$/;
+
 function tekst(waarde, max) {
   if (typeof waarde !== 'string') return '';
   // Geen stuurtekens of HTML-tekens bewaren.
@@ -62,6 +65,7 @@ export function controleer(invoer) {
       voorwie,
       kanalen,
       formule,
+      bron: typeof invoer.bron === 'string' && BRON.test(invoer.bron) ? invoer.bron : 'onbekend',
     },
   };
 }

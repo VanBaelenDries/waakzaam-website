@@ -63,6 +63,7 @@ async function naarBrevo(inschrijving, lijstId, env, siteUrl) {
         VOOR_WIE: inschrijving.voorwie,
         KANALEN: inschrijving.kanalen.join(', '),
         FORMULE: inschrijving.formule,
+        BRON: inschrijving.bron,
       },
     }),
   });

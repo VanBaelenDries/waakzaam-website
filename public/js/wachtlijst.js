@@ -48,6 +48,7 @@
       kanalen: data.getAll('kanaal'),
       formule: data.get('formule') || '',
       akkoord: true,
+      bron: window.waakzaamBron || '',
       website: String(data.get('website') || '')
     };
 
