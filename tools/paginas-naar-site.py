@@ -14,7 +14,7 @@ def pagina(pad, terugval):
     return '/' + pad if pad in klaar else terugval
 
 LINKS = {
-    '': '/', 'Start': '/', 'waakzaam': '/', 'waakzaamjouw training tegen oplichting': '/',
+    '': '/', 'Start': '/', 'waakzaam': '/', 'waakzaamjouw trainingtegen oplichting': '/',
     'Hoe het werkt': pagina('hoe-het-werkt', '/#hoe'),
     'Formules': pagina('formules', '/#formules'),
     'Cadeau geven': pagina('formules', '/#formules') + ('#cadeau' if 'formules' in klaar else ''),
