@@ -13,6 +13,16 @@ function tekst(waarde, max) {
 }
 
 /**
+ * De voornaam komt in de bevestigingsmail. Iemand kan daar andermans e-mailadres bij invullen,
+ * dus een voornaam met een link, cijfers of vreemde tekens laten we leeg.
+ */
+function naam(waarde) {
+  const t = tekst(waarde, 60);
+  if (!/^[\p{L}\p{M}'’ .-]{1,40}$/u.test(t) || /\.\s*\p{L}{2,}/u.test(t)) return '';
+  return t;
+}
+
+/**
  * Geeft { ok: true, inschrijving } of { ok: false, fout } terug.
  * `spam: true` betekent: het verborgen veld is ingevuld; doe alsof het gelukt is maar bewaar niets.
  */
@@ -47,7 +57,7 @@ export function controleer(invoer) {
     ok: true,
     inschrijving: {
       email,
-      voornaam: tekst(invoer.voornaam, 60),
+      voornaam: naam(invoer.voornaam),
       postcode,
       voorwie,
       kanalen,
