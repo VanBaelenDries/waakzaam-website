@@ -1,4 +1,4 @@
-# Zet de algemene voorwaarden (Markdown uit de juridische map) om naar public/voorwaarden.html.
+# Zet de algemene voorwaarden (Markdown uit de juridische map) om naar de tekst in public/voorwaarden.html.
 # Gebruik: python3 tools/voorwaarden-naar-site.py /mnt/project-files/juridisch/algemene-voorwaarden.md
 # Plaatshouders tussen [ ] die nog niet gekend zijn, verschijnen zichtbaar als "nog in te vullen".
 import html, os, re, sys
@@ -13,6 +13,7 @@ def inline(t):
         k = m.group(1)
         return BEKEND.get(k, f'<mark class="in-te-vullen">[{k}: nog in te vullen]</mark>')
     t = re.sub(r'\[([^\]]+)\]', plaats, t)
+    t = t.replace('078 170 170', '078&nbsp;170&nbsp;170')  # nummer nooit over twee regels
     t = re.sub(r'(www\.consumentenombudsdienst\.be)', r'<a href="https://\1">\1</a>', t)
     return t
 
@@ -55,31 +56,19 @@ let_op = ('<p class="let-op"><strong>Ontwerp, nog na te lezen.</strong> Deze voo
 kort = ('<div class="kort"><p><strong>Kort gezegd</strong></p><ul>'
         '<li>We leren je oplichting herkennen, maar niemand kan garanderen dat je nooit slachtoffer wordt.</li>'
         '<li>We zijn geen verzekering: geld dat echte oplichters buitmaken, kunnen we niet terugbetalen.</li>'
-        '<li>We zijn geen bank en geen politie. Opgelicht? Bel meteen je bank en Card Stop op <strong>078 170 170</strong>.</li>'
+        '<li>We zijn geen bank en geen politie. Opgelicht? Bel meteen je bank en Card Stop op <strong>078&nbsp;170&nbsp;170</strong>.</li>'
         '</ul></div>')
-pagina = f'''<!doctype html>
-<html lang="nl-BE">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algemene voorwaarden · Waakzaam</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/css/pagina.css">
-<link rel="stylesheet" href="/css/responsief.css">
-</head>
-<body>
-<header><a href="/" class="logo" aria-label="Waakzaam, naar de startpagina"><img src="/favicon.svg" width="30" height="34" alt=""><span>waakzaam</span><span class="streep" aria-hidden="true"></span><span class="slogan">jouw training<br>tegen oplichting</span></a></header>
-<main>
+inhoud = f'''
 <h1>{inline(titel or 'Algemene voorwaarden')}</h1>
 {let_op}
 {kort}
 {chr(10).join(uit)}
 <p><a href="/">← Terug naar de startpagina</a> · <a href="/privacy">Privacyverklaring</a> · <a href="/contact">Contact</a></p>
-</main>
-</body>
-</html>
 '''
+# Kop, menu en voet staan in de pagina zelf: alleen de tekst binnen <main> wordt vervangen.
 doel = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'voorwaarden.html')
+pagina = open(doel, encoding='utf-8').read()
+pagina, aantal = re.subn(r'(<main[^>]*>).*?(</main>)', lambda m: m.group(1) + inhoud + m.group(2), pagina, flags=re.S)
+if aantal != 1: sys.exit('Geen (of meer dan één) <main> gevonden in public/voorwaarden.html')
 open(doel, 'w', encoding='utf-8').write(pagina)
 print('geschreven: public/voorwaarden.html, nog in te vullen:', open_plekken)
