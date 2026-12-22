@@ -187,11 +187,18 @@ const BEVEILIGINGSHEADERS = {
   'Cross-Origin-Opener-Policy': 'same-origin',
 };
 
-function metHeaders(response, productie) {
+function metHeaders(response, productie, pad = '') {
   const r = new Response(response.body, response);
   for (const [k, v] of Object.entries(BEVEILIGINGSHEADERS)) r.headers.set(k, v);
   // Testversies niet in Google laten verschijnen.
   if (!productie) r.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  // Lettertypes veranderen nooit: de browser mag ze een jaar bewaren. Zo staat bij elke
+  // nieuwe pagina meteen het juiste lettertype, zonder flits van een ander lettertype.
+  if (r.ok && /^\/fonts\/[\w-]+\.woff2$/.test(pad)) {
+    r.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  } else if (r.ok && pad === '/fonts/fonts.css') {
+    r.headers.set('Cache-Control', 'public, max-age=86400');
+  }
   return r;
 }
 
@@ -211,6 +218,6 @@ export default {
     else if (url.pathname === '/api/contact') response = await contact(request, env);
     else if (url.pathname.startsWith('/api/')) response = antwoord(404, { ok: false, fout: 'Niet gevonden.' });
     else response = await env.ASSETS.fetch(request);
-    return metHeaders(response, productie);
+    return metHeaders(response, productie, url.pathname);
   },
 };
