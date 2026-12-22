@@ -34,8 +34,18 @@ test('onbekende keuzes worden leeggemaakt', () => {
   assert.equal(r.inschrijving.formule, '');
 });
 
-test('HTML in voornaam wordt verwijderd', () => {
-  assert.equal(controleer({ ...goed, voornaam: '<b>Jan</b>' }).inschrijving.voornaam, 'bJan/b');
+test('gewone voornamen blijven staan', () => {
+  for (const v of ['Jan', 'Marie-Thérèse', "D'Arcy", 'J.P.', 'An en Luc']) {
+    assert.equal(controleer({ ...goed, voornaam: v }).inschrijving.voornaam, v);
+  }
+});
+
+test('HTML, links en cijfers in voornaam worden geweigerd', () => {
+  for (const v of ['<b>Jan</b>', 'klik op slecht.com', 'https://slecht.com', 'bel 0470123456', '{{ x }}']) {
+    const r = controleer({ ...goed, voornaam: v });
+    assert.equal(r.ok, true);
+    assert.equal(r.inschrijving.voornaam, '');
+  }
 });
 
 test('ingevuld verborgen veld = spam, niets bewaren', () => {
