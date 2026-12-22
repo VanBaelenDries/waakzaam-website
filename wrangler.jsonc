@@ -19,9 +19,9 @@
     // Alleen op deze adressen gaan inschrijvingen naar de echte wachtlijst.
     "PRODUCTIE_HOSTS": "waakzaam.com",
     // Lijst- en template-nummers uit Brevo (geen geheimen). Leeg = nog niet ingesteld.
-    "BREVO_LIJST_ID": "",
-    "BREVO_TEST_LIJST_ID": "",
-    "BREVO_DOI_TEMPLATE_ID": "",
+    "BREVO_LIJST_ID": "3",
+    "BREVO_TEST_LIJST_ID": "5",
+    "BREVO_DOI_TEMPLATE_ID": "1",
     // Contactformulier: berichten gaan naar CONTACT_NAAR, verstuurd via Brevo vanaf CONTACT_VAN (domein moet in Brevo geverifieerd zijn).
     "CONTACT_NAAR": "info@waakzaam.com",
     "CONTACT_VAN": "website@waakzaam.com"
