@@ -88,11 +88,22 @@ h3, .titel { font-size: 21px; letter-spacing: -.012em; line-height: 1.3; }
 .logo .naam { font-family: var(--titel); font-weight: 800; font-size: 27px; letter-spacing: -.03em; line-height: 1; color: inherit; white-space: nowrap; }
 .logo .slogan { font-family: var(--titel); font-weight: 700; font-size: 15px; line-height: 1.2; letter-spacing: -.01em; border-left: 1.5px solid var(--wz-tekst-op-donker); padding-left: 13px; margin-left: 9px; color: var(--wz-inkt); }
 .logo:hover { color: var(--wz-inkt); }
-.menu { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; }
-.menu a:not(.knop) { color: var(--wz-inkt); text-decoration: none; padding: 9px 11px; border-radius: 10px; }
-.menu a:not(.knop):hover { background: var(--wz-blauw-tint); }
+.menu { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 17px; font-weight: 500; }
+.menu a { color: var(--wz-inkt); text-decoration: none; padding: 9px 11px; border-radius: 10px; }
+.menu a:hover { background: var(--wz-blauw-tint); }
 .menu a[aria-current] { color: var(--wz-blauw); font-weight: 700; box-shadow: inset 0 -3px 0 var(--wz-groen); border-radius: 10px 10px 0 0; }
-.menu .knop { font-size: 17px; padding: 10px 20px; margin-left: 10px; border-radius: 12px; }
+.kop .knop { flex: none; font-size: 17px; padding: 10px 20px; margin-left: -12px; border-radius: 12px; white-space: nowrap; }
+.kop .knop .kort, .menuknop { display: none; }
+.menuknop { flex: none; align-items: center; gap: 10px; min-height: 48px; font: 700 17px/1.2 Inter, system-ui, sans-serif; color: var(--wz-blauw); background: #FFFFFF; border: 2px solid var(--wz-blauw); border-radius: 12px; padding: 8px 14px; cursor: pointer; }
+.menuknop:hover { background: var(--wz-blauw-tint); }
+.streepjes, .streepjes::before, .streepjes::after { display: block; width: 20px; height: 3px; border-radius: 2px; background: currentColor; }
+.streepjes { position: relative; }
+.streepjes::before, .streepjes::after { content: ''; position: absolute; left: 0; }
+.streepjes::before { top: -7px; }
+.streepjes::after { top: 7px; }
+.menu-open .streepjes { background: none; }
+.menu-open .streepjes::before { top: 0; transform: rotate(45deg); }
+.menu-open .streepjes::after { top: 0; transform: rotate(-45deg); }
 
 /* ---------- Blauwe vlakken ---------- */
 .blauwvlak { position: relative; overflow: hidden; background: var(--wz-blauw); color: #FFFFFF; }
@@ -359,16 +370,22 @@ form .knop { width: 100%; }
 .lezen mark { background: var(--wz-letop); color: #7A4B00; border: 1px dashed #E0B45A; border-radius: 6px; padding: 0 4px; font-weight: 600; }
 .lezen { overflow-wrap: anywhere; }
 
+/* ---------- Menuknop: zodra het menu niet meer naast het logo past ---------- */
+@media (max-width: 1160px) {
+  /* Smal scherm: het menu zit achter de menuknop en klapt open onder de kop */
+  .kop .wrap { gap: 12px; }
+  .kop .logo { margin-right: auto; }
+  .kop .knop { margin-left: 0; order: 1; min-height: 48px; }
+  .menuknop { display: flex; order: 2; }
+  .kop .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 6px var(--zij) 18px; background: #FFFFFF; border-bottom: 1px solid var(--wz-rand); box-shadow: 0 18px 28px rgba(18, 26, 51, .16); max-height: calc(100vh - 80px); overflow-y: auto; font-size: 19px; }
+  .kop.menu-open .menu { display: block; }
+  .menu a { display: block; padding: 15px 12px; border-radius: 0; }
+  .menu a + a { border-top: 1px solid var(--lijn); }
+  .menu a[aria-current] { border-radius: 0; box-shadow: inset 4px 0 0 var(--wz-groen); }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
-  .kop .wrap { flex-wrap: wrap; padding-block: 14px 8px; gap: 6px 24px; }
-  .kop .menu { width: 100%; justify-content: space-between; }
-  .kop { position: static; }
-  [id], section[id] { scroll-margin-top: 16px; }
-  section[id] { scroll-margin-top: 0; }
-  .menu a:not(.knop) { padding-inline: 8px; }
-  .menu a:first-child { margin-left: -8px; }
-  .blijft { top: 24px; }
   .held .wrap { grid-template-columns: 1.1fr 1fr; }
   .beeld > .schildvorm { left: -60px; }
   .gsm { left: 70px; }
@@ -417,11 +434,15 @@ form .knop { width: 100%; }
 
 /* ---------- Gsm ---------- */
 @media (max-width: 640px) {
-  .kop .wrap { padding-block: 14px 6px; }
-  .kop .menu { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 10px; font-size: clamp(15px, 4.4vw, 17px); white-space: nowrap; }
-  .menu a:not(.knop), .menu .knop { padding: 9px 0; margin: 0; background: none; color: var(--wz-inkt); text-align: left; border-radius: 0; }
-  .menu a[aria-current] { box-shadow: none; color: var(--wz-blauw); text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--wz-groen); text-underline-offset: 7px; }
-  .menu .knop { color: var(--wz-blauw); font-size: inherit; border: 0; }
+  .kop .wrap { gap: 8px; min-height: 70px; }
+  section[id] { scroll-margin-top: 69px; }
+  .kop .slogan { display: none; }
+  .kop .logo .naam { font-size: clamp(20px, 6vw, 25px); }
+  .kop .logo img { width: 28px; height: auto; }
+  .kop .knop { font-size: 16px; padding: 10px 12px; }
+  .kop .knop .lang { display: none; }
+  .kop .knop .kort { display: inline; }
+  .menuknop { flex-direction: column; justify-content: center; gap: 14px; min-width: 62px; min-height: 50px; padding: 11px 4px 4px; font-size: 14px; line-height: 1; border-color: transparent; }
   .knoppen .knop, .oproep .knop { width: 100%; }
   .beloften { flex-direction: column; }
   .stappen, .vier, .nooit-altijd, .kanalen ul, ul.kanalen, .veldenrij { grid-template-columns: 1fr; }
@@ -451,14 +472,19 @@ form .knop { width: 100%; }
   .appvak { height: 640px; }
 }
 
+@media (max-width: 380px) { .kop .knop { padding-inline: 8px; } .kop .logo .naam { font-size: 19.5px; } }
+
 /* Heel smalle schermen */
 @media (max-width: 359px) {
-  .kop .logo .naam { font-size: 23px; }
-  .kop .logo .slogan { font-size: 13px; padding-left: 9px; margin-left: 5px; }
+  .kop .logo .naam { font-size: 17px; }
+  .kop .logo { gap: 4px; }
+  .kop .logo img { width: 24px; }
+  .kop .knop { font-size: 15px; padding-inline: 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .kop { position: static; } }
+@media (scripting: none) { .kop .menu { display: block; position: static; } .kop .wrap { flex-wrap: wrap; } .menuknop { display: none; } }
 
 /* Groen kadertje "Start in Vlaanderen in 2027" bovenaan de startpagina */
 .aankondiging { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--wz-groen-tekst); background: #FFFFFF; border: 1px solid #CDEBDF; padding: 7px 16px 7px 10px; border-radius: 999px; margin: 0 0 18px; }

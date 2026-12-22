@@ -13,19 +13,21 @@
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/anker.js" defer></script>
 <script src="/js/bron.js" defer></script>
+<script src="/js/menu.js" defer></script>
 </head>
 <body id="boven">
 <header class="kop">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Waakzaam, naar de startpagina"><img src="/favicon.svg" width="34" height="38" alt=""><span class="naam">waakzaam</span><span class="slogan">jouw training<br>tegen oplichting</span></a>
-    <nav class="menu" aria-label="Hoofdmenu">
+    <button class="menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu"><span class="streepjes" aria-hidden="true"></span><span class="tekst">Menu</span></button>
+    <nav class="menu" id="hoofdmenu" aria-label="Hoofdmenu">
       <a href="/hoe-het-werkt">Hoe het werkt</a>
       <a href="/formules" aria-current="page">Formules</a>
       <a href="/veiligheid">Veiligheid</a>
       <a href="/vragen">Vragen</a>
       <a href="/contact">Contact</a>
-      <a class="knop" href="/#wachtlijst">Op de wachtlijst</a>
     </nav>
+    <a class="knop" href="/#wachtlijst"><span class="lang">Op de wachtlijst</span><span class="kort">Wachtlijst</span></a>
   </div>
 </header>
 
