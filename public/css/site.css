@@ -458,3 +458,7 @@ form .knop { width: 100%; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .kop { position: static; } }
+
+/* Groen kadertje "Start in Vlaanderen in 2027" bovenaan de startpagina */
+.aankondiging { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--wz-groen-tekst); background: #FFFFFF; border: 1px solid #CDEBDF; padding: 7px 16px 7px 10px; border-radius: 999px; margin: 0 0 18px; }
+.aankondiging .bol { width: 10px; height: 10px; border-radius: 50%; background: var(--wz-groen); box-shadow: 0 0 0 4px #E4F4EE; flex: none; }
