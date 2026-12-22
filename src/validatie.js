@@ -2,7 +2,7 @@
 
 export const VOOR_WIE = ['Voor mezelf', 'Als cadeau voor iemand anders', 'Voor mezelf en iemand anders'];
 export const KANALEN = ['E-mail', 'Sms of WhatsApp', 'Telefoon', 'Brief in de bus'];
-export const FORMULES = ['Start', 'Compleet', 'Thuis', 'Weet ik nog niet'];
+export const FORMULES = ['Digitaal', 'Compleet', 'Thuis', 'Weet ik nog niet'];
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
 
