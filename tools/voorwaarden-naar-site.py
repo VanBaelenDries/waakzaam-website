@@ -69,7 +69,7 @@ pagina = f'''<!doctype html>
 <link rel="stylesheet" href="/css/responsief.css">
 </head>
 <body>
-<header><a href="/" class="logo" aria-label="Waakzaam, naar de startpagina"><img src="/favicon.svg" width="30" height="34" alt=""><span>waakzaam</span></a></header>
+<header><a href="/" class="logo" aria-label="Waakzaam, naar de startpagina"><img src="/favicon.svg" width="30" height="34" alt=""><span class="merk">waakzaam<small>jouw training tegen oplichting</small></span></a></header>
 <main>
 <h1>{inline(titel or 'Algemene voorwaarden')}</h1>
 {let_op}

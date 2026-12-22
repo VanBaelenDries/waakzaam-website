@@ -19,3 +19,4 @@ mark.in-te-vullen{background:#FFF6E5;color:#7A4B00;border:1px dashed #E0B45A;bor
 blockquote{margin:12px 0;padding:12px 18px;border-left:4px solid #E3E7F0;background:#FFFFFF;border-radius:0 12px 12px 0}
 blockquote p{margin:4px 0}
 main{overflow-wrap:anywhere}
+.logo .merk{display:flex;flex-direction:column;gap:4px;line-height:1}.logo small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.01em;color:#4A5472}
