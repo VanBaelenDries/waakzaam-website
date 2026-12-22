@@ -47,7 +47,7 @@ Geheimen staan alleen in Cloudflare (Workers > waakzaam-website > Settings > Var
 
 De Turnstile-sitekey (publiek) staat in `public/js/spamcontrole.js`. Zet `TURNSTILE_SECRET` pas als die versie live staat, anders weigert de server elke inschrijving.
 
-Brevo-contactattributen die moeten bestaan: `FIRSTNAME` (standaard), en zelf aan te maken als tekst: `POSTCODE`, `VOOR_WIE`, `KANALEN`, `FORMULE`.
+Brevo-contactattributen die moeten bestaan: `FIRSTNAME` (standaard), en zelf aan te maken als tekst: `POSTCODE`, `VOOR_WIE`, `KANALEN`, `FORMULE`, `BRON`.
 
 ## Lokaal testen
 
