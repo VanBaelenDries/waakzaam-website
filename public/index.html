@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/anker.js" defer></script>
+<script src="/js/spamcontrole.js" defer></script>
 <script src="/js/wachtlijst.js" defer></script>
 </head>
 <body id="boven">
@@ -333,7 +334,8 @@
           </fieldset>
           <label class="akkoord"><input type="checkbox" name="akkoord" value="ja" required><span>Ik ga akkoord dat Waakzaam mijn gegevens gebruikt om me over de start te informeren, volgens de <a href="/privacy">privacyverklaring</a>.</span></label>
           <div class="wl-hp" aria-hidden="true"><label for="wl-website">Laat dit veld leeg</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <div id="wl-turnstile" data-sitekey=""></div>
+          <p class="spamuitleg" hidden>Nog één ding: vink dit vakje aan. Zo weten we dat je geen robot bent.</p>
+          <div class="spamvak"></div>
           <div id="wl-fout" class="fout" role="alert" hidden></div>
           <button class="knop" type="submit">Zet me op de wachtlijst</button>
         </form>

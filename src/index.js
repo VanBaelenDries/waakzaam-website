@@ -4,10 +4,14 @@
 import { controleer } from './validatie.js';
 import { controleerContact } from './contact.js';
 
+const OUD_ADRES = 'waakzaam-website.vanbaelen-dries.workers.dev';
+
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
 };
+
+const SPAM_FOUT = 'We konden niet nagaan of je een mens bent. Probeer het opnieuw, of mail naar info@waakzaam.com.';
 
 function antwoord(status, body) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
@@ -24,14 +28,20 @@ export function isProductie(url, env) {
 
 async function controleerTurnstile(token, ip, env) {
   if (!env.TURNSTILE_SECRET) return true; // nog niet ingesteld
-  if (!token) return false;
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
   const body = new FormData();
   body.append('secret', env.TURNSTILE_SECRET);
   body.append('response', token);
   if (ip) body.append('remoteip', ip);
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
-  const data = await res.json().catch(() => ({}));
-  return data.success === true;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    const data = await res.json();
+    if (data.success !== true) console.warn('Spamcontrole geweigerd', (data['error-codes'] || []).join(','));
+    return data.success === true;
+  } catch {
+    console.error('Spamcontrole niet bereikbaar');
+    return false;
+  }
 }
 
 async function naarBrevo(inschrijving, lijstId, env, siteUrl) {
@@ -102,7 +112,7 @@ async function wachtlijst(request, env) {
 
   const ip = request.headers.get('CF-Connecting-IP');
   if (!(await controleerTurnstile(invoer.turnstile, ip, env))) {
-    return antwoord(400, { ok: false, fout: 'De spamcontrole is mislukt. Probeer het opnieuw.' });
+    return antwoord(400, { ok: false, fout: SPAM_FOUT });
   }
 
   const productie = isProductie(url, env);
@@ -141,6 +151,11 @@ async function contact(request, env) {
 
   // Testversies versturen nooit een echte mail.
   if (!isProductie(url, env)) return antwoord(200, { ok: true, testmodus: true });
+
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (!(await controleerTurnstile(invoer.turnstile, ip, env))) {
+    return antwoord(400, { ok: false, fout: SPAM_FOUT });
+  }
   if (!env.BREVO_API_KEY || !env.CONTACT_NAAR || !env.CONTACT_VAN) {
     console.error('Contactformulier is niet volledig ingesteld');
     return antwoord(503, { ok: false, fout: 'Versturen lukt nu niet. Mail ons gerust rechtstreeks.' });
@@ -210,6 +225,11 @@ export default {
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);
+    }
+
+    // Het oude testadres dat eerder gedeeld is: stuur door, zodat niemand zich in de testlijst inschrijft.
+    if (url.hostname === OUD_ADRES) {
+      return Response.redirect(`https://waakzaam.com${url.pathname}${url.search}`, 302);
     }
 
     const productie = isProductie(url, env);

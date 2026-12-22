@@ -11,18 +11,7 @@
   var knop = form.querySelector('button[type="submit"]');
   var knopTekst = knop ? knop.textContent : '';
 
-  // Spambescherming (Cloudflare Turnstile) alleen laden als er een sitekey is ingesteld.
-  var turnstileVak = document.getElementById('wl-turnstile');
-  var siteKey = turnstileVak && turnstileVak.getAttribute('data-sitekey');
-  if (siteKey) {
-    var s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    s.async = true;
-    s.onload = function () {
-      if (window.turnstile) window.turnstile.render(turnstileVak, { sitekey: siteKey, language: 'nl' });
-    };
-    document.head.appendChild(s);
-  }
+  var spam = window.maakSpamcontrole(form);
 
   function toonFout(tekst) {
     foutBox.textContent = tekst;
@@ -59,38 +48,44 @@
       kanalen: data.getAll('kanaal'),
       formule: data.get('formule') || '',
       akkoord: true,
-      website: String(data.get('website') || ''),
-      turnstile: String(data.get('cf-turnstile-response') || '')
+      website: String(data.get('website') || '')
     };
 
     knop.disabled = true;
     knop.textContent = 'Even geduld…';
 
-    fetch('/api/wachtlijst', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          if (!res.ok || !body.ok) throw new Error(body.fout || 'onbekend');
+    spam.vraag(function (token) {
+      payload.turnstile = token;
+      fetch('/api/wachtlijst', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok || !body.ok) throw new Error(body.fout || 'onbekend');
+          });
+        })
+        .then(function () {
+          formBlok.hidden = true;
+          bedankt.hidden = false;
+          bedankt.focus();
+        })
+        .catch(function (err) {
+          var msg = err && err.message && err.message !== 'onbekend' && err.message !== 'Failed to fetch'
+            ? err.message
+            : 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.';
+          toonFout(msg);
+          spam.opnieuw();
+        })
+        .then(function () {
+          knop.disabled = false;
+          knop.textContent = knopTekst;
         });
-      })
-      .then(function () {
-        formBlok.hidden = true;
-        bedankt.hidden = false;
-        bedankt.focus();
-      })
-      .catch(function (err) {
-        var msg = err && err.message && err.message !== 'onbekend' && err.message !== 'Failed to fetch'
-          ? err.message
-          : 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.';
-        toonFout(msg);
-        if (window.turnstile && siteKey) window.turnstile.reset();
-      })
-      .then(function () {
-        knop.disabled = false;
-        knop.textContent = knopTekst;
-      });
+    }, function () {
+      knop.disabled = false;
+      knop.textContent = knopTekst;
+      toonFout('Vink eerst het vakje boven de knop aan. Zo weten we dat je geen robot bent.');
+    });
   });
 })();

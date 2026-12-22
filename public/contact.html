@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/anker.js" defer></script>
+<script src="/js/spamcontrole.js" defer></script>
 <script src="/js/contact.js" defer></script>
 </head>
 <body id="boven">
@@ -63,6 +64,8 @@
           <div class="veld"><label for="c-msg">Je bericht</label><textarea id="c-msg" name="bericht" rows="6" required></textarea></div>
           <label class="akkoord"><input type="checkbox" name="akkoord" required><span>Waakzaam mag mijn gegevens gebruiken om mijn vraag te beantwoorden, volgens de <a href="/privacy">privacyverklaring</a>.</span></label>
           <div class="wl-hp" aria-hidden="true"><label for="ct-website">Laat dit veld leeg</label><input id="ct-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="spamuitleg" hidden>Nog één ding: vink dit vakje aan. Zo weten we dat je geen robot bent.</p>
+          <div class="spamvak"></div>
           <div id="ct-fout" class="fout" role="alert" hidden></div>
           <button class="knop" type="submit">Verstuur mijn bericht</button>
         </form>

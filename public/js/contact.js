@@ -11,6 +11,8 @@
   var knop = form.querySelector('button[type="submit"]');
   var knopTekst = knop ? knop.textContent : '';
 
+  var spam = window.maakSpamcontrole(form);
+
   function toonFout(tekst) {
     foutBox.textContent = tekst;
     foutBox.hidden = false;
@@ -42,30 +44,38 @@
     knop.disabled = true;
     knop.textContent = 'Even geduld…';
 
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          if (!res.ok || !body.ok) throw new Error(body.fout || 'onbekend');
+    spam.vraag(function (token) {
+      payload.turnstile = token;
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok || !body.ok) throw new Error(body.fout || 'onbekend');
+          });
+        })
+        .then(function () {
+          formBlok.hidden = true;
+          bedankt.hidden = false;
+          bedankt.focus();
+        })
+        .catch(function (err) {
+          var msg = err && err.message && err.message !== 'onbekend' && err.message !== 'Failed to fetch'
+            ? err.message
+            : 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.';
+          toonFout(msg);
+          spam.opnieuw();
+        })
+        .then(function () {
+          knop.disabled = false;
+          knop.textContent = knopTekst;
         });
-      })
-      .then(function () {
-        formBlok.hidden = true;
-        bedankt.hidden = false;
-        bedankt.focus();
-      })
-      .catch(function (err) {
-        var msg = err && err.message && err.message !== 'onbekend' && err.message !== 'Failed to fetch'
-          ? err.message
-          : 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.';
-        toonFout(msg);
-      })
-      .then(function () {
-        knop.disabled = false;
-        knop.textContent = knopTekst;
-      });
+    }, function () {
+      knop.disabled = false;
+      knop.textContent = knopTekst;
+      toonFout('Vink eerst het vakje boven de knop aan. Zo weten we dat je geen robot bent.');
+    });
   });
 })();
