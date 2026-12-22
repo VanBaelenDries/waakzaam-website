@@ -1,6 +1,6 @@
 // Controle van een wachtlijst-inschrijving. Los van de worker, zodat het makkelijk te testen is.
 
-export const VOOR_WIE = ['Voor mezelf', 'Voor mijn ouder(s)', 'Voor ons allebei'];
+export const VOOR_WIE = ['Voor mezelf', 'Als cadeau voor iemand anders', 'Voor mezelf en iemand anders'];
 export const KANALEN = ['E-mail', 'Sms of WhatsApp', 'Telefoon', 'Brief in de bus'];
 export const FORMULES = ['Start', 'Compleet', 'Thuis', 'Weet ik nog niet'];
 

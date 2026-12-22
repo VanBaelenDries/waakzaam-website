@@ -55,8 +55,8 @@ _onder = ('<nav aria-label="Menu onderaan" class="menu-onder">'
 # Algemene voorwaarden in de voettekst van de startpagina.
 assert len(re.findall(r'<a href="[^"]*">Cookies</a>', body)) == 1
 body = re.sub(r'(<a href="[^"]*">Cookies</a>)', r'\1 · <a href="/voorwaarden">Voorwaarden</a>', body)
-assert body.count('Samen waakzaam tegen oplichting.</div>') == 1
-body = body.replace('Samen waakzaam tegen oplichting.</div>', 'Samen waakzaam tegen oplichting.</div>' + _onder)
+assert body.count('Jouw persoonlijke training tegen oplichting.</div>') == 1
+body = body.replace('Jouw persoonlijke training tegen oplichting.</div>', 'Jouw persoonlijke training tegen oplichting.</div>' + _onder)
 # (het anker 'boven' staat op <body>, want de kop blijft bovenaan plakken)
 body = re.sub(r'<nav(?![^>]*aria-label)', '<nav aria-label="Hoofdmenu"', body, count=1)
 assert '{{' not in body and 'sc-if' not in body, 'template left'
@@ -66,8 +66,8 @@ html = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waakzaam: samen waakzaam tegen oplichting</title>
-<meta name="description" content="Waakzaam helpt senioren in Vlaanderen phishing en oplichting herkennen met veilige oefenberichten, uitleg en een twijfellijn.">
+<title>Waakzaam: jouw persoonlijke training tegen oplichting</title>
+<meta name="description" content="Jouw persoonlijke training tegen oplichting. Veilige oefenberichten en rustige uitleg, in gewone taal.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/responsief.css">
