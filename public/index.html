@@ -7,210 +7,385 @@
 <meta name="description" content="Jouw persoonlijke training tegen oplichting. Veilige oefenberichten en rustige uitleg, in gewone taal.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/css/responsief.css">
+<link rel="stylesheet" href="/css/site.css">
 <script src="/js/anker.js" defer></script>
-<style>
-body{margin:0}
-a{color:#1B3FA8}a:hover{color:#122C78}
-input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2E9E78;outline-offset:2px}
-label:has(input:checked){border-color:#1B3FA8 !important;background:#F1F5FE}
-details[open] summary{color:#1B3FA8}
-.wl-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-</style>
 <script src="/js/wachtlijst.js" defer></script>
 </head>
 <body id="boven">
-<div style="background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #121A33; font-size: 18px; line-height: 1.6">
+<header class="kop">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Waakzaam, naar boven"><img src="/favicon.svg" width="34" height="38" alt=""><span class="naam">waakzaam</span><span class="slogan">jouw training<br>tegen oplichting</span></a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="/hoe-het-werkt">Hoe het werkt</a>
+      <a href="/formules">Formules</a>
+      <a href="/veiligheid">Veiligheid</a>
+      <a href="/vragen">Vragen</a>
+      <a href="/contact">Contact</a>
+      <a class="knop" href="#wachtlijst">Op de wachtlijst</a>
+    </nav>
+  </div>
+</header>
 
-  <header style="background: rgba(255,255,255,0.92); border-bottom: 1px solid #E3E7F0">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-      <a href="#top" aria-label="Waakzaam, naar boven" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="32" height="36" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #121A33">waakzaam</span><span aria-hidden="true" style="align-self: stretch; width: 1.5px; background: #C9D0E4; margin: 2px 6px"></span><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: #121A33">jouw training<br>tegen oplichting</span></a>
-      <nav aria-label="Hoofdmenu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 17px; font-weight: 500">
-        <a href="/hoe-het-werkt" style="color: #2A3350; text-decoration: none">Hoe het werkt</a>
-        <a href="/formules" style="color: #2A3350; text-decoration: none">Formules</a>
-        <a href="/veiligheid" style="color: #2A3350; text-decoration: none">Veiligheid</a>
-        <a href="/vragen" style="color: #2A3350; text-decoration: none">Vragen</a>
-        <a href="/contact" style="color: #2A3350; text-decoration: none">Contact</a>
-        <a href="#wachtlijst" style="background: #1B3FA8; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 12px">Op de wachtlijst</a>
-      </nav>
-    </div>
-  </header>
-
-  <section id="top" style="background: radial-gradient(900px 500px at 85% 10%, #E4F4EE 0%, rgba(228,244,238,0) 60%), radial-gradient(800px 500px at 0% 100%, #EAF0FD 0%, rgba(234,240,253,0) 60%), #FFFFFF">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 80px 24px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 56px; align-items: center">
-      <div style="display: flex; flex-direction: column; gap: 26px">
-        <div style="align-self: flex-start; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #1F7A5C; background: #FFFFFF; border: 1px solid #CDEBDF; padding: 6px 14px 6px 8px; border-radius: 999px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #2E9E78; box-shadow: 0 0 0 4px #E4F4EE"></span>Start in Vlaanderen in 2027</div>
-        <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance">Leer oplichting herkennen, <span style="color: #1B3FA8">vóór het echt gebeurt.</span></h1>
-        <p style="margin: 0; font-size: 20px; color: #3A4462; max-width: 540px; text-wrap: pretty">Waakzaam is een persoonlijke training. Je krijgt veilige oefenberichten die lijken op echte oplichting, per e-mail, sms, telefoon of brief. Na elke oefening leggen we rustig uit waar je op kan letten. Zo wordt herkennen een reflex.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-          <a href="#wachtlijst" style="background: #1B3FA8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 26px; border-radius: 14px; box-shadow: 0 10px 24px -10px rgba(27,63,168,0.6)">Zet me op de wachtlijst</a>
-          <a href="#hoe" style="color: #121A33; text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 22px; border-radius: 14px; border: 1.5px solid #DCE1EC; background: #FFFFFF">Hoe werkt het?</a>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px 24px"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #3A4462; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#2E9E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12 h18 M12 3 a14 14 0 0 1 0 18 M12 3 a14 14 0 0 0 0 18"></path></svg><span>Gegevens in Europa</span></div><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #3A4462; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#2E9E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"></rect><path d="M8 10 V7 a4 4 0 0 1 8 0 v3"></path></svg><span>Nooit echte codes</span></div><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #3A4462; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#2E9E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 C5 15 3 11.5 3 8.5 A4.5 4.5 0 0 1 12 6 A4.5 4.5 0 0 1 21 8.5 C21 11.5 19 15 12 20 Z"></path></svg><span>Met toestemming, altijd</span></div></div>
+<main>
+<section id="top" class="blauwvlak held">
+  <div class="wrap">
+    <div class="held-tekst">
+      <p class="label">Start in Vlaanderen in 2027</p>
+      <h1>Leer oplichting herkennen, <span>vóór het echt gebeurt.</span></h1>
+      <p class="inleiding">Waakzaam is een persoonlijke training. Je krijgt veilige oefenberichten die lijken op echte oplichting, per e-mail, sms, telefoon of brief. Na elke oefening leggen we rustig uit waar je op kan letten. Zo wordt herkennen een reflex.</p>
+      <div class="knoppen">
+        <a class="knop licht" href="#wachtlijst">Zet me op de wachtlijst</a>
+        <a class="knop open" href="#hoe">Hoe werkt het?</a>
       </div>
-      <div style="display: flex; justify-content: center; position: relative">
-        <div style="width: 340px; max-width: 100%; background: #121A33; border-radius: 46px; padding: 12px; box-shadow: 0 40px 80px -30px rgba(18,26,51,0.45)">
-          <div style="background: #F2F4F8; border-radius: 36px; padding: 26px 18px; display: flex; flex-direction: column; gap: 14px; min-height: 540px">
-            <div style="align-self: center; width: 90px; height: 24px; border-radius: 12px; background: #121A33"></div>
-            <div style="text-align: center; font-size: 13px; color: #4A5472">Berichten · vandaag 10:42</div>
-            <div style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 18px 18px 18px 6px; padding: 12px 14px; font-size: 15px; line-height: 1.45">Pakjesdienst: uw pakket kon niet geleverd worden. Betaal €1,99 extra verzendkosten via <span style="color: #1B3FA8; text-decoration: underline">pakjes-levering.info</span></div>
-            <div style="align-self: flex-end; max-width: 70%; background: #1B3FA8; color: #FFFFFF; border-radius: 18px 18px 6px 18px; padding: 10px 14px; font-size: 15px">Dit vertrouw ik niet.</div>
-            <div style="margin-top: 6px; background: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 30px -16px rgba(18,26,51,0.35)">
-              <div style="display: flex; align-items: center; gap: 10px"><svg width="22" height="25" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><div style="font-weight: 700; font-size: 16px">Goed gezien!</div></div>
-              <div style="font-size: 14px; line-height: 1.5; color: #3A4462">Dit was een oefening van Waakzaam. Je herkende het vreemde webadres en het kleine bedrag dat haast moest maken.</div>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 600; color: #1F7A5C; background: #E4F4EE; padding: 3px 10px; border-radius: 999px">vreemd webadres</span><span style="font-size: 12px; font-weight: 600; color: #1F7A5C; background: #E4F4EE; padding: 3px 10px; border-radius: 999px">haast</span><span style="font-size: 12px; font-weight: 600; color: #1F7A5C; background: #E4F4EE; padding: 3px 10px; border-radius: 999px">klein bedrag</span></div>
-            </div>
-          </div>
+      <ul class="beloften">
+        <li><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#wereld"/></svg>Gegevens in Europa</li>
+        <li><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#slot"/></svg>Nooit echte codes</li>
+        <li><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#hart"/></svg>Met toestemming, altijd</li>
+      </ul>
+    </div>
+    <div class="beeld">
+      <img class="schildvorm" src="/img/schild.svg" width="480" height="600" alt="">
+      <div class="gsm">
+        <div class="scherm">
+          <p class="tijd">Berichten · vandaag 10:42</p>
+          <p class="bel">Pakjesdienst: uw pakket kon niet geleverd worden. Betaal €1,99 extra verzendkosten via <span>pakjes-levering.info</span></p>
+          <p class="antwoord">Dit vertrouw ik niet.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
-      <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Waarom nu</div>
-      <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; max-width: 780px">Oplichters worden slimmer. Met AI en gelekte gegevens lijken hun berichten echter dan ooit.</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
-        <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #1B3FA8">€93 miljoen</div><div style="color: #3A4462">buit via phishing in België in 2025, bijna het dubbele van 2024</div></div>
-        <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #1B3FA8">10 miljoen</div><div style="color: #3A4462">verdachte berichten doorgestuurd naar Safeonweb in 2025</div></div>
-        <div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #1B3FA8">6 op 10</div><div style="color: #3A4462">Belgen kreeg in drie maanden minstens één phishingpoging</div></div>
-      </div>
-      <div style="font-size: 14px; color: #4A5472">Bronnen: Febelfin (2026), Centrum voor Cybersecurity België (2026), Test Aankoop (oktober 2025).</div>
-    </div>
-  </section>
-
-  <section id="bescherming" style="background: #EAF0FD">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px; align-items: center">
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Waarom oefenen</div>
-        <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance">Oplichting zelf herkennen is je sterkste bescherming.</h2>
-        <p style="margin: 0; color: #3A4462">Oplichters vinden altijd een weg naar jou. Filters en je bank houden veel tegen, maar niet alles. Wie de technieken van oplichters herkent, wapent zich ertegen. Dat leer je niet uit een folder met tips, wel door te oefenen.</p>
-      </div>
-      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="background: #FFFFFF; border-radius: 20px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start"><div style="width: 48px; height: 48px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 h3 l2 5 -2.5 1.5 a11 11 0 0 0 6 6 L15 14 l5 2 v3 a2 2 0 0 1 -2 2 A16 16 0 0 1 3 6 a2 2 0 0 1 2 -2"></path></svg></div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 20px; font-weight: 800; color: #121A33">Oplichters kunnen je altijd bereiken</div><div style="color: #3A4462">Per telefoon, sms, WhatsApp, e-mail of een brief in de bus. Geen enkel filter houdt alles tegen.</div></div></li><li style="background: #FFFFFF; border-radius: 20px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start"><div style="width: 48px; height: 48px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C12 3 6 10 6 14 a6 6 0 0 0 12 0 C18 10 12 3 12 3 Z"></path></svg></div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 20px; font-weight: 800; color: #121A33">Datalekken maken het makkelijker</div><div style="color: #3A4462">Bij steeds meer bedrijven lekken persoonlijke gegevens uit, zoals namen, adressen en telefoonnummers. Oplichters gebruiken die om valse berichten echter dan ooit te doen lijken.</div></div></li><li style="background: #FFFFFF; border-radius: 20px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start"><div style="width: 48px; height: 48px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1F7A5C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 l4.5 4.5 L19 7.5"></path></svg></div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 20px; font-weight: 800; color: #121A33">Oefenen maakt het verschil</div><div style="color: #3A4462">Wie de technieken van oplichters al eens veilig heeft gezien, herkent ze sneller als het echt gebeurt.</div></div></li></ul>
-    </div>
-  </section>
-
-  <section id="voorwie" style="background: #FFFFFF">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Persoonlijk</div>
-      <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance">Persoonlijk, op jouw tempo.</h2>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
-        <div style="background: #F5F7FB; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><div style="width: 56px; height: 56px; border-radius: 18px; background: #EAF0FD; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 h16 v11 H9 l-5 4 Z"></path></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 24px; font-weight: 800">Uitleg in gewone taal</div><div style="color: #3A4462">Geen technische kennis nodig: een smartphone en e-mailadres volstaan.</div></div>
-        <div style="background: #F5F7FB; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><div style="width: 56px; height: 56px; border-radius: 18px; background: #E4F4EE; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1F7A5C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 6 V12 C20 16.5 16.5 19.5 12 21 C7.5 19.5 4 16.5 4 12 V6 Z"></path><path d="M8.5 12 l2.5 2.5 L15.5 10"></path></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 24px; font-weight: 800">Veilig en met toestemming</div><div style="color: #3A4462">Je kiest zelf de kanalen en je kan altijd stoppen.</div></div>
-        <div style="background: #F5F7FB; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><div style="width: 56px; height: 56px; border-radius: 18px; background: #EAF0FD; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 V10 M12 20 V4 M19 20 V14"></path></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 24px; font-weight: 800">Je ziet je vooruitgang</div><div style="color: #3A4462">Na elke oefening krijg je uitleg, en in je rapport zie je wat al goed gaat.</div></div>
-      </div>
-      <div id="cadeautip" style="background: #E4F4EE; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; gap: 12px; align-items: center"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1F7A5C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 C5 15 3 11.5 3 8.5 A4.5 4.5 0 0 1 12 6 A4.5 4.5 0 0 1 21 8.5 C21 11.5 19 15 12 20 Z"></path></svg><div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Cadeautip</div></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Geef Waakzaam aan je ouders.</div><div style="color: #3A4462">Je ouders geven zelf toestemming voor de oefenberichten. Willen ze dat, dan kunnen jullie samen het rapport met de resultaten inkijken.</div></div>
-    </div>
-  </section>
-
-  <section id="hoe">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Zo werkt het</div>
-        <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance">Vier stappen, een jaar lang aan je zijde.</h2>
-        <p style="margin: 0; color: #3A4462">Persoonlijk, in gewone taal en op jouw tempo.</p>
-      </div>
-      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px"><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 44px; height: 44px; border-radius: 14px; background: #1B3FA8; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', Inter, sans-serif">1</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em">Toestemming geven</div><div style="color: #3A4462; font-size: 17px">Je kiest zelf welke kanalen we mogen gebruiken en geeft schriftelijk toestemming. Heb je vragen? Je kan ons altijd bellen of mailen.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 44px; height: 44px; border-radius: 14px; background: #1B3FA8; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', Inter, sans-serif">2</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em">Leren</div><div style="color: #3A4462; font-size: 17px">Korte video's in de Waakzaam-app en een duidelijke brochure over de trucs van vandaag: de valse bankbediende, het pakje, "Hallo mama" en nepbeleggingen.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 44px; height: 44px; border-radius: 14px; background: #1B3FA8; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', Inter, sans-serif">3</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em">Veilig oefenen</div><div style="color: #3A4462; font-size: 17px">Ongeveer twee keer per maand een oefenbericht. Klik je erop? Dan krijg je meteen rustige uitleg, zonder enig risico.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><div style="width: 44px; height: 44px; border-radius: 14px; background: #1B3FA8; color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', Inter, sans-serif">4</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.01em">Vooruitgang zien</div><div style="color: #3A4462; font-size: 17px">Een helder rapport: wat ging goed, waar let je nog beter op, en welke trucs komen eraan. Bij Compleet en Thuis elk kwartaal.</div></li></ol>
-      <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 12px">
-        <div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 22px; font-weight: 800">Jij kiest hoe we oefenen</div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px"><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><div style="width: 52px; height: 52px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7 L12 13 L20 7"></path></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 20px">E-mail</div><div style="color: #3A4462; font-size: 17px">Valse facturen, "uw account wordt geblokkeerd" en nepwinacties.</div></div><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><div style="width: 52px; height: 52px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 a3 3 0 0 1 3 -3 h10 a3 3 0 0 1 3 3 v8 a3 3 0 0 1 -3 3 h-7 l-4 4 v-4 h0 a3 3 0 0 1 -2 -3 z"></path><path d="M8 9 h8 M8 12 h5"></path></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 20px">Sms en WhatsApp</div><div style="color: #3A4462; font-size: 17px">Pakjesberichten, "Hallo mama, nieuw nummer" en valse betaalverzoeken.</div></div><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><div style="width: 52px; height: 52px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 h3 l2 5 -2.5 1.5 a11 11 0 0 0 6 6 L16 13 l5 2 v3 a2 2 0 0 1 -2 2 A16 16 0 0 1 4 5 a2 2 0 0 1 2 -2 z"></path></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 20px">Telefoon</div><div style="color: #3A4462; font-size: 17px">Een vriendelijke "bankmedewerker" die haast maakt. Wij vragen nooit codes.</div></div><div style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px"><div style="width: 52px; height: 52px; border-radius: 16px; background: #EAF0FD; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none" fill="none" stroke="#1B3FA8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9 h6 M7 12 h4"></path><rect x="14" y="12" width="4" height="4"></rect></svg></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 20px">Brief in de bus</div><div style="color: #3A4462; font-size: 17px">Een valse factuur met QR-code. Die brengt je altijd naar onze eigen uitlegpagina.</div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="formules" style="background: #FFFFFF">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Formules</div>
-        <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance">Kies wat bij je past.</h2>
-        <p style="margin: 0; color: #3A4462">Prijzen inclusief btw. Op de wachtlijst? Dan krijg je een persoonlijke code en kost je eerste jaar Compleet €375.</p>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; align-items: stretch"><div style="background: #FFFFFF; color: #121A33; border: 1px solid #E3E7F0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px"><div style="height: 26px"></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 24px; font-weight: 800">Start</div><div style="color: #3A4462; font-size: 16px">6 maanden</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">€450</div><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: #3A4462"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>De Waakzaam-app met video's en uitleg na elke oefening</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Twee oefeningen per maand via e-mail en sms</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Eindrapport</span></li></ul></div><div style="background: #121A33; color: #FFFFFF; border: 1px solid #121A33; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px"><div style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #0E4A37; background: #7FD6B5; padding: 4px 12px; border-radius: 999px">Aanbevolen</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 24px; font-weight: 800">Compleet</div><div style="color: #C9D0E4; font-size: 16px">12 maanden</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">€750 per jaar</div><a href="/#wachtlijst" style="display: flex; flex-direction: column; gap: 2px; background: #E4F4EE; color: #0E4A37; text-decoration: none; border-radius: 16px; padding: 14px 16px"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Op de wachtlijst?</span><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.01em">Je eerste jaar: €375</span><span style="font-size: 16px">Je krijgt een persoonlijke code. Schrijf je in →</span></a><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: #C9D0E4"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#7FD6B5"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Alles van Start, een heel jaar lang</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#7FD6B5"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Ook oefeningen via de telefoon</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#7FD6B5"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Ook oefenbrieven in de bus, zoals een valse factuur met QR-code</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#7FD6B5"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Rapport elk kwartaal</span></li></ul></div><div style="background: #FFFFFF; color: #121A33; border: 1px solid #E3E7F0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px"><div style="height: 26px"></div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 24px; font-weight: 800">Thuis</div><div style="color: #3A4462; font-size: 16px">12 maanden</div><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">€1.500 per jaar</div><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: #3A4462"><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Alles van Compleet</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Twee huisbezoeken per jaar met persoonlijke uitleg, op je eigen toestel</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Jij stelt de vragen: geef ze vooraf door, dan bereiden we het bezoek voor</span></li></ul></div></div>
-    </div>
-  </section>
-
-  <section id="veilig">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px; align-items: start">
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C">Veiligheid</div>
-        <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance">Veilig oefenen, met respect.</h2>
-        <p style="margin: 0; color: #3A4462">Een oefening mag nooit echte schade aanrichten. Daarom gelden bij Waakzaam vaste afspraken, voor elke deelnemer.</p>
-        <div style="background: #1B3FA8; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; gap: 18px; align-items: flex-start"><svg width="40" height="45" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#FFFFFF"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#7FD6B5"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#1B3FA8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800; font-size: 20px">Nooit echte schade</div><div style="font-size: 17px; line-height: 1.55; color: #DCE4FA">Klik je op een oefening, dan kom je altijd bij ons terecht met uitleg. Er gaat nooit echt geld of informatie verloren.</div></div></div>
-      </div>
-      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px"><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><strong>We vragen nooit echte codes, wachtwoorden of bankgegevens.</strong> Ook niet in een oefening.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><strong>Jij kiest de kanalen</strong> en kan op elk moment pauzeren of stoppen.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><strong>Elke oefening wordt onthuld.</strong> Na elke oefening krijg je uitleg, ook als je niets merkte.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><strong>Geen echte namen van banken of overheden</strong> zonder hun akkoord, en geen paniekscenario's.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><strong>Oefenbrieven alleen als je dat kiest.</strong> Een QR-code leidt altijd naar onze eigen uitlegpagina. Er wordt nooit echt iets betaald.</div></li><li style="background: #FFFFFF; border: 1px solid #E3E7F0; border-radius: 24px; border-radius: 18px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div><strong>Je gegevens blijven in Europa</strong> en worden nooit verkocht of gedeeld.</div></li></ul>
-    </div>
-  </section>
-
-  <section id="wachtlijst" style="background: radial-gradient(700px 400px at 100% 0%, rgba(46,158,120,0.25) 0%, rgba(46,158,120,0) 60%), #121A33; color: #FFFFFF">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: start">
-      <div style="display: flex; flex-direction: column; gap: 18px">
-        <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F7A5C; color: #7FD6B5">Wachtlijst</div>
-        <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; font-size: clamp(34px, 4vw, 46px)">Wees er als eerste bij.</h2>
-        <p style="margin: 0; color: #C9D0E4">We starten met een kleine groep deelnemers in Vlaanderen. Wie nu inschrijft, hoort als eerste wanneer we beginnen en krijgt een persoonlijke code: dan kost je eerste jaar Compleet €375.</p>
-        <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #E4E8F3">
-          <li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Inschrijven is gratis en verplicht je tot niets</span></li>
-          <li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Persoonlijke code: je eerste jaar Compleet kost €375</span></li>
-          <li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="11" fill="#2E9E78"></circle><path d="M7 12.5 L10.5 16 L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Uitschrijven kan met één klik</span></li>
+      <div class="uitleg">
+        <p class="titel"><img src="/favicon.svg" width="24" height="27" alt="">Goed gezien!</p>
+        <p>Dit was een oefening van Waakzaam. Je herkende het vreemde webadres en het kleine bedrag dat haast moest maken.</p>
+        <ul>
+          <li>vreemd webadres</li>
+          <li>haast</li>
+          <li>klein bedrag</li>
         </ul>
       </div>
-      <div style="background: #FFFFFF; color: #121A33; border-radius: 28px; padding: 34px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.5)">
-        <div id="wl-formblok">
-          <form id="wachtlijst-form" action="/api/wachtlijst" method="post" novalidate style="display: flex; flex-direction: column; gap: 20px">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
-              <div style="display: flex; flex-direction: column; gap: 6px"><label for="wl-naam" style="font-weight: 600; font-size: 16px">Voornaam</label><input id="wl-naam" name="voornaam" type="text" maxlength="60" autocomplete="given-name" style="font: inherit; font-size: 18px; padding: 13px 14px; border: 1.5px solid #B9C1D6; border-radius: 12px; background: #FFFFFF; color: #121A33"></div>
-              <div style="display: flex; flex-direction: column; gap: 6px"><label for="wl-pc" style="font-weight: 600; font-size: 16px">Postcode</label><input id="wl-pc" name="postcode" type="text" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="postal-code" style="font: inherit; font-size: 18px; padding: 13px 14px; border: 1.5px solid #B9C1D6; border-radius: 12px; background: #FFFFFF; color: #121A33"></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 6px"><label for="wl-mail" style="font-weight: 600; font-size: 16px">E-mailadres</label><input id="wl-mail" name="email" type="email" maxlength="200" required autocomplete="email" style="font: inherit; font-size: 18px; padding: 13px 14px; border: 1.5px solid #B9C1D6; border-radius: 12px; background: #FFFFFF; color: #121A33"><div style="font-size: 14px; color: #4A5472">We sturen je alleen nieuws over de start.</div></div>
-            <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
-              <legend style="font-weight: 600; font-size: 16px; margin-bottom: 8px; padding: 0">Voor wie is het?</legend>
-              <label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Voor mezelf" type="radio" name="voorwie" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Voor mezelf</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Als cadeau voor iemand anders" type="radio" name="voorwie" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Als cadeau voor iemand anders</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Voor mezelf en iemand anders" type="radio" name="voorwie" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Voor mezelf en iemand anders</span></label>
-            </fieldset>
-            <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
-              <legend style="font-weight: 600; font-size: 16px; margin-bottom: 8px; padding: 0">Hoe wil je oefenen? Kies er gerust meerdere.</legend>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px"><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="E-mail" type="checkbox" name="kanaal" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>E-mail</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Sms of WhatsApp" type="checkbox" name="kanaal" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Sms of WhatsApp</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Telefoon" type="checkbox" name="kanaal" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Telefoon</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Brief in de bus" type="checkbox" name="kanaal" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Brief in de bus</span></label></div>
-            </fieldset>
-            <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
-              <legend style="font-weight: 600; font-size: 16px; margin-bottom: 8px; padding: 0">Welke formule spreekt je het meest aan?</legend>
-              <label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Start" type="radio" name="formule" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Start · €450 voor 6 maanden</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Compleet" type="radio" name="formule" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Compleet · €750 per jaar</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Thuis" type="radio" name="formule" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Thuis, met huisbezoeken · €1.500 per jaar</span></label><label style="display: flex; gap: 12px; align-items: center; font-size: 17px; border: 1.5px solid #DCE1EC; border-radius: 12px; padding: 12px 14px; cursor: pointer"><input value="Weet ik nog niet" type="radio" name="formule" style="width: 22px; height: 22px; flex: none; accent-color: #1B3FA8; margin: 0"><span>Weet ik nog niet</span></label>
-            </fieldset>
-            <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #3A4462"><input type="checkbox" name="akkoord" value="ja" required style="width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: #1B3FA8"><span>Ik ga akkoord dat Waakzaam mijn gegevens gebruikt om me over de start te informeren, volgens de <a href="/privacy">privacyverklaring</a>.</span></label>
-            <div class="wl-hp" aria-hidden="true"><label for="wl-website">Laat dit veld leeg</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <div id="wl-turnstile" data-sitekey=""></div>
-            <div id="wl-fout" role="alert" hidden style="background: #FDECEC; border: 1px solid #F3B7B7; color: #7A1616; border-radius: 12px; padding: 12px 14px; font-size: 16px"></div>
-            <button type="submit" style="font: inherit; font-weight: 700; font-size: 18px; background: #1B3FA8; color: #FFFFFF; border: 0; border-radius: 14px; padding: 17px 24px; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(27,63,168,0.6)">Zet me op de wachtlijst</button>
-          </form>
-        </div>
-        <div id="wl-bedankt" hidden tabindex="-1">
-          <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
-            <svg width="52" height="58" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <div style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">Bedankt, je staat op de lijst!</div>
-            <div style="color: #3A4462">Je krijgt zo een e-mail om je inschrijving te bevestigen. Kijk ook even in je map met ongewenste berichten.</div>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer id="contact" style="background: #FFFFFF; border-top: 1px solid #E3E7F0">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-direction: column; gap: 32px">
-      <div style="background: #FFF6E5; border: 1px solid #F3DDAE; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; color: #4A3B12">
-        <div style="font-weight: 700; color: #2B2108">Slachtoffer van echte fraude?</div>
-        <div>Bel meteen je bank en Card Stop op <strong>078 170 170</strong>, en doe aangifte bij de politie. Verdachte berichten stuur je door naar verdacht@safeonweb.be.</div>
+<section class="cijfers">
+  <div class="wrap">
+    <p class="label">Waarom nu</p>
+    <h2>Oplichters worden slimmer. Met AI en gelekte gegevens lijken hun berichten echter dan ooit.</h2>
+    <dl>
+      <div>
+        <dt>buit via phishing in België in 2025, bijna het dubbele van 2024</dt>
+        <dd>€93 miljoen</dd>
       </div>
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: 15px; color: #3A4462">
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <div style="display: flex; align-items: center; gap: 10px"><svg width="26" height="29" viewBox="0 0 64 72" aria-hidden="true" style="flex: none"><path d="M31 6 L8 14 V34 C8 51 18.5 61 31 66 Z" fill="#1B3FA8"></path><path d="M33 6 L56 14 V34 C56 51 45.5 61 33 66 Z" fill="#2E9E78"></path><path d="M20 37 L29 46 L45 27" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #121A33">waakzaam</span></div>
-          <div>Jouw persoonlijke training tegen oplichting.</div><nav aria-label="Menu onderaan" class="menu-onder"><a href="/hoe-het-werkt">Hoe het werkt</a><a href="/formules">Formules</a><a href="/veiligheid">Veiligheid</a><a href="/vragen">Vragen</a><a href="/contact">Contact</a><a href="#wachtlijst">Op de wachtlijst</a><a href="#boven" class="naar-boven">↑ Naar boven</a></nav>
+      <div>
+        <dt>verdachte berichten doorgestuurd naar Safeonweb in 2025</dt>
+        <dd>10 miljoen</dd>
+      </div>
+      <div>
+        <dt>Belgen kreeg in drie maanden minstens één phishingpoging</dt>
+        <dd>6 op 10</dd>
+      </div>
+    </dl>
+    <p class="bron">Bronnen: Febelfin (2026), Centrum voor Cybersecurity België (2026), Test Aankoop (oktober 2025).</p>
+  </div>
+</section>
+
+<section id="bescherming" class="vak">
+  <div class="wrap twee">
+    <div class="blijft">
+      <p class="label">Waarom oefenen</p>
+      <h2>Oplichting zelf herkennen is je sterkste bescherming.</h2>
+      <p class="inleiding">Oplichters vinden altijd een weg naar jou. Filters en je bank houden veel tegen, maar niet alles. Wie de technieken van oplichters herkent, wapent zich ertegen. Dat leer je niet uit een folder met tips, wel door te oefenen.</p>
+    </div>
+    <ul class="redenen lijnen">
+      <li>
+        <div class="icovak"><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#telefoon"/></svg></div>
+        <div>
+          <h3>Oplichters kunnen je altijd bereiken</h3>
+          <p>Per telefoon, sms, WhatsApp, e-mail of een brief in de bus. Geen enkel filter houdt alles tegen.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 4px; text-align: right">
-          <div>Waakzaam is in opstart. Een initiatief van Dries Van Baelen · info@waakzaam.com</div>
-          <div><a href="/privacy">Privacyverklaring</a> · <a href="/privacy#cookies">Cookies</a> · <a href="/voorwaarden">Voorwaarden</a> · <a href="mailto:info@waakzaam.com">Contact</a></div>
+      </li>
+      <li>
+        <div class="icovak"><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#druppel"/></svg></div>
+        <div>
+          <h3>Datalekken maken het makkelijker</h3>
+          <p>Bij steeds meer bedrijven lekken persoonlijke gegevens uit, zoals namen, adressen en telefoonnummers. Oplichters gebruiken die om valse berichten echter dan ooit te doen lijken.</p>
+        </div>
+      </li>
+      <li>
+        <div class="icovak"><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#vink"/></svg></div>
+        <div>
+          <h3>Oefenen maakt het verschil</h3>
+          <p>Wie de technieken van oplichters al eens veilig heeft gezien, herkent ze sneller als het echt gebeurt.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="voorwie" class="vak mist">
+  <div class="wrap">
+    <div class="sectiekop">
+      <p class="label">Persoonlijk</p>
+      <h2>Persoonlijk, op jouw tempo.</h2>
+    </div>
+    <ul class="drie">
+      <li>
+        <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#praat"/></svg>
+        <h3>Uitleg in gewone taal</h3>
+        <p>Geen technische kennis nodig: een smartphone en e-mailadres volstaan.</p>
+      </li>
+      <li>
+        <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#schild"/></svg>
+        <h3>Veilig en met toestemming</h3>
+        <p>Je kiest zelf de kanalen en je kan altijd stoppen.</p>
+      </li>
+      <li>
+        <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#grafiek"/></svg>
+        <h3>Je ziet je vooruitgang</h3>
+        <p>Na elke oefening krijg je uitleg, en in je rapport zie je wat al goed gaat.</p>
+      </li>
+    </ul>
+    <div id="cadeautip" class="cadeau">
+      <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#hart"/></svg>
+      <div>
+        <p class="label">Cadeautip</p>
+        <h3 class="titel">Geef Waakzaam aan je ouders.</h3>
+        <p>Je ouders geven zelf toestemming voor de oefenberichten. Willen ze dat, dan kunnen jullie samen het rapport met de resultaten inkijken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hoe" class="vak">
+  <div class="wrap">
+    <div class="sectiekop">
+      <p class="label">Zo werkt het</p>
+      <h2>Vier stappen, een jaar lang aan je zijde.</h2>
+      <p class="inleiding">Persoonlijk, in gewone taal en op jouw tempo.</p>
+    </div>
+    <ol class="stappen">
+      <li>
+        <h3>Toestemming geven</h3>
+        <p>Je kiest zelf welke kanalen we mogen gebruiken en geeft schriftelijk toestemming. Heb je vragen? Je kan ons altijd bellen of mailen.</p>
+      </li>
+      <li>
+        <h3>Leren</h3>
+        <p>Korte video's in de Waakzaam-app en een duidelijke brochure over de technieken van oplichters: de valse bankbediende, het pakje, "Hallo mama" en nepbeleggingen.</p>
+      </li>
+      <li>
+        <h3>Veilig oefenen</h3>
+        <p>Ongeveer twee keer per maand een oefenbericht. Klik je erop? Dan krijg je meteen rustige uitleg, zonder enig risico.</p>
+      </li>
+      <li>
+        <h3>Vooruitgang zien</h3>
+        <p>Een helder rapport: wat ging goed, waar let je nog beter op, en welke technieken van oplichters komen eraan. Bij Compleet en Thuis elk kwartaal.</p>
+      </li>
+    </ol>
+    <div class="kanalen">
+      <h3>Jij kiest hoe we oefenen</h3>
+      <ul>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#mail"/></svg>
+          <p class="naam">E-mail</p>
+          <p>Valse facturen, "uw account wordt geblokkeerd" en nepwinacties.</p>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#sms"/></svg>
+          <p class="naam">Sms en WhatsApp</p>
+          <p>Pakjesberichten, "Hallo mama, nieuw nummer" en valse betaalverzoeken.</p>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#telefoon"/></svg>
+          <p class="naam">Telefoon</p>
+          <p>Een vriendelijke "bankmedewerker" die haast maakt. Wij vragen nooit codes.</p>
+        </li>
+        <li>
+          <svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#brief"/></svg>
+          <p class="naam">Brief in de bus</p>
+          <p>Een valse factuur met QR-code. Die brengt je altijd naar onze eigen uitlegpagina.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="formules" class="vak mist">
+  <div class="wrap">
+    <div class="sectiekop">
+      <p class="label">Formules</p>
+      <h2>Kies wat bij je past.</h2>
+      <p class="inleiding">Prijzen inclusief btw. Op de wachtlijst? Dan krijg je een persoonlijke code en kost je eerste jaar Compleet €375.</p>
+    </div>
+    <ul class="prijzen">
+      <li>
+        <h3>Start</h3>
+        <p class="looptijd">6 maanden</p>
+        <p class="bedrag">€450</p>
+        <ul class="vinkjes">
+          <li>De Waakzaam-app met video's en uitleg na elke oefening</li>
+          <li>Twee oefeningen per maand via e-mail en sms</li>
+          <li>Eindrapport</li>
+        </ul>
+      </li>
+      <li class="top">
+        <p class="pil">Aanbevolen</p>
+        <h3>Compleet</h3>
+        <p class="looptijd">12 maanden</p>
+        <p class="bedrag">€750 <small>per jaar</small></p>
+        <ul class="vinkjes">
+          <li>Alles van Start, een heel jaar lang</li>
+          <li>Ook oefeningen via de telefoon</li>
+          <li>Ook oefenbrieven in de bus, zoals een valse factuur met QR-code</li>
+          <li>Rapport elk kwartaal</li>
+        </ul>
+        <a class="aanbod" href="#wachtlijst"><span class="vraag">Op de wachtlijst?</span> <span class="groot">Je eerste jaar: €375</span> <span>Je krijgt een persoonlijke code. Schrijf je in&nbsp;→</span></a>
+      </li>
+      <li>
+        <h3>Thuis</h3>
+        <p class="looptijd">12 maanden</p>
+        <p class="bedrag">€1.500 <small>per jaar</small></p>
+        <ul class="vinkjes">
+          <li>Alles van Compleet</li>
+          <li>Twee huisbezoeken per jaar met persoonlijke uitleg, op je eigen toestel</li>
+          <li>Jij stelt de vragen: geef ze vooraf door, dan bereiden we het bezoek voor</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="veilig" class="vak">
+  <div class="wrap twee">
+    <div class="blijft">
+      <p class="label">Veiligheid</p>
+      <h2>Veilig oefenen, met respect.</h2>
+      <p class="inleiding">Een oefening mag nooit echte schade aanrichten. Daarom gelden bij Waakzaam vaste afspraken, voor elke deelnemer.</p>
+      <div class="belofte">
+        <div class="merkteken"><img src="/favicon.svg" width="32" height="36" alt=""></div>
+        <div>
+          <h3>Nooit echte schade</h3>
+          <p>Klik je op een oefening, dan kom je altijd bij ons terecht met uitleg. Er gaat nooit echt geld of informatie verloren.</p>
         </div>
       </div>
     </div>
-  </footer>
-</div>
+    <ul class="vinkjes afspraken lijnen">
+      <li><strong>We vragen nooit echte codes, wachtwoorden of bankgegevens.</strong> Ook niet in een oefening.</li>
+      <li><strong>Jij kiest de kanalen</strong> en kan op elk moment pauzeren of stoppen.</li>
+      <li><strong>Elke oefening wordt onthuld.</strong> Na elke oefening krijg je uitleg, ook als je niets merkte.</li>
+      <li><strong>Geen echte namen van banken of overheden</strong> zonder hun akkoord, en geen paniekscenario's.</li>
+      <li><strong>Oefenbrieven alleen als je dat kiest.</strong> Een QR-code leidt altijd naar onze eigen uitlegpagina. Er wordt nooit echt iets betaald.</li>
+      <li><strong>Je gegevens blijven in Europa</strong> en worden nooit verkocht of gedeeld.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="wachtlijst" class="vak blauwvlak op-blauw wachtlijst">
+  <div class="wrap">
+    <div class="blijft">
+      <p class="label">Wachtlijst</p>
+      <h2>Wees er als eerste bij.</h2>
+      <p class="inleiding">We starten met een kleine groep deelnemers in Vlaanderen. Wie nu inschrijft, hoort als eerste wanneer we beginnen en krijgt een persoonlijke code: dan kost je eerste jaar Compleet €375.</p>
+      <ul class="vinkjes">
+        <li>Inschrijven is gratis en verplicht je tot niets</li>
+        <li>Persoonlijke code: je eerste jaar Compleet kost €375</li>
+        <li>Uitschrijven kan met één klik</li>
+      </ul>
+    </div>
+    <div class="kaart">
+      <div id="wl-formblok">
+        <form id="wachtlijst-form" action="/api/wachtlijst" method="post" novalidate>
+          <div class="veldenrij smal">
+            <div class="veld"><label for="wl-naam">Voornaam</label><input id="wl-naam" name="voornaam" type="text" maxlength="60" autocomplete="given-name"></div>
+            <div class="veld"><label for="wl-pc">Postcode</label><input id="wl-pc" name="postcode" type="text" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="postal-code"></div>
+          </div>
+          <div class="veld">
+            <label for="wl-mail">E-mailadres</label>
+            <input id="wl-mail" name="email" type="email" maxlength="200" required autocomplete="email">
+            <p class="hulp">We sturen je alleen nieuws over de start.</p>
+          </div>
+          <fieldset>
+            <legend>Voor wie is het?</legend>
+            <div class="keuzes">
+              <label class="keuze"><input value="Voor mezelf" type="radio" name="voorwie"><span>Voor mezelf</span></label>
+              <label class="keuze"><input value="Als cadeau voor iemand anders" type="radio" name="voorwie"><span>Als cadeau voor iemand anders</span></label>
+              <label class="keuze"><input value="Voor mezelf en iemand anders" type="radio" name="voorwie"><span>Voor mezelf en iemand anders</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Hoe wil je oefenen? Kies er gerust meerdere.</legend>
+            <div class="keuzes per2">
+              <label class="keuze"><input value="E-mail" type="checkbox" name="kanaal"><span>E-mail</span></label>
+              <label class="keuze"><input value="Sms of WhatsApp" type="checkbox" name="kanaal"><span>Sms of WhatsApp</span></label>
+              <label class="keuze"><input value="Telefoon" type="checkbox" name="kanaal"><span>Telefoon</span></label>
+              <label class="keuze"><input value="Brief in de bus" type="checkbox" name="kanaal"><span>Brief in de bus</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Welke formule spreekt je het meest aan?</legend>
+            <div class="keuzes">
+              <label class="keuze"><input value="Start" type="radio" name="formule"><span>Start · €450 voor 6 maanden</span></label>
+              <label class="keuze"><input value="Compleet" type="radio" name="formule"><span>Compleet · €750 per jaar</span></label>
+              <label class="keuze"><input value="Thuis" type="radio" name="formule"><span>Thuis, met huisbezoeken · €1.500 per jaar</span></label>
+              <label class="keuze"><input value="Weet ik nog niet" type="radio" name="formule"><span>Weet ik nog niet</span></label>
+            </div>
+          </fieldset>
+          <label class="akkoord"><input type="checkbox" name="akkoord" value="ja" required><span>Ik ga akkoord dat Waakzaam mijn gegevens gebruikt om me over de start te informeren, volgens de <a href="/privacy">privacyverklaring</a>.</span></label>
+          <div class="wl-hp" aria-hidden="true"><label for="wl-website">Laat dit veld leeg</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div id="wl-turnstile" data-sitekey=""></div>
+          <div id="wl-fout" class="fout" role="alert" hidden></div>
+          <button class="knop" type="submit">Zet me op de wachtlijst</button>
+        </form>
+      </div>
+      <div id="wl-bedankt" class="bedankt" hidden tabindex="-1">
+        <img src="/img/vink.svg" width="64" height="64" alt="">
+        <p class="titel">Bedankt, je staat op de lijst!</p>
+        <p>Je krijgt zo een e-mail om je inschrijving te bevestigen. Kijk ook even in je map met ongewenste berichten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="onder">
+  <div class="wrap">
+    <div class="noodhulp">
+      <p class="titel">Slachtoffer van echte fraude?</p>
+      <p>Bel meteen je bank en Card Stop op <strong>078&nbsp;170&nbsp;170</strong>, en doe aangifte bij de politie. Verdachte berichten stuur je door naar verdacht@safeonweb.be.</p>
+    </div>
+    <div class="kolommen">
+      <div>
+        <div class="logo"><img src="/favicon.svg" width="30" height="34" alt=""><span class="naam">waakzaam</span></div>
+        <p>Jouw persoonlijke training tegen oplichting.</p>
+      </div>
+      <div>
+        <p class="kopje">Aanbod</p>
+        <ul>
+          <li><a href="/hoe-het-werkt">Hoe het werkt</a></li>
+          <li><a href="/formules">Formules</a></li>
+          <li><a href="/formules#cadeau">Cadeau geven</a></li>
+          <li><a href="/#wachtlijst">Op de wachtlijst</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kopje">Hulp</p>
+        <ul>
+          <li><a href="/vragen">Veelgestelde vragen</a></li>
+          <li><a href="/veiligheid">Veiligheid</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kopje">Juridisch</p>
+        <ul>
+          <li><a href="/privacy">Privacyverklaring</a></li>
+          <li><a href="/privacy#cookies">Cookies</a></li>
+          <li><a href="/voorwaarden">Voorwaarden</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slot">
+      <p>Waakzaam is in opstart. Een initiatief van Dries Van Baelen · <a href="mailto:info@waakzaam.com">info@waakzaam.com</a></p>
+      <p><a href="#boven">↑ Naar boven</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
