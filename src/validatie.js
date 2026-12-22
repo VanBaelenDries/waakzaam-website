@@ -65,8 +65,6 @@ export function controleer(invoer) {
       voorwie,
       kanalen,
       formule,
-      // Aparte, vrije toestemming om te volgen of iemand mails opent en op links klikt.
-      volgen: invoer.volgen === true,
       bron: typeof invoer.bron === 'string' && BRON.test(invoer.bron) ? invoer.bron : 'onbekend',
     },
   };

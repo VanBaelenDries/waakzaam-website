@@ -44,8 +44,8 @@ async function controleerTurnstile(token, ip, env) {
   }
 }
 
-function vraagBevestiging(inschrijving, lijstId, env, siteUrl, extra) {
-  return fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
+async function naarBrevo(inschrijving, lijstId, env, siteUrl) {
+  const res = await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
     method: 'POST',
     headers: {
       'api-key': env.BREVO_API_KEY,
@@ -57,8 +57,6 @@ function vraagBevestiging(inschrijving, lijstId, env, siteUrl, extra) {
       includeListIds: [Number(lijstId)],
       templateId: Number(env.BREVO_DOI_TEMPLATE_ID),
       redirectionUrl: `${siteUrl}/bevestigd`,
-      // De bevestigingsmail is geen nieuwsmail: daarin volgen we nooit iets.
-      contactPixelTrackingConsent: false,
       attributes: {
         FIRSTNAME: inschrijving.voornaam,
         POSTCODE: inschrijving.postcode,
@@ -66,24 +64,9 @@ function vraagBevestiging(inschrijving, lijstId, env, siteUrl, extra) {
         KANALEN: inschrijving.kanalen.join(', '),
         FORMULE: inschrijving.formule,
         BRON: inschrijving.bron,
-        ...extra,
       },
     }),
   });
-}
-
-async function naarBrevo(inschrijving, lijstId, env, siteUrl) {
-  // Vast veld van Brevo; Brevo bewaart er zelf de datum bij. Het bestaat alleen als de instelling
-  // "Per-contact pixel tracking consent" aanstaat.
-  let res = await vraagBevestiging(inschrijving, lijstId, env, siteUrl, { _PIXEL_TRACKING_CONSENT: inschrijving.volgen });
-  if (res.status === 400 || res.status === 422) {
-    const fout = await res.clone().text().catch(() => '');
-    if (/pixel/i.test(fout)) {
-      // Een probleem met dit ene veld mag een inschrijving nooit tegenhouden. Zonder veld volgt Brevo niet.
-      console.error('Brevo weigert het veld voor mails volgen', res.status);
-      res = await vraagBevestiging(inschrijving, lijstId, env, siteUrl, {});
-    }
-  }
   // 201 = nieuw, 204 = bestond al. Beide zijn goed voor de bezoeker.
   if (res.status === 201 || res.status === 204) return true;
   const fout = await res.text().catch(() => '');

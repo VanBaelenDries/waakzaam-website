@@ -48,7 +48,6 @@
       kanalen: data.getAll('kanaal'),
       formule: data.get('formule') || '',
       akkoord: true,
-      volgen: data.get('volgen') === 'ja',
       bron: window.waakzaamBron || '',
       website: String(data.get('website') || '')
     };
