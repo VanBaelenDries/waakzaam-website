@@ -308,7 +308,8 @@ fieldset { border: 0; }
 form .knop { width: 100%; }
 .fout { background: var(--wz-letop); border: 1.5px solid #E0B45A; color: var(--wz-letop-tekst); border-radius: 12px; padding: 12px 16px; font-weight: 600; }
 .wl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-#wl-turnstile:empty { display: none; }
+.spamvak:empty { display: none; }
+.spamuitleg { font-weight: 600; }
 .bedankt { text-align: center; padding-block: 48px; }
 .bedankt img { margin: 0 auto 18px; }
 .bedankt .titel { font-size: 26px; margin-bottom: 8px; }
