@@ -442,7 +442,7 @@ form .knop { width: 100%; }
   .kop .knop { font-size: 16px; padding: 10px 12px; }
   .kop .knop .lang { display: none; }
   .kop .knop .kort { display: inline; }
-  .menuknop { flex-direction: column; justify-content: center; gap: 8px; min-width: 62px; min-height: 48px; padding: 10px 4px 4px; font-size: 14px; line-height: 1; border-color: transparent; }
+  .menuknop { flex-direction: column; justify-content: center; gap: 14px; min-width: 62px; min-height: 50px; padding: 11px 4px 4px; font-size: 14px; line-height: 1; border-color: transparent; }
   .knoppen .knop, .oproep .knop { width: 100%; }
   .beloften { flex-direction: column; }
   .stappen, .vier, .nooit-altijd, .kanalen ul, ul.kanalen, .veldenrij { grid-template-columns: 1fr; }
