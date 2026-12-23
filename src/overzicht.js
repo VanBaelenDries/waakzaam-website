@@ -8,7 +8,7 @@ const ZONDER_LABEL = {
   '~zoekmachine': 'Zoekmachine (gewoon gezocht)',
   '~sociaal': 'Sociale media',
   '~andere-site': 'Link op een andere site',
-  '~rechtstreeks': 'Rechtstreeks (adres getypt, mail of app)',
+  '~rechtstreeks': 'Direct (adres getypt, mail of app)',
   '~overige': 'Overige labels',
 };
 const PAGINANAMEN = {
