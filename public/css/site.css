@@ -498,3 +498,23 @@ form .knop { width: 100%; }
 .stappen.onder-elkaar li:not(:last-child)::after, .stappen.onder-elkaar li:nth-child(2)::after { display: block; left: 22px; right: auto; top: 54px; bottom: 8px; border: 0; border-left: 2px solid var(--lijn); }
 .nummer { font-weight: 700; white-space: nowrap; }
 .geklikt { grid-template-columns: 1fr; max-width: 800px; margin-top: clamp(40px, 5vw, 64px); }
+
+/* Oproep voor de wachtlijst: rechts naast de stappen, op een smal scherm na de eerste stap */
+.hulpraster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); column-gap: clamp(36px, 5vw, 72px); align-items: start; }
+.hulpvak { padding-top: clamp(36px, 4vw, 52px); }
+.hulpraster > * { grid-column: 1; }
+.stappen.vervolg { counter-reset: stap 1; }
+.oproepkaart { background: var(--wz-blauw); color: #FFFFFF; border-radius: 26px; padding: clamp(24px, 3vw, 36px); }
+.oproepkaart h2 { font-size: clamp(25px, 2.3vw, 29px); line-height: 1.2; }
+.oproepkaart h2 + p { margin-top: 12px; }
+.oproepkaart .knop { display: block; margin: 22px 0 16px; }
+.oproepkaart :focus-visible { outline-color: #FFFFFF; }
+@media (min-width: 961px) {
+  .oproepkaart { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 104px; }
+  .stappen.eerste li { padding-bottom: 36px; }
+  .stappen.eerste li::after { content: ''; position: absolute; left: 22px; top: 54px; bottom: 8px; border-left: 2px solid var(--lijn); }
+}
+@media (max-width: 960px) {
+  .hulpraster { grid-template-columns: minmax(0, 1fr); }
+  .oproepkaart { margin-block: 32px 36px; max-width: 800px; }
+}
