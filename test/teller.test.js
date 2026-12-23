@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker, { Teller } from '../src/index.js';
 import { dagInBelgie, dagenTerug } from '../src/bezoek.js';
+import { telOp } from '../src/teller.js';
 import { kanaalnaam, pagina, vatSamen } from '../src/dashboard.js';
 
 const CHROME = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
@@ -126,6 +127,22 @@ test('het dashboard: aanmelden, cijfers bekijken en afmelden', async () => {
 
   const af = await worker.fetch(new Request(`https://waakzaam.com${PAD}/afmelden`, { method: 'POST' }), o.env, o.ctx);
   assert.match(af.headers.get('Set-Cookie'), /Max-Age=0/);
+});
+
+test('het dashboard: de knop Vandaag toont alleen de cijfers van vandaag', async () => {
+  const o = omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord' });
+  const vandaag = dagInBelgie();
+  telOp(o.env, o.ctx, { dag: dagenTerug(vandaag, 1), soort: 'bezoek', bron: 'folder', pagina: '/' });
+  telOp(o.env, o.ctx, { dag: vandaag, soort: 'bezoek', bron: 'poster', pagina: '/' });
+  await o.rijen();
+  const Cookie = (await meldAan(o, 'lang-genoeg-wachtwoord')).headers.get('Set-Cookie').split(';')[0];
+  const een = await (await bezoek(o, `${PAD}?dagen=1`, { Cookie })).text();
+  assert.match(een, /<strong aria-current="page">Vandaag<\/strong>/);
+  assert.match(een, /<strong>1<\/strong> bezoeken/);
+  assert.ok(!een.includes('Per week'));
+  const week = await (await bezoek(o, `${PAD}?dagen=7`, { Cookie })).text();
+  assert.match(week, /<strong>2<\/strong> bezoeken/);
+  assert.ok(week.includes('Per week') && week.includes('?dagen=1">Vandaag</a>'));
 });
 
 test('het dashboard blijft dicht bij vervalste, verlopen of oude aanmeldingen', async () => {
