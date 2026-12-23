@@ -1,7 +1,15 @@
-// De pagina /overzicht: bezoeken en inschrijvingen per kanaal, alleen voor Dries.
+// Het marketing-dashboard: bezoeken en inschrijvingen per kanaal, alleen voor Dries.
+// Het adres staat nergens op de site en niet in de sitemap. De echte beveiliging is het wachtwoord,
+// want deze code is openbaar.
 
 import { dagInBelgie, dagenTerug } from './bezoek.js';
 import { leesTelling } from './teller.js';
+
+export const DASHBOARD = '/marketing-dashboard';
+const KOEKJE = '__Host-dashboard';
+const DAGEN_AANGEMELD = 30;
+const MIN_LENGTE = 12;
+const TESTWACHTWOORD = 'testversie-2026';
 
 const PERIODES = { 7: '7 dagen', 30: '30 dagen', 365: '12 maanden' };
 const ZONDER_LABEL = {
@@ -88,18 +96,14 @@ function tabel(kop, rijen, kolommen) {
   return `<table>\n<thead><tr>${hoofd}</tr></thead>\n<tbody>\n${lijf}\n</tbody>\n</table>`;
 }
 
-export function pagina(rijen, periode, productie) {
-  const s = vatSamen(rijen);
-  const beide = ['Bezoeken', 'Aanmeldingen'];
-  const keuze = Object.entries(PERIODES).map(([d, naam]) => (Number(d) === periode
-    ? `<strong aria-current="page">${naam}</strong>` : `<a href="/overzicht?dagen=${d}">${naam}</a>`)).join(' · ');
+function omslag(titel, inhoud) {
   return `<!DOCTYPE html>
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overzicht bezoeken · Waakzaam</title>
-<meta name="robots" content="noindex">
+<title>${titel} · Waakzaam</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
@@ -109,17 +113,31 @@ export function pagina(rijen, periode, productie) {
 .lezen th[scope="col"] { font-size: 16px; }
 .lezen th[scope="row"] { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
 .lezen .getal { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-inline: 8px 0; }
+.aanmelden { max-width: 420px; }
+.aanmelden .veld, .lezen form { margin-block: 24px; }
+.fout { font-weight: 600; }
 </style>
 </head>
 <body>
 <main class="wrap lezen">
-<h1>Bezoeken en aanmeldingen</h1>
+${inhoud}</main>
+</body>
+</html>
+`;
+}
+
+export function pagina(rijen, periode, productie) {
+  const s = vatSamen(rijen);
+  const beide = ['Bezoeken', 'Aanmeldingen'];
+  const keuze = Object.entries(PERIODES).map(([d, naam]) => (Number(d) === periode
+    ? `<strong aria-current="page">${naam}</strong>` : `<a href="${DASHBOARD}?dagen=${d}">${naam}</a>`)).join(' · ');
+  return omslag('Marketing-dashboard', `<h1>Bezoeken en aanmeldingen</h1>
 ${productie ? '' : '<p><strong>Dit is een testversie.</strong> Ze telt alleen bezoeken aan deze testversie, niet aan waakzaam.com.</p>\n'}<p>Periode: ${keuze}</p>
 <p><strong>${getal(s.totaal[0])}</strong> bezoeken en <strong>${getal(s.totaal[1])}</strong> aanmeldingen voor de wachtlijst.</p>
 <h2>Via je folder of een advertentie</h2>
 ${tabel('Kanaal', s.metLabel.map(([b, c]) => [kanaalnaam(b), c]), beide)}
 <h3>Google-advertenties per groep</h3>
-${tabel('Advertentiegroep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
+${tabel('Groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
 <h2>Uit zichzelf gekomen</h2>
 <p>Deze mensen kwamen zonder folder of advertentie: samen <strong>${getal(s.zonder[0])}</strong> bezoeken en <strong>${getal(s.zonder[1])}</strong> aanmeldingen.</p>
 ${tabel('Kanaal', s.zonderLabel.map(([b, c]) => [kanaalnaam(b), c]), ['Bezoeken'])}
@@ -135,53 +153,99 @@ ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), bei
 <li>Een aanmelding is een ingevuld formulier. In Brevo zie je wie zijn inschrijving ook bevestigde.</li>
 <li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
 </ul>
-<p><a href="/">Naar de website</a></p>
-</main>
-</body>
-</html>
-`;
+<form method="post" action="${DASHBOARD}/afmelden"><button class="knop" type="submit">Afmelden</button></form>
+`);
 }
 
+function aanmeldpagina(productie, fout = '') {
+  return omslag('Aanmelden', `<div class="aanmelden">
+<h1>Aanmelden</h1>
+<p>Dit deel van de site is alleen voor Waakzaam zelf.</p>
+${productie ? '' : `<p><strong>Dit is een testversie.</strong> Het wachtwoord is hier: ${TESTWACHTWOORD}</p>\n`}${fout ? `<p class="fout" role="alert">${fout}</p>\n` : ''}<form method="post" action="${DASHBOARD}">
+<div class="veld"><label for="wachtwoord">Wachtwoord</label><input id="wachtwoord" name="wachtwoord" type="password" autocomplete="current-password" maxlength="200" required></div>
+<button class="knop" type="submit">Aanmelden</button>
+</form>
+</div>
+`);
+}
+
+const bytes = (t) => new TextEncoder().encode(t);
+
 async function gelijk(a, b) {
-  const code = new TextEncoder();
-  const [x, y] = await Promise.all([a, b].map(async (t) => new Uint8Array(await crypto.subtle.digest('SHA-256', code.encode(t)))));
+  const [x, y] = await Promise.all([a, b].map(async (t) => new Uint8Array(await crypto.subtle.digest('SHA-256', bytes(t)))));
   return x.reduce((verschil, byte, i) => verschil | (byte ^ y[i]), 0) === 0;
 }
 
-async function magBinnen(request, env) {
-  const [soort, waarde] = (request.headers.get('Authorization') || '').split(' ');
-  if (soort !== 'Basic' || !waarde) return false;
-  let tekst;
-  try {
-    tekst = new TextDecoder().decode(Uint8Array.from(atob(waarde), (c) => c.charCodeAt(0)));
-  } catch {
-    return false;
-  }
-  // De gebruikersnaam maakt niet uit, alleen het wachtwoord telt.
-  return gelijk(tekst.slice(tekst.indexOf(':') + 1), env.OVERZICHT_WACHTWOORD);
+/** Handtekening met het wachtwoord als sleutel: een nieuw wachtwoord meldt dus iedereen af. */
+async function handtekening(tekst, wachtwoord) {
+  const sleutel = await crypto.subtle.importKey('raw', bytes(`dashboard:${wachtwoord}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const h = new Uint8Array(await crypto.subtle.sign('HMAC', sleutel, bytes(tekst)));
+  return [...h].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const gewoon = (tekst, status, extra = {}) => new Response(tekst, {
-  status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...extra },
-});
+async function isAangemeld(request, wachtwoord) {
+  const koekjes = (request.headers.get('Cookie') || '').split(/;\s*/);
+  const waarde = koekjes.find((k) => k.startsWith(`${KOEKJE}=`))?.slice(KOEKJE.length + 1) || '';
+  const [tot, teken] = waarde.split('.');
+  if (!/^\d{13}$/.test(tot) || !teken || Number(tot) < Date.now()) return false;
+  return gelijk(teken, await handtekening(tot, wachtwoord));
+}
 
-export async function overzicht(request, env, productie) {
-  // Op de echte site altijd achter een wachtwoord. Testversies hebben enkel hun eigen testcijfers.
-  if (productie) {
-    if (!env.OVERZICHT_WACHTWOORD) return gewoon('Het overzicht is nog niet ingesteld.', 503);
-    if (!(await magBinnen(request, env))) {
-      return gewoon('Je hebt een wachtwoord nodig.', 401, { 'WWW-Authenticate': 'Basic realm="Waakzaam overzicht", charset="UTF-8"' });
-    }
+const koekje = (waarde, seconden) => `${KOEKJE}=${waarde}; Path=/; Max-Age=${seconden}; HttpOnly; Secure; SameSite=Strict`;
+
+function antwoord(html, status = 200, extra = {}) {
+  return new Response(html, {
+    status,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...extra },
+  });
+}
+
+const naar = (cookie) => antwoord(null, 303, { Location: DASHBOARD, 'Set-Cookie': cookie });
+
+async function meldAan(request, env, wachtwoord, productie) {
+  // Rem op raden: hoogstens 5 pogingen per minuut per adres. Cloudflare onthoudt dat adres alleen even.
+  if (env.AANMELDREM) {
+    const { success } = await env.AANMELDREM.limit({ key: request.headers.get('CF-Connecting-IP') || 'onbekend' });
+    if (!success) return antwoord(aanmeldpagina(productie, 'Te veel pogingen. Wacht een minuut en probeer het opnieuw.'), 429);
   }
-  const gevraagd = Number(new URL(request.url).searchParams.get('dagen'));
+  if (Number(request.headers.get('Content-Length') || 0) > 2000) return antwoord(aanmeldpagina(productie), 413);
+  let ingevuld = '';
+  try {
+    ingevuld = String((await request.formData()).get('wachtwoord') || '');
+  } catch {
+    // Geen geldig formulier: behandelen als een leeg wachtwoord.
+  }
+  if (!(await gelijk(ingevuld, wachtwoord))) {
+    return antwoord(aanmeldpagina(productie, 'Dat wachtwoord klopt niet. Probeer het opnieuw.'), 403);
+  }
+  const seconden = DAGEN_AANGEMELD * 86400;
+  const tot = String(Date.now() + seconden * 1000);
+  return naar(koekje(`${tot}.${await handtekening(tot, wachtwoord)}`, seconden));
+}
+
+export async function dashboard(request, env, productie) {
+  const url = new URL(request.url);
+  // Testversies hebben een vast testwachtwoord: daar staan alleen testcijfers.
+  const wachtwoord = productie ? env.DASHBOARD_WACHTWOORD : TESTWACHTWOORD;
+  if (!wachtwoord || wachtwoord.length < MIN_LENGTE) {
+    return antwoord(omslag('Dashboard', `<h1>Nog niet ingesteld</h1>\n<p>Stel in Cloudflare eerst een wachtwoord van minstens ${MIN_LENGTE} tekens in.</p>\n`), 503);
+  }
+
+  if (request.method === 'POST') {
+    const origin = request.headers.get('Origin');
+    if (origin && origin !== url.origin) return antwoord(aanmeldpagina(productie), 403);
+    if (url.pathname === `${DASHBOARD}/afmelden`) return naar(koekje('', 0));
+    return meldAan(request, env, wachtwoord, productie);
+  }
+  if (!(await isAangemeld(request, wachtwoord))) return antwoord(aanmeldpagina(productie));
+  if (url.pathname !== DASHBOARD) return antwoord(null, 303, { Location: DASHBOARD });
+
+  const gevraagd = Number(url.searchParams.get('dagen'));
   const periode = PERIODES[gevraagd] ? gevraagd : 30;
   try {
-    const rijen = await leesTelling(env, dagenTerug(dagInBelgie(), periode - 1));
-    return new Response(pagina(rijen, periode, productie), {
-      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
-    });
+    return antwoord(pagina(await leesTelling(env, dagenTerug(dagInBelgie(), periode - 1)), periode, productie));
   } catch {
-    console.error('Overzicht: teller werkt niet');
-    return gewoon('De cijfers zijn nu niet beschikbaar. Probeer het straks opnieuw.', 503);
+    console.error('Dashboard: teller werkt niet');
+    return antwoord(omslag('Dashboard', '<h1>Even niet beschikbaar</h1>\n<p>De cijfers zijn nu niet beschikbaar. Probeer het straks opnieuw.</p>\n'), 503);
   }
 }

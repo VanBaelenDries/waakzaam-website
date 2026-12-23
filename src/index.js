@@ -5,7 +5,7 @@ import { controleer } from './validatie.js';
 import { controleerContact } from './contact.js';
 import { dagInBelgie, nieuwBezoek } from './bezoek.js';
 import { telOp } from './teller.js';
-import { overzicht } from './overzicht.js';
+import { DASHBOARD, dashboard } from './dashboard.js';
 
 export { Teller } from './teller.js';
 
@@ -257,7 +257,7 @@ export default {
     if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env, ctx);
     else if (url.pathname === '/api/contact') response = await contact(request, env);
     else if (url.pathname.startsWith('/api/')) response = antwoord(404, { ok: false, fout: 'Niet gevonden.' });
-    else if (url.pathname === '/overzicht') response = await overzicht(request, env, productie);
+    else if (url.pathname === DASHBOARD || url.pathname.startsWith(`${DASHBOARD}/`)) response = await dashboard(request, env, productie);
     else {
       response = await env.ASSETS.fetch(request);
       const bezoek = nieuwBezoek(request, response.status);

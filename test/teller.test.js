@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker, { Teller } from '../src/index.js';
 import { dagInBelgie, dagenTerug } from '../src/bezoek.js';
-import { kanaalnaam, pagina, vatSamen } from '../src/overzicht.js';
+import { kanaalnaam, pagina, vatSamen } from '../src/dashboard.js';
 
 const CHROME = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
 
@@ -96,19 +97,63 @@ test('/folder en /poster sturen door met het juiste label', async () => {
   assert.equal((await o.rijen()).length, 0);
 });
 
-test('het overzicht staat op de echte site achter een wachtwoord', async () => {
-  assert.equal((await bezoek(omgeving(), '/overzicht')).status, 503);
-  const o = omgeving({ OVERZICHT_WACHTWOORD: 'zomer:é-123' });
-  const met = (w) => bezoek(o, '/overzicht', { Authorization: `Basic ${Buffer.from(`dries:${w}`).toString('base64')}` });
-  assert.equal((await bezoek(o, '/overzicht')).status, 401);
-  assert.equal((await met('fout')).status, 401);
-  assert.equal((await bezoek(o, '/overzicht', { Authorization: 'Basic %%%' })).status, 401);
+const PAD = '/marketing-dashboard';
+const meldAan = (o, wachtwoord, headers = {}) => worker.fetch(new Request(`https://waakzaam.com${PAD}`, {
+  method: 'POST', body: new URLSearchParams({ wachtwoord }), headers,
+}), o.env, o.ctx);
+
+test('het dashboard: aanmelden, cijfers bekijken en afmelden', async () => {
+  const o = omgeving({ DASHBOARD_WACHTWOORD: 'zomer:é-123456' });
   await bezoek(o, '/?bron=folder');
   await o.rijen();
-  const goed = await met('zomer:é-123');
-  assert.equal(goed.status, 200);
-  assert.equal(goed.headers.get('Cache-Control'), 'no-store');
-  assert.match(await goed.text(), /QR-code folder<\/th><td class="getal">1</);
+  const dicht = await bezoek(o, PAD);
+  assert.match(dicht.headers.get('X-Robots-Tag'), /noindex/);
+  const tekst = await dicht.text();
+  assert.match(tekst, /type="password"/);
+  assert.ok(!tekst.includes('QR-code folder') && !tekst.includes('testversie'));
+
+  const fout = await meldAan(o, 'fout');
+  assert.equal(fout.status, 403);
+  assert.equal(fout.headers.get('Set-Cookie'), null);
+
+  const goed = await meldAan(o, 'zomer:é-123456');
+  assert.equal(goed.status, 303);
+  const cookie = goed.headers.get('Set-Cookie');
+  assert.match(cookie, /HttpOnly; Secure; SameSite=Strict/);
+  const open = await bezoek(o, PAD, { Cookie: `a=b; ${cookie.split(';')[0]}` });
+  assert.equal(open.headers.get('Cache-Control'), 'no-store');
+  assert.match(await open.text(), /QR-code folder<\/th><td class="getal">1</);
+
+  const af = await worker.fetch(new Request(`https://waakzaam.com${PAD}/afmelden`, { method: 'POST' }), o.env, o.ctx);
+  assert.match(af.headers.get('Set-Cookie'), /Max-Age=0/);
+});
+
+test('het dashboard blijft dicht bij vervalste, verlopen of oude aanmeldingen', async () => {
+  const o = omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord' });
+  const geldig = (await meldAan(o, 'lang-genoeg-wachtwoord')).headers.get('Set-Cookie').split(';')[0];
+  const [tot, teken] = geldig.split('=')[1].split('.');
+  const dicht = async (env, waarde) => (await (await bezoek({ ...o, env }, PAD, { Cookie: `__Host-dashboard=${waarde}` })).text()).includes('type="password"');
+  assert.equal(await dicht(o.env, `${tot}.${teken}`), false);
+  assert.equal(await dicht(o.env, `${Number(tot) + 1}.${teken}`), true);
+  assert.equal(await dicht(o.env, `1000000000000.${teken}`), true);
+  assert.equal(await dicht(o.env, 'onzin'), true);
+  assert.equal(await dicht({ ...o.env, DASHBOARD_WACHTWOORD: 'een-nieuw-wachtwoord' }, `${tot}.${teken}`), true);
+  assert.equal((await meldAan(o, 'lang-genoeg-wachtwoord', { Origin: 'https://kwaad.example' })).status, 403);
+});
+
+test('het dashboard: zonder (sterk) wachtwoord gesloten, testwachtwoord werkt niet op de echte site, en een rem op raden', async () => {
+  assert.equal((await bezoek(omgeving(), PAD)).status, 503);
+  assert.equal((await bezoek(omgeving({ DASHBOARD_WACHTWOORD: 'kort' }), PAD)).status, 503);
+  assert.equal((await meldAan(omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord' }), 'testversie-2026')).status, 403);
+  const rem = omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord', AANMELDREM: { limit: async () => ({ success: false }) } });
+  assert.equal((await meldAan(rem, 'lang-genoeg-wachtwoord')).status, 429);
+});
+
+test('het adres van het dashboard staat nergens op de site', () => {
+  const map = new URL('../public/', import.meta.url);
+  for (const naam of readdirSync(map, { recursive: true })) {
+    if (/\.(html|js|xml|txt)$/.test(naam)) assert.ok(!readFileSync(new URL(naam, map), 'utf8').includes('marketing-dashboard'), naam);
+  }
 });
 
 test('namen, datums en veilige weergave', () => {
