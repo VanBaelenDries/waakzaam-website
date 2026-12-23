@@ -10,6 +10,19 @@ const ZONDER_LABEL = {
   '~sociaal': 'Sociale media',
   '~andere-site': 'Link op een andere site',
 };
+// Advertentiegroepen: de labels (utm_content) in de links van de Google-campagne.
+const GROEPEN = {
+  'google/wachtlijst-2027/zelf': 'Zelf leren herkennen',
+  'google/wachtlijst-2027/ouders': 'Ouders beschermen',
+  'google/wachtlijst-2027/cursus': 'Cursus of training',
+  'google/wachtlijst-2027/datalek': 'Datalek',
+};
+const SITELINKS = {
+  'google/wachtlijst-2027/sitelink-hoe': 'Extra link: Hoe het werkt',
+  'google/wachtlijst-2027/sitelink-formules': 'Extra link: Formules',
+  'google/wachtlijst-2027/sitelink-veiligheid': 'Extra link: Veiligheid',
+  'google/wachtlijst-2027/sitelink-vragen': 'Extra link: Vragen',
+};
 const PAGINANAMEN = {
   '/': 'Startpagina', '/hoe-het-werkt': 'Hoe het werkt', '/formules': 'Formules', '/veiligheid': 'Veiligheid',
   '/vragen': 'Vragen', '/contact': 'Contact', '/datalek': 'Datalek', '/privacy': 'Privacyverklaring', '/voorwaarden': 'Voorwaarden',
@@ -20,7 +33,8 @@ const getal = (n) => n.toLocaleString('nl-BE');
 const datum = (dag) => new Date(`${dag}T12:00:00Z`).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 export function kanaalnaam(bron) {
-  if (ZONDER_LABEL[bron]) return ZONDER_LABEL[bron];
+  const bekend = ZONDER_LABEL[bron] || GROEPEN[bron] || SITELINKS[bron];
+  if (bekend) return bekend;
   if (bron === '~overige') return 'Overige labels';
   const [eerste, ...rest] = bron.split('/');
   const extra = rest.length ? `: ${rest.join(', ')}` : '';
@@ -39,7 +53,7 @@ export function vatSamen(rijen) {
   // Deze kanalen staan er altijd, ook met 0 bezoeken.
   const metLabel = new Map([['folder', [0, 0]], ['google', [0, 0]]]);
   const zonderLabel = new Map(Object.keys(ZONDER_LABEL).map((k) => [k, [0, 0]]));
-  const google = new Map();
+  const google = new Map(Object.keys(GROEPEN).map((k) => [k, [0, 0]]));
   const zonder = [0, 0];
   const paginas = new Map();
   const weken = new Map();
@@ -104,7 +118,9 @@ ${productie ? '' : '<p><strong>Dit is een testversie.</strong> Ze telt alleen be
 <p><strong>${getal(s.totaal[0])}</strong> bezoeken en <strong>${getal(s.totaal[1])}</strong> aanmeldingen voor de wachtlijst.</p>
 <h2>Via je folder of een advertentie</h2>
 ${tabel('Kanaal', s.metLabel.map(([b, c]) => [kanaalnaam(b), c]), beide)}
-${s.google.length ? `<h3>Google-advertenties per groep</h3>\n${tabel('Campagne en groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}\n` : ''}<h2>Uit zichzelf gekomen</h2>
+<h3>Google-advertenties per groep</h3>
+${tabel('Advertentiegroep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
+<h2>Uit zichzelf gekomen</h2>
 <p>Deze mensen kwamen zonder folder of advertentie: samen <strong>${getal(s.zonder[0])}</strong> bezoeken en <strong>${getal(s.zonder[1])}</strong> aanmeldingen.</p>
 ${tabel('Kanaal', s.zonderLabel.map(([b, c]) => [kanaalnaam(b), c]), ['Bezoeken'])}
 <h2>Op welke pagina kwamen ze binnen?</h2>
@@ -115,6 +131,7 @@ ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), bei
 <ul>
 <li>Een bezoek is iemand die op de site binnenkomt. Verder klikken op de site telt niet opnieuw. Wie later terugkomt, telt wel opnieuw.</li>
 <li>Wie een QR-code scant en de pagina opent, telt als één bezoek bij die folder.</li>
+<li>Onder een Google-advertentie staan ook extra links, zoals “Formules”. Wie daarop klikt, staat apart. Van die mensen weten we de advertentiegroep niet.</li>
 <li>Een aanmelding is een ingevuld formulier. In Brevo zie je wie zijn inschrijving ook bevestigde.</li>
 <li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
 </ul>
