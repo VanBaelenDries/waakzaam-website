@@ -80,7 +80,7 @@ export function pagina(rijen, periode, productie) {
 .lezen table { font-size: 18px; }
 .lezen th, .lezen td { overflow-wrap: normal; word-break: normal; padding-inline: 0 8px; }
 .lezen th[scope="col"] { font-size: 16px; }
-.lezen th[scope="row"] { font-weight: 500; text-align: left; overflow-wrap: break-word; }
+.lezen th[scope="row"] { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
 .lezen .getal { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-inline: 8px 0; }
 </style>
 </head>
