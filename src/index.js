@@ -225,6 +225,7 @@ export default {
     // www.waakzaam.com -> waakzaam.com (senioren typen vaak www).
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
+      if (isProductie(url, env)) url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
 
@@ -234,6 +235,12 @@ export default {
     }
 
     const productie = isProductie(url, env);
+    // http:// -> https://, zodat elke pagina één vast en beveiligd adres heeft.
+    if (productie && url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+
     let response;
     if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env);
     else if (url.pathname === '/api/contact') response = await contact(request, env);
