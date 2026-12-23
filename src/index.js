@@ -3,6 +3,11 @@
 
 import { controleer } from './validatie.js';
 import { controleerContact } from './contact.js';
+import { dagInBelgie, nieuwBezoek } from './bezoek.js';
+import { telOp } from './teller.js';
+import { DASHBOARD, dashboard } from './dashboard.js';
+
+export { Teller } from './teller.js';
 
 const OUD_ADRES = 'waakzaam-website.vanbaelen-dries.workers.dev';
 
@@ -95,7 +100,7 @@ function controleerVerzoek(request, url) {
   return null;
 }
 
-async function wachtlijst(request, env) {
+async function wachtlijst(request, env, ctx) {
   const url = new URL(request.url);
   const geweigerd = controleerVerzoek(request, url);
   if (geweigerd) return geweigerd;
@@ -116,11 +121,13 @@ async function wachtlijst(request, env) {
     return antwoord(400, { ok: false, fout: SPAM_FOUT });
   }
 
+  const telling = { dag: dagInBelgie(), soort: 'inschrijving', bron: resultaat.inschrijving.bron, pagina: '' };
   const productie = isProductie(url, env);
   const lijstId = productie ? env.BREVO_LIJST_ID : env.BREVO_TEST_LIJST_ID;
 
   // Testmodus zonder testlijst: niets versturen, wel doen alsof het lukte.
   if (!productie && !lijstId) {
+    telOp(env, ctx, telling);
     return antwoord(200, { ok: true, testmodus: true });
   }
   if (!env.BREVO_API_KEY || !lijstId || !env.BREVO_DOI_TEMPLATE_ID) {
@@ -132,6 +139,7 @@ async function wachtlijst(request, env) {
   if (!ok) {
     return antwoord(502, { ok: false, fout: 'Er ging iets mis bij het versturen. Probeer het straks opnieuw.' });
   }
+  telOp(env, ctx, telling);
   return antwoord(200, { ok: true });
 }
 
@@ -219,7 +227,7 @@ function metHeaders(response, productie, pad = '') {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // www.waakzaam.com -> waakzaam.com (senioren typen vaak www).
@@ -241,11 +249,20 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Korte adressen voor drukwerk.
+    const kort = url.pathname.toLowerCase().match(/^\/(folder|poster)\/?$/);
+    if (kort) return Response.redirect(`${url.origin}/?bron=${kort[1]}`, 302);
+
     let response;
-    if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env);
+    if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env, ctx);
     else if (url.pathname === '/api/contact') response = await contact(request, env);
     else if (url.pathname.startsWith('/api/')) response = antwoord(404, { ok: false, fout: 'Niet gevonden.' });
-    else response = await env.ASSETS.fetch(request);
+    else if (url.pathname === DASHBOARD || url.pathname.startsWith(`${DASHBOARD}/`)) response = await dashboard(request, env, productie);
+    else {
+      response = await env.ASSETS.fetch(request);
+      const bezoek = nieuwBezoek(request, response.status);
+      if (bezoek) telOp(env, ctx, { dag: dagInBelgie(), soort: 'bezoek', ...bezoek });
+    }
     return metHeaders(response, productie, url.pathname);
   },
 };

@@ -15,6 +15,11 @@
   "workers_dev": true,
   "preview_urls": true,
   "observability": { "enabled": true },
+  // Teller: aantallen per dag, bron en pagina. Cloudflare maakt de opslag zelf aan.
+  "durable_objects": { "bindings": [{ "name": "TELLER", "class_name": "Teller" }] },
+  // Rem op het raden van het dashboard-wachtwoord.
+  "ratelimits": [{ "name": "AANMELDREM", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Teller"] }],
   "vars": {
     // Alleen op deze adressen gaan inschrijvingen naar de echte wachtlijst.
     "PRODUCTIE_HOSTS": "waakzaam.com",
@@ -29,6 +34,9 @@
   // Testversies (Worker Previews): niets is productie, dus het formulier verstuurt nooit
   // naar de echte wachtlijst. Vul BREVO_TEST_LIJST_ID in om testinschrijvingen in Brevo te zien.
   "previews": {
+    "ratelimits": [{ "name": "AANMELDREM", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+    // Elke testversie krijgt een eigen, lege teller.
+    "durable_objects": { "bindings": [{ "name": "TELLER", "class_name": "Teller" }] },
     "vars": {
       "PRODUCTIE_HOSTS": "",
       "BREVO_LIJST_ID": "",
@@ -38,6 +46,6 @@
       "CONTACT_VAN": ""
     }
   },
-  // Geheimen (BREVO_API_KEY, TURNSTILE_SECRET) staan NIET hier,
+  // Geheimen (BREVO_API_KEY, TURNSTILE_SECRET, DASHBOARD_WACHTWOORD) staan NIET hier,
   // maar in Cloudflare: Workers > waakzaam-website > Settings > Variables and Secrets.
 }
