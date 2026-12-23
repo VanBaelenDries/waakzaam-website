@@ -78,8 +78,10 @@ export function pagina(rijen, periode, productie) {
 <link rel="stylesheet" href="/css/site.css">
 <style>
 .lezen table { font-size: 18px; }
-.lezen th[scope="row"] { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
-.lezen .getal { text-align: right; font-variant-numeric: tabular-nums; }
+.lezen th, .lezen td { overflow-wrap: normal; word-break: normal; padding-inline: 0 8px; }
+.lezen th[scope="col"] { font-size: 16px; }
+.lezen th[scope="row"] { font-weight: 500; text-align: left; overflow-wrap: break-word; }
+.lezen .getal { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-inline: 8px 0; }
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@ ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), bei
 <h2>Zo lees je dit</h2>
 <ul>
 <li>Een bezoek is iemand die op de site binnenkomt. Verder klikken op de site telt niet opnieuw. Wie later terugkomt, telt wel opnieuw.</li>
-<li>Wie een QR-code scant en de pagina opent, telt als één bezoek bij die folder of poster.</li>
+<li>Wie een QR-code scant en de pagina opent, telt als één bezoek bij die folder.</li>
 <li>Een aanmelding is een ingevuld formulier. In Brevo zie je wie zijn inschrijving ook bevestigde.</li>
 <li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
 </ul>
