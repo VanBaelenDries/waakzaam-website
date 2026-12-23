@@ -11,7 +11,8 @@ const DAGEN_AANGEMELD = 30;
 const MIN_LENGTE = 12;
 const TESTWACHTWOORD = 'testversie-2026';
 
-const PERIODES = { 7: '7 dagen', 30: '30 dagen', 365: '12 maanden' };
+// De teller bewaart aantallen per dag, niet per uur. Eén dag is dus vandaag, vanaf middernacht.
+const PERIODES = { 1: 'Vandaag', 7: '7 dagen', 30: '30 dagen', 365: '12 maanden' };
 const ZONDER_LABEL = {
   '~zoekmachine': 'Gewoon gezocht (Google, Bing)',
   '~rechtstreeks': 'Direct (adres getypt, mail of app)',
@@ -143,9 +144,9 @@ ${tabel('Groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
 ${tabel('Kanaal', s.zonderLabel.map(([b, c]) => [kanaalnaam(b), c]), ['Bezoeken'])}
 <h2>Op welke pagina kwamen ze binnen?</h2>
 ${s.paginas.length ? tabel('Pagina', s.paginas.map(([p, c]) => [PAGINANAMEN[p] || p, c]), ['Bezoeken']) : '<p>Nog geen bezoeken in deze periode.</p>'}
-<h2>Per week</h2>
+${periode === 1 ? '' : `<h2>Per week</h2>
 ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), beide) : '<p>Nog geen cijfers in deze periode.</p>'}
-<h2>Zo lees je dit</h2>
+`}<h2>Zo lees je dit</h2>
 <ul>
 <li>Een bezoek is iemand die op de site binnenkomt. Verder klikken op de site telt niet opnieuw. Wie later terugkomt, telt wel opnieuw.</li>
 <li>Wie een QR-code scant en de pagina opent, telt als één bezoek bij die folder.</li>
