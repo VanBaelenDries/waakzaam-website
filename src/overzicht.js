@@ -5,11 +5,10 @@ import { leesTelling } from './teller.js';
 
 const PERIODES = { 7: '7 dagen', 30: '30 dagen', 365: '12 maanden' };
 const ZONDER_LABEL = {
-  '~zoekmachine': 'Zoekmachine (gewoon gezocht)',
+  '~zoekmachine': 'Gewoon gezocht (Google, Bing)',
+  '~rechtstreeks': 'Direct (adres getypt, mail of app)',
   '~sociaal': 'Sociale media',
   '~andere-site': 'Link op een andere site',
-  '~rechtstreeks': 'Direct (adres getypt, mail of app)',
-  '~overige': 'Overige labels',
 };
 const PAGINANAMEN = {
   '/': 'Startpagina', '/hoe-het-werkt': 'Hoe het werkt', '/formules': 'Formules', '/veiligheid': 'Veiligheid',
@@ -22,10 +21,11 @@ const datum = (dag) => new Date(`${dag}T12:00:00Z`).toLocaleDateString('nl-BE', 
 
 export function kanaalnaam(bron) {
   if (ZONDER_LABEL[bron]) return ZONDER_LABEL[bron];
-  if (bron === 'onbekend') return 'Zonder label';
+  if (bron === '~overige') return 'Overige labels';
   const [eerste, ...rest] = bron.split('/');
   const extra = rest.length ? `: ${rest.join(', ')}` : '';
-  if (eerste === 'google') return `Google-advertentie${extra}`;
+  if (bron === 'google') return 'Google-advertenties';
+  if (eerste === 'google') return rest.join(', ');
   if (eerste === 'folder' || eerste.startsWith('folder-')) return `QR-code folder${eerste.slice(6).replace('-', ': ')}`;
   if (eerste === 'poster' || eerste.startsWith('poster-')) return `QR-code poster${eerste.slice(6).replace('-', ': ')}`;
   return eerste + extra;
@@ -36,7 +36,11 @@ function maandag(dag) {
 }
 
 export function vatSamen(rijen) {
-  const kanalen = new Map([['folder', [0, 0]]]);
+  // Deze kanalen staan er altijd, ook met 0 bezoeken.
+  const metLabel = new Map([['folder', [0, 0]], ['google', [0, 0]]]);
+  const zonderLabel = new Map(Object.keys(ZONDER_LABEL).map((k) => [k, [0, 0]]));
+  const google = new Map();
+  const zonder = [0, 0];
   const paginas = new Map();
   const weken = new Map();
   const totaal = [0, 0];
@@ -47,12 +51,21 @@ export function vatSamen(rijen) {
   for (const r of rijen) {
     const kolom = r.soort === 'inschrijving' ? 1 : 0;
     totaal[kolom] += r.aantal;
-    plus(kanalen, r.bron, kolom, r.aantal);
+    if (ZONDER_LABEL[r.bron] || r.bron === 'onbekend') {
+      zonder[kolom] += r.aantal;
+      if (r.bron !== 'onbekend') plus(zonderLabel, r.bron, kolom, r.aantal);
+    } else if (r.bron.split('/')[0] === 'google') {
+      plus(metLabel, 'google', kolom, r.aantal);
+      if (r.bron !== 'google') plus(google, r.bron, kolom, r.aantal);
+    } else plus(metLabel, r.bron, kolom, r.aantal);
     plus(weken, maandag(r.dag), kolom, r.aantal);
     if (kolom === 0) plus(paginas, r.pagina, 0, r.aantal);
   }
   const meesteEerst = (k) => [...k].sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]);
-  return { totaal, kanalen: meesteEerst(kanalen), paginas: meesteEerst(paginas), weken: [...weken].sort((a, b) => (a[0] < b[0] ? 1 : -1)) };
+  return {
+    totaal, zonder, metLabel: meesteEerst(metLabel), zonderLabel: meesteEerst(zonderLabel), google: meesteEerst(google),
+    paginas: meesteEerst(paginas), weken: [...weken].sort((a, b) => (a[0] < b[0] ? 1 : -1)),
+  };
 }
 
 function tabel(kop, rijen, kolommen) {
@@ -89,8 +102,11 @@ export function pagina(rijen, periode, productie) {
 <h1>Bezoeken en aanmeldingen</h1>
 ${productie ? '' : '<p><strong>Dit is een testversie.</strong> Ze telt alleen bezoeken aan deze testversie, niet aan waakzaam.com.</p>\n'}<p>Periode: ${keuze}</p>
 <p><strong>${getal(s.totaal[0])}</strong> bezoeken en <strong>${getal(s.totaal[1])}</strong> aanmeldingen voor de wachtlijst.</p>
-<h2>Via welke weg?</h2>
-${tabel('Kanaal', s.kanalen.map(([b, c]) => [kanaalnaam(b), c]), beide)}
+<h2>Via je folder of een advertentie</h2>
+${tabel('Kanaal', s.metLabel.map(([b, c]) => [kanaalnaam(b), c]), beide)}
+${s.google.length ? `<h3>Google-advertenties per groep</h3>\n${tabel('Campagne en groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}\n` : ''}<h2>Uit zichzelf gekomen</h2>
+<p>Deze mensen kwamen zonder folder of advertentie: samen <strong>${getal(s.zonder[0])}</strong> bezoeken en <strong>${getal(s.zonder[1])}</strong> aanmeldingen.</p>
+${tabel('Kanaal', s.zonderLabel.map(([b, c]) => [kanaalnaam(b), c]), ['Bezoeken'])}
 <h2>Op welke pagina kwamen ze binnen?</h2>
 ${s.paginas.length ? tabel('Pagina', s.paginas.map(([p, c]) => [PAGINANAMEN[p] || p, c]), ['Bezoeken']) : '<p>Nog geen bezoeken in deze periode.</p>'}
 <h2>Per week</h2>

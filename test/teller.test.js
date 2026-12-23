@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import worker, { Teller } from '../src/index.js';
 import { dagInBelgie, dagenTerug } from '../src/bezoek.js';
-import { kanaalnaam, pagina } from '../src/overzicht.js';
+import { kanaalnaam, pagina, vatSamen } from '../src/overzicht.js';
 
 const CHROME = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
 
@@ -113,8 +113,19 @@ test('het overzicht staat op de echte site achter een wachtwoord', async () => {
 
 test('namen, datums en veilige weergave', () => {
   assert.equal(kanaalnaam('folder-hasselt'), 'QR-code folder: hasselt');
-  assert.equal(kanaalnaam('google/wachtlijst-2027/ouders'), 'Google-advertentie: wachtlijst-2027, ouders');
+  assert.equal(kanaalnaam('google/wachtlijst-2027/ouders'), 'wachtlijst-2027, ouders');
   assert.equal(dagenTerug('2027-01-01', 1), '2026-12-31');
   assert.equal(dagInBelgie(new Date('2027-01-04T23:30:00Z')), '2027-01-05');
   assert.ok(!pagina([{ dag: '2027-01-04', soort: 'bezoek', bron: '<script>', pagina: '/', aantal: 1 }], 30, true).includes('<script>'));
+});
+
+test('alle kanalen staan er altijd, en Google-advertenties worden opgeteld', () => {
+  const leeg = pagina([], 30, true);
+  for (const naam of ['QR-code folder', 'Google-advertenties', 'Gewoon gezocht', 'Direct', 'Sociale media', 'Link op een andere site']) assert.ok(leeg.includes(naam), naam);
+  const r = (soort, bron, aantal) => ({ dag: '2027-01-04', soort, bron, pagina: '/', aantal });
+  const s = vatSamen([r('bezoek', 'google/w/ouders', 3), r('bezoek', 'google/w/cursus', 2), r('bezoek', '~zoekmachine', 4), r('bezoek', '~rechtstreeks', 1), r('inschrijving', 'onbekend', 1), r('inschrijving', 'google/w/ouders', 1)]);
+  assert.deepEqual(Object.fromEntries(s.metLabel), { google: [5, 1], folder: [0, 0] });
+  assert.equal(s.google.length, 2);
+  assert.deepEqual(s.zonder, [5, 1]);
+  assert.deepEqual(s.totaal, [10, 2]);
 });
