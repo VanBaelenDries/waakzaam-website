@@ -3,7 +3,9 @@
 # Plaatshouders tussen [ ] die nog niet gekend zijn, verschijnen zichtbaar als "nog in te vullen".
 import html, os, re, sys
 
-BEKEND = {'e-mailadres': '<a href="mailto:info@waakzaam.com">info@waakzaam.com</a>',
+# Het adres staat nergens met een @ in de HTML, tegen spamrobots. public/js/mail.js maakt er een maillink van.
+MAIL = '<a class="mailadres" href="/contact">info (apenstaart) waakzaam.com</a>'
+BEKEND = {'e-mailadres': MAIL,
           'telefoonnummer': '<a href="tel:+32470524062">+32&nbsp;470&nbsp;52&nbsp;40&nbsp;62</a>'}
 
 def inline(t):
@@ -13,6 +15,7 @@ def inline(t):
         k = m.group(1)
         return BEKEND.get(k, f'<mark class="in-te-vullen">[{k}: nog in te vullen]</mark>')
     t = re.sub(r'\[([^\]]+)\]', plaats, t)
+    t = t.replace('info@waakzaam.com', MAIL)
     t = t.replace('078 170 170', '078&nbsp;170&nbsp;170')  # nummer nooit over twee regels
     t = re.sub(r'(www\.consumentenombudsdienst\.be)', r'<a href="https://\1">\1</a>', t)
     return t
