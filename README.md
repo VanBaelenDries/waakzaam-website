@@ -19,7 +19,7 @@ Landingspagina met wachtlijst. Draait als Cloudflare Worker met statische bestan
 | `public/*.html` | De pagina's. Deze bestanden zijn de bron: pas teksten rechtstreeks hier aan. Kop, menu en voet staan in elke pagina en moeten overal gelijk blijven |
 | `public/css/site.css` | De opmaak van alle pagina's samen, ook voor gsm en tablet |
 | `public/img/` | Het schild, vinkjes en `iconen.svg` (alle iconen in één bestand) |
-| `public/js/` | Wachtlijst- en contactformulier, zoekveld bij de vragen, naar het juiste blok springen |
+| `public/js/` | Wachtlijst- en contactformulier, zoekveld bij de vragen, naar het juiste blok springen, mailadres tonen (`mail.js`: in de HTML staat het adres zonder @, tegen spamrobots) |
 | `public/fonts/` | Lettertypes, zelf gehost |
 | `tools/voorwaarden-naar-site.py` | Zet de algemene voorwaarden (Markdown) in `public/voorwaarden.html` |
 | `src/index.js` | Worker: beveiligingsheaders, www-doorsturing, `/api/wachtlijst`, `/api/contact` (mailt naar CONTACT_NAAR via Brevo; testversies versturen nooit) |

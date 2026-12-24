@@ -45,7 +45,6 @@ test('de gegevens voor Google zijn geldig en staan ook echt op de site', () => {
   const data = JSON.parse(lees('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const org = data['@graph'].find((d) => d['@type'] === 'Organization');
   assert.ok(existsSync(new URL(`.${new URL(org.logo).pathname}`, map)));
-  assert.ok(lees('contact.html').includes(`mailto:${org.email}`));
   assert.ok(lees('contact.html').includes(`tel:${org.telephone}`));
 });
 
