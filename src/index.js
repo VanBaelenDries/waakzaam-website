@@ -6,6 +6,7 @@ import { controleerContact } from './contact.js';
 import { dagInBelgie, nieuwBezoek } from './bezoek.js';
 import { telOp } from './teller.js';
 import { DASHBOARD, dashboard } from './dashboard.js';
+import { LEZEN, SCHRIJVEN, ontvangAdvertenties, widgetCijfers } from './cijfers.js';
 
 export { Teller } from './teller.js';
 
@@ -256,6 +257,8 @@ export default {
     let response;
     if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env, ctx);
     else if (url.pathname === '/api/contact') response = await contact(request, env);
+    else if (url.pathname.startsWith(LEZEN)) response = antwoord(...await widgetCijfers(request, env, productie));
+    else if (url.pathname.startsWith(SCHRIJVEN)) response = antwoord(...await ontvangAdvertenties(request, env));
     else if (url.pathname.startsWith('/api/')) response = antwoord(404, { ok: false, fout: 'Niet gevonden.' });
     else if (url.pathname === DASHBOARD || url.pathname.startsWith(`${DASHBOARD}/`)) response = await dashboard(request, env, productie);
     else {
