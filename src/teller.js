@@ -9,6 +9,9 @@ export class Teller {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS telling (
       dag TEXT NOT NULL, soort TEXT NOT NULL, bron TEXT NOT NULL, pagina TEXT NOT NULL, aantal INTEGER NOT NULL,
       PRIMARY KEY (dag, soort, bron, pagina)) WITHOUT ROWID`);
+    // Dagcijfers uit Google Ads, voor de widget. Apart, zodat ze nooit als bezoeken meetellen.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS advertentie (
+      dag TEXT NOT NULL PRIMARY KEY, impressies INTEGER NOT NULL, kliks INTEGER NOT NULL, kosten REAL NOT NULL) WITHOUT ROWID`);
   }
 
   tel({ dag, soort, bron, pagina }) {
@@ -28,12 +31,30 @@ export class Teller {
     return this.sql.exec('SELECT dag, soort, bron, pagina, aantal FROM telling WHERE dag >= ? ORDER BY dag', vanaf).toArray();
   }
 
+  bewaarAdvertenties({ dag, impressies, kliks, kosten }) {
+    this.sql.exec(
+      `INSERT INTO advertentie (dag, impressies, kliks, kosten) VALUES (?, ?, ?, ?)
+       ON CONFLICT (dag) DO UPDATE SET impressies = excluded.impressies, kliks = excluded.kliks, kosten = excluded.kosten`,
+      dag, impressies, kliks, kosten,
+    );
+  }
+
+  leesAdvertenties(dag) {
+    return this.sql.exec('SELECT impressies, kliks, kosten FROM advertentie WHERE dag = ?', dag).toArray()[0] || null;
+  }
+
   async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === '/advertenties') {
+      if (request.method !== 'POST') return Response.json(this.leesAdvertenties(url.searchParams.get('dag') || ''));
+      this.bewaarAdvertenties(await request.json());
+      return new Response(null, { status: 204 });
+    }
     if (request.method === 'POST') {
       this.tel(await request.json());
       return new Response(null, { status: 204 });
     }
-    return Response.json(this.lees(new URL(request.url).searchParams.get('vanaf') || ''));
+    return Response.json(this.lees(url.searchParams.get('vanaf') || ''));
   }
 }
 
@@ -56,6 +77,17 @@ export function telOp(env, ctx, telling) {
 
 export async function leesTelling(env, vanaf) {
   const res = await teller(env).fetch(`https://teller/?vanaf=${vanaf}`);
+  if (!res.ok) throw new Error('Teller werkt niet');
+  return res.json();
+}
+
+export async function bewaarAdvertenties(env, cijfers) {
+  const res = await teller(env).fetch('https://teller/advertenties', { method: 'POST', body: JSON.stringify(cijfers) });
+  if (!res.ok) throw new Error('Teller werkt niet');
+}
+
+export async function leesAdvertenties(env, dag) {
+  const res = await teller(env).fetch(`https://teller/advertenties?dag=${dag}`);
   if (!res.ok) throw new Error('Teller werkt niet');
   return res.json();
 }

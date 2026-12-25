@@ -24,6 +24,7 @@ Landingspagina met wachtlijst. Draait als Cloudflare Worker met statische bestan
 | `tools/voorwaarden-naar-site.py` | Zet de algemene voorwaarden (Markdown) in `public/voorwaarden.html` |
 | `src/index.js` | Worker: beveiligingsheaders, www-doorsturing, `/api/wachtlijst`, `/api/contact` (mailt naar CONTACT_NAAR via Brevo; testversies versturen nooit) |
 | `src/validatie.js` | Controle van een inschrijving |
+| `src/cijfers.js` | Aantallen voor de widget op de gsm (`/api/widget/…`) en ontvangst van de Google Ads-cijfers (`/api/advertenties/…`). Alleen de vingerafdruk van elk adres staat in de code |
 | `test/` | Tests (`npm test`) |
 | `wrangler.jsonc` | Cloudflare-instellingen |
 
