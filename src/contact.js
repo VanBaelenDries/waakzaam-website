@@ -1,6 +1,6 @@
 // Controle van een bericht via het contactformulier. Los van de worker, zodat het makkelijk te testen is.
 
-export const ONDERWERPEN = ['De formules en prijzen', 'Een oefening die ik kreeg', 'Cadeau geven', 'Iets anders'];
+export const ONDERWERPEN = ['De formules en prijzen', 'Een simulatie die ik kreeg', 'Cadeau geven', 'Iets anders'];
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
 

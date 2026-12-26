@@ -34,6 +34,12 @@ test('onbekende keuzes worden leeggemaakt', () => {
   assert.equal(r.inschrijving.formule, '');
 });
 
+test('een oude pagina die nog Thuis doorstuurt, geeft geen fout', () => {
+  const r = controleer({ ...goed, formule: 'Thuis' });
+  assert.equal(r.ok, true);
+  assert.equal(r.inschrijving.formule, 'Thuis');
+});
+
 test('gewone voornamen blijven staan', () => {
   for (const v of ['Jan', 'Marie-Thérèse', "D'Arcy", 'J.P.', 'An en Luc']) {
     assert.equal(controleer({ ...goed, voornaam: v }).inschrijving.voornaam, v);
