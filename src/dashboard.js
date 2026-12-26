@@ -226,8 +226,9 @@ async function meldAan(request, env, wachtwoord, productie) {
 
 export async function dashboard(request, env, productie) {
   const url = new URL(request.url);
-  // Testversies hebben een vast testwachtwoord: daar staan alleen testcijfers.
-  const wachtwoord = productie ? env.DASHBOARD_WACHTWOORD : TESTWACHTWOORD;
+  // Testversies hebben een vast testwachtwoord: daar staan alleen testcijfers. Dat geldt enkel als de omgeving zelf
+  // een testversie is (geen PRODUCTIE_HOSTS), nooit omdat het adres onbekend is.
+  const wachtwoord = env.PRODUCTIE_HOSTS ? env.DASHBOARD_WACHTWOORD : TESTWACHTWOORD;
   if (!wachtwoord || wachtwoord.length < MIN_LENGTE) {
     return antwoord(omslag('Dashboard', `<h1>Nog niet ingesteld</h1>\n<p>Stel in Cloudflare eerst een wachtwoord van minstens ${MIN_LENGTE} tekens in.</p>\n`), 503);
   }

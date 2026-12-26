@@ -44,9 +44,10 @@ Geheimen staan alleen in Cloudflare (Workers > waakzaam-website > Settings > Var
 | Naam | Waar te vinden |
 | --- | --- |
 | `BREVO_API_KEY` | Brevo > SMTP & API > API-sleutels |
-| `TURNSTILE_SECRET` | Cloudflare > Turnstile (optioneel, spambescherming) |
+| `TURNSTILE_SECRET` | Cloudflare > Turnstile (spambescherming). Zonder dit geheim weigert de echte site elke inschrijving |
+| `DASHBOARD_WACHTWOORD` | Zelf kiezen, minstens 12 tekens |
 
-De Turnstile-sitekey (publiek) staat in `public/js/spamcontrole.js`. Zet `TURNSTILE_SECRET` pas als die versie live staat, anders weigert de server elke inschrijving.
+De Turnstile-sitekey (publiek) staat in `public/js/spamcontrole.js`.
 
 Brevo-contactattributen die moeten bestaan: `FIRSTNAME` (standaard), en zelf aan te maken als tekst: `POSTCODE`, `VOOR_WIE`, `KANALEN`, `FORMULE`, `BRON`.
 

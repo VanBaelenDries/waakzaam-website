@@ -18,6 +18,7 @@ const JSON_HEADERS = {
 };
 
 const SPAM_FOUT = 'We konden niet nagaan of je een mens bent. Probeer het opnieuw, of mail naar info@waakzaam.com.';
+const REM_FOUT = 'Je hebt net al enkele keren verstuurd. Wacht een minuut en probeer het opnieuw.';
 
 function antwoord(status, body) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
@@ -32,8 +33,13 @@ export function isProductie(url, env) {
   return hosts.includes(url.hostname.toLowerCase());
 }
 
-async function controleerTurnstile(token, ip, env) {
-  if (!env.TURNSTILE_SECRET) return true; // nog niet ingesteld
+async function controleerTurnstile(token, ip, env, productie) {
+  if (!env.TURNSTILE_SECRET) {
+    // Testversies mogen zonder. Op de echte site weigeren we liever dan dat de deur ongemerkt openstaat.
+    if (!productie) return true;
+    console.error('Spamcontrole is niet ingesteld');
+    return false;
+  }
   if (typeof token !== 'string' || !token || token.length > 2048) return false;
   const body = new FormData();
   body.append('secret', env.TURNSTILE_SECRET);
@@ -75,10 +81,18 @@ async function naarBrevo(inschrijving, lijstId, env, siteUrl) {
   });
   // 201 = nieuw, 204 = bestond al. Beide zijn goed voor de bezoeker.
   if (res.status === 201 || res.status === 204) return true;
-  const fout = await res.text().catch(() => '');
+  const fout = await res.json().catch(() => null);
   // Geen persoonsgegevens loggen, alleen de status en de foutcode van Brevo.
-  console.error('Brevo-fout', res.status, fout.slice(0, 200));
+  console.error('Brevo-fout', res.status, /^[a-z_]{1,40}$/i.test(fout?.code) ? fout.code : '');
   return false;
+}
+
+/** Rem per bezoeker en per e-mailadres, zodat niemand onze formulieren kan gebruiken om iemand mails te blijven sturen. */
+async function teVaak(env, ip, email) {
+  if (!env.FORMULIERREM) return false;
+  const sleutels = [`ip:${ip || 'onbekend'}`, `mail:${email}`];
+  const uitslagen = await Promise.all(sleutels.map((key) => env.FORMULIERREM.limit({ key }).catch(() => ({ success: true }))));
+  return uitslagen.some((u) => !u.success);
 }
 
 /** Controleert methode, formaat, grootte en herkomst. Geeft een foutantwoord terug, of null als alles goed is. */
@@ -95,7 +109,7 @@ function controleerVerzoek(request, url) {
     return antwoord(413, { ok: false, fout: 'Te veel gegevens.' });
   }
   const origin = request.headers.get('Origin');
-  if (origin && new URL(origin).host !== url.host) {
+  if (origin && origin !== url.origin) {
     return antwoord(403, { ok: false, fout: 'Niet toegestaan.' });
   }
   return null;
@@ -118,12 +132,13 @@ async function wachtlijst(request, env, ctx) {
   if (resultaat.spam) return antwoord(200, { ok: true });
 
   const ip = request.headers.get('CF-Connecting-IP');
-  if (!(await controleerTurnstile(invoer.turnstile, ip, env))) {
+  const productie = isProductie(url, env);
+  if (await teVaak(env, ip, resultaat.inschrijving.email)) return antwoord(429, { ok: false, fout: REM_FOUT });
+  if (!(await controleerTurnstile(invoer.turnstile, ip, env, productie))) {
     return antwoord(400, { ok: false, fout: SPAM_FOUT });
   }
 
   const telling = { dag: dagInBelgie(), soort: 'inschrijving', bron: resultaat.inschrijving.bron, pagina: '' };
-  const productie = isProductie(url, env);
   const lijstId = productie ? env.BREVO_LIJST_ID : env.BREVO_TEST_LIJST_ID;
 
   // Testmodus zonder testlijst: niets versturen, wel doen alsof het lukte.
@@ -163,7 +178,8 @@ async function contact(request, env) {
   if (!isProductie(url, env)) return antwoord(200, { ok: true, testmodus: true });
 
   const ip = request.headers.get('CF-Connecting-IP');
-  if (!(await controleerTurnstile(invoer.turnstile, ip, env))) {
+  if (await teVaak(env, ip, resultaat.bericht.email)) return antwoord(429, { ok: false, fout: REM_FOUT });
+  if (!(await controleerTurnstile(invoer.turnstile, ip, env, true))) {
     return antwoord(400, { ok: false, fout: SPAM_FOUT });
   }
   if (!env.BREVO_API_KEY || !env.CONTACT_NAAR || !env.CONTACT_VAN) {
@@ -230,6 +246,12 @@ function metHeaders(response, productie, pad = '') {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Een punt achter het adres (waakzaam.com.) is technisch hetzelfde adres: breng het terug tot de gewone vorm.
+    if (url.hostname.endsWith('.')) {
+      url.hostname = url.hostname.replace(/\.+$/, '');
+      return Response.redirect(url.toString(), 301);
+    }
 
     // www.waakzaam.com -> waakzaam.com (senioren typen vaak www).
     if (url.hostname.startsWith('www.')) {

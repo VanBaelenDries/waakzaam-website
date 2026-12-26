@@ -49,9 +49,27 @@ for (const [pad, body] of [['/api/wachtlijst', inschrijving], ['/api/contact', b
     assert.equal((await stuur(pad, { ...body, turnstile: 't' })).status, 200);
     assert.ok(urls.some((u) => u.includes('brevo')));
   });
-  test(`${pad}: werkt nog zolang het geheim niet is ingesteld`, async () => {
-    nepFetch(() => { throw new Error('mag niet'); });
-    assert.equal((await stuur(pad, body, { ...env, TURNSTILE_SECRET: undefined })).status, 200);
+  test(`${pad}: zonder ingesteld geheim verstuurt de echte site niets`, async () => {
+    const urls = nepFetch(() => { throw new Error('mag niet'); });
+    assert.equal((await stuur(pad, body, { ...env, TURNSTILE_SECRET: undefined })).status, 400);
+    assert.deepEqual(urls, []);
+  });
+  test(`${pad}: te vaak versturen wordt afgeremd, per bezoeker en per e-mailadres`, async () => {
+    for (const geremd of ['ip:', 'mail:jan@voorbeeld.be']) {
+      const urls = nepFetch(() => Response.json({ success: true }));
+      const FORMULIERREM = { limit: async ({ key }) => ({ success: !key.startsWith(geremd) }) };
+      const res = await stuur(pad, { ...body, turnstile: 't' }, { ...env, FORMULIERREM });
+      assert.equal(res.status, 429);
+      assert.deepEqual(urls, []);
+    }
+  });
+  test(`${pad}: een vreemde of ongeldige herkomst wordt netjes geweigerd`, async () => {
+    for (const Origin of ['null', 'https://andere-site.be', 'http://waakzaam.com']) {
+      const res = await worker.fetch(new Request(`https://waakzaam.com${pad}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Origin }, body: JSON.stringify(body),
+      }), env);
+      assert.equal(res.status, 403);
+    }
   });
 }
 
@@ -59,4 +77,27 @@ test('oud testadres stuurt door naar waakzaam.com', async () => {
   const res = await worker.fetch(new Request('https://waakzaam-website.vanbaelen-dries.workers.dev/contact?x=1'), env);
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('Location'), 'https://waakzaam.com/contact?x=1');
+});
+
+test('een punt achter het adres brengt je naar het gewone adres, ook bij het dashboard', async () => {
+  for (const method of ['GET', 'POST']) {
+    const res = await worker.fetch(new Request('https://waakzaam.com./marketing-dashboard', { method }), env);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('Location'), 'https://waakzaam.com/marketing-dashboard');
+  }
+});
+
+test('een foutmelding van Brevo komt zonder e-mailadres in de logs', async () => {
+  const echt = console.error;
+  const regels = [];
+  console.error = (...r) => regels.push(r.join(' '));
+  globalThis.fetch = async (url) => (String(url).includes('siteverify')
+    ? Response.json({ success: true })
+    : Response.json({ code: 'invalid_parameter', message: 'jan@voorbeeld.be is fout' }, { status: 400 }));
+  try {
+    assert.equal((await stuur('/api/wachtlijst', { ...inschrijving, turnstile: 't' })).status, 502);
+  } finally {
+    console.error = echt;
+  }
+  assert.deepEqual(regels, ['Brevo-fout 400 invalid_parameter']);
 });

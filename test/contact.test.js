@@ -43,12 +43,12 @@ test('contact: testversie verstuurt nooit een mail', async () => {
 
 test('contact: productie mailt via Brevo met antwoordadres van de bezoeker', async () => {
   const env = { ASSETS: assets, PRODUCTIE_HOSTS: 'waakzaam.com', BREVO_API_KEY: 'geheim',
-    CONTACT_NAAR: 'info@waakzaam.com', CONTACT_VAN: 'website@waakzaam.com' };
+    CONTACT_NAAR: 'info@waakzaam.com', CONTACT_VAN: 'website@waakzaam.com', TURNSTILE_SECRET: 's' };
   const origFetch = globalThis.fetch;
   let gezien;
-  globalThis.fetch = async (url, opts) => { gezien = { url, opts }; return new Response('{}', { status: 201 }); };
+  globalThis.fetch = async (url, opts) => { if (String(url).includes('siteverify')) return Response.json({ success: true }); gezien = { url, opts }; return new Response('{}', { status: 201 }); };
   try {
-    const res = await worker.fetch(post('https://waakzaam.com/api/contact', goed, { Origin: 'https://waakzaam.com' }), env);
+    const res = await worker.fetch(post('https://waakzaam.com/api/contact', { ...goed, turnstile: 't' }, { Origin: 'https://waakzaam.com' }), env);
     assert.equal(res.status, 200);
     assert.match(gezien.url, /smtp\/email/);
     const body = JSON.parse(gezien.opts.body);
@@ -59,9 +59,13 @@ test('contact: productie mailt via Brevo met antwoordadres van de bezoeker', asy
 });
 
 test('contact: zonder instellingen in productie komt een nette fout', async () => {
-  const env = { ASSETS: assets, PRODUCTIE_HOSTS: 'waakzaam.com' };
-  const res = await worker.fetch(post('https://waakzaam.com/api/contact', goed), env);
-  assert.equal(res.status, 503);
+  const env = { ASSETS: assets, PRODUCTIE_HOSTS: 'waakzaam.com', TURNSTILE_SECRET: 's' };
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ success: true });
+  try {
+    const res = await worker.fetch(post('https://waakzaam.com/api/contact', { ...goed, turnstile: 't' }), env);
+    assert.equal(res.status, 503);
+  } finally { globalThis.fetch = origFetch; }
 });
 
 test('alle onderwerpen op de contactpagina zijn bekend bij de controle', async () => {

@@ -17,11 +17,11 @@ test('ontbrekende of vreemde bron wordt onbekend, inschrijving gaat door', () =>
 test('bron gaat als BRON naar Brevo', async () => {
   const echt = globalThis.fetch;
   let body;
-  globalThis.fetch = async (u, o) => { body = JSON.parse(o.body); return new Response('{}', { status: 201 }); };
+  globalThis.fetch = async (u, o) => { if (String(u).includes('siteverify')) return Response.json({ success: true }); body = JSON.parse(o.body); return new Response('{}', { status: 201 }); };
   try {
     const res = await worker.fetch(new Request('https://waakzaam.com/api/wachtlijst', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...basis, bron: 'folder' }),
-    }), { PRODUCTIE_HOSTS: 'waakzaam.com', BREVO_API_KEY: 'x', BREVO_LIJST_ID: '3', BREVO_DOI_TEMPLATE_ID: '1' });
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...basis, bron: 'folder', turnstile: 't' }),
+    }), { PRODUCTIE_HOSTS: 'waakzaam.com', BREVO_API_KEY: 'x', BREVO_LIJST_ID: '3', BREVO_DOI_TEMPLATE_ID: '1', TURNSTILE_SECRET: 's' });
     assert.equal(res.status, 200);
   } finally { globalThis.fetch = echt; }
   assert.equal(body.attributes.BRON, 'folder');
