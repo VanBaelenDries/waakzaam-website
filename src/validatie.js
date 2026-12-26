@@ -2,7 +2,8 @@
 
 export const VOOR_WIE = ['Voor mezelf', 'Als cadeau voor iemand anders', 'Voor mezelf en iemand anders'];
 export const KANALEN = ['E-mail', 'Sms of WhatsApp', 'Telefoon', 'Brief in de bus'];
-export const FORMULES = ['Digitaal', 'Compleet', 'Thuis', 'Weet ik nog niet'];
+// Thuis bestaat niet meer (26 dec 2026), maar een pagina die nog open stond kan het nog doorsturen.
+export const FORMULES = ['Gratis', 'Digitaal', 'Compleet', 'Thuis', 'Weet ik nog niet'];
 
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
 
