@@ -1,0 +1,32 @@
+/* Waakzaam huisstijl: bouwstenen (v1.1, 21 dec 2026). Bron: huisstijl.md */
+:root {
+  /* Merkkleuren */
+  --wz-blauw: #1B3FA8;        /* hoofdkleur, knoppen, links */
+  --wz-blauw-donker: #122C78; /* hover, ingedrukt */
+  --wz-groen: #2E9E78;        /* schild, vinkjes, focus; NIET voor tekst op wit */
+  --wz-groen-tekst: #1F7A5C;  /* groene tekst op licht */
+  --wz-groen-licht: #7FD6B5;  /* accent op donker */
+  --wz-groen-diep: #0E4A37;   /* tekst op groen-licht */
+  /* Neutraal */
+  --wz-inkt: #121A33;         /* hoofdtekst, titels */
+  --wz-leisteen: #3A4462;     /* zachtere lopende tekst */
+  --wz-grijsblauw: #4A5472;   /* bijtekst, bronnen */
+  --wz-rand: #E3E7F0;
+  --wz-rand-knop: #DCE1EC;
+  --wz-rand-invoer: #B9C1D6;
+  --wz-mist: #F5F7FB;         /* paginaachtergrond */
+  --wz-tekst-op-donker: #C9D0E4; /* zachte tekst op inkt */
+  --wz-wit: #FFFFFF;
+  /* Tinten */
+  --wz-blauw-tint: #EAF0FD;
+  --wz-groen-tint: #E4F4EE;
+  --wz-letop: #FFF6E5; --wz-letop-rand: #F3DDAE; --wz-letop-tekst: #4A3B12;
+  /* Lettertypen */
+  --wz-font-titel: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --wz-font-tekst: Inter, system-ui, sans-serif;
+  --wz-tekst: 18px; --wz-tekst-klein: 16px; --wz-tekst-min: 14px;
+  /* Vormen */
+  --wz-hoek-kaart: 24px; --wz-hoek-blok: 18px; --wz-hoek-knop: 14px; --wz-hoek-veld: 12px; --wz-hoek-pil: 999px;
+  --wz-schaduw-knop: 0 10px 24px -10px rgba(27,63,168,.6);
+  --wz-focus: 0 0 0 3px #2E9E78;
+}
