@@ -14,11 +14,15 @@
   // Elke versie krijgt een eigen testadres op workers.dev.
   "workers_dev": true,
   "preview_urls": true,
-  "observability": { "enabled": true },
+  // Alleen onze eigen foutmeldingen bewaren: de automatische logs bevatten volledige adressen en soms IP-adressen.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   // Teller: aantallen per dag, bron en pagina. Cloudflare maakt de opslag zelf aan.
   "durable_objects": { "bindings": [{ "name": "TELLER", "class_name": "Teller" }] },
-  // Rem op het raden van het dashboard-wachtwoord.
-  "ratelimits": [{ "name": "AANMELDREM", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Rem op het raden van het dashboard-wachtwoord, en op het herhaald versturen van de formulieren.
+  "ratelimits": [
+    { "name": "AANMELDREM", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "FORMULIERREM", "namespace_id": "1003", "simple": { "limit": 5, "period": 60 } }
+  ],
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Teller"] }],
   "vars": {
     // Alleen op deze adressen gaan inschrijvingen naar de echte wachtlijst.
@@ -34,7 +38,10 @@
   // Testversies (Worker Previews): niets is productie, dus het formulier verstuurt nooit
   // naar de echte wachtlijst. Vul BREVO_TEST_LIJST_ID in om testinschrijvingen in Brevo te zien.
   "previews": {
-    "ratelimits": [{ "name": "AANMELDREM", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+    "ratelimits": [
+      { "name": "AANMELDREM", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } },
+      { "name": "FORMULIERREM", "namespace_id": "1004", "simple": { "limit": 5, "period": 60 } }
+    ],
     // Elke testversie krijgt een eigen, lege teller.
     "durable_objects": { "bindings": [{ "name": "TELLER", "class_name": "Teller" }] },
     "vars": {

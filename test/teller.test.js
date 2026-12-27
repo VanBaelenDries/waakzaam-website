@@ -75,14 +75,15 @@ test('verzonnen labels kunnen de teller niet volschrijven', async () => {
 
 test('een aanmelding telt pas als Brevo ze aanneemt, zonder persoonsgegevens', async () => {
   const echt = globalThis.fetch;
-  const o = omgeving({ BREVO_API_KEY: 'x', BREVO_LIJST_ID: '3', BREVO_DOI_TEMPLATE_ID: '1' });
+  const o = omgeving({ BREVO_API_KEY: 'x', BREVO_LIJST_ID: '3', BREVO_DOI_TEMPLATE_ID: '1', TURNSTILE_SECRET: 's' });
+  const brevo = (status) => async (url) => (String(url).includes('siteverify') ? Response.json({ success: true }) : new Response('{}', { status }));
   const schrijfIn = () => worker.fetch(new Request('https://waakzaam.com/api/wachtlijst', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'jan@voorbeeld.be', akkoord: true, bron: 'folder' }),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'jan@voorbeeld.be', akkoord: true, bron: 'folder', turnstile: 't' }),
   }), o.env, o.ctx);
   try {
-    globalThis.fetch = async () => new Response('{}', { status: 400 });
+    globalThis.fetch = brevo(400);
     assert.equal((await schrijfIn()).status, 502);
-    globalThis.fetch = async () => new Response('{}', { status: 201 });
+    globalThis.fetch = brevo(201);
     assert.equal((await schrijfIn()).status, 200);
   } finally { globalThis.fetch = echt; }
   assert.deepEqual(await o.rijen(), [{ dag: dagInBelgie(), soort: 'inschrijving', bron: 'folder', pagina: '', aantal: 1 }]);
@@ -164,6 +165,16 @@ test('het dashboard: zonder (sterk) wachtwoord gesloten, testwachtwoord werkt ni
   assert.equal((await meldAan(omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord' }), 'testversie-2026')).status, 403);
   const rem = omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord', AANMELDREM: { limit: async () => ({ success: false }) } });
   assert.equal((await meldAan(rem, 'lang-genoeg-wachtwoord')).status, 429);
+});
+
+test('het testwachtwoord werkt alleen in een echte testversie, nooit op een onbekend adres van de echte site', async () => {
+  const via = (o, adres) => worker.fetch(new Request(`${adres}${PAD}`, { method: 'POST', body: new URLSearchParams({ wachtwoord: 'testversie-2026' }) }), o.env, o.ctx);
+  const echt = omgeving({ DASHBOARD_WACHTWOORD: 'lang-genoeg-wachtwoord' });
+  for (const adres of ['https://waakzaam.com.', 'https://abc-waakzaam-website.vanbaelen-dries.workers.dev']) {
+    assert.equal((await via(echt, adres)).headers.get('Set-Cookie'), null, adres);
+  }
+  const proef = await via(omgeving({ PRODUCTIE_HOSTS: '' }), 'https://abc-waakzaam-website.vanbaelen-dries.workers.dev');
+  assert.match(proef.headers.get('Set-Cookie'), /^__Host-dashboard=/);
 });
 
 test('het adres van het dashboard staat nergens op de site', () => {

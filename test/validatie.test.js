@@ -80,12 +80,12 @@ test('testversie zonder testlijst stuurt niets naar Brevo', async () => {
 });
 
 test('productie stuurt naar Brevo met double opt-in', async () => {
-  const env = { ASSETS: assets, PRODUCTIE_HOSTS: 'waakzaam.com', BREVO_API_KEY: 'geheim', BREVO_LIJST_ID: '2', BREVO_DOI_TEMPLATE_ID: '7' };
+  const env = { ASSETS: assets, PRODUCTIE_HOSTS: 'waakzaam.com', BREVO_API_KEY: 'geheim', BREVO_LIJST_ID: '2', BREVO_DOI_TEMPLATE_ID: '7', TURNSTILE_SECRET: 's' };
   const origFetch = globalThis.fetch;
   let gezien;
-  globalThis.fetch = async (url, opts) => { gezien = { url, opts }; return new Response(null, { status: 201 }); };
+  globalThis.fetch = async (url, opts) => { if (String(url).includes('siteverify')) return Response.json({ success: true }); gezien = { url, opts }; return new Response(null, { status: 201 }); };
   try {
-    const res = await worker.fetch(post('https://waakzaam.com/api/wachtlijst', goed, { Origin: 'https://waakzaam.com' }), env);
+    const res = await worker.fetch(post('https://waakzaam.com/api/wachtlijst', { ...goed, turnstile: 't' }, { Origin: 'https://waakzaam.com' }), env);
     assert.equal(res.status, 200);
     assert.match(gezien.url, /doubleOptinConfirmation/);
     const body = JSON.parse(gezien.opts.body);
