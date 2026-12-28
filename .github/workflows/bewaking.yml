@@ -1,0 +1,30 @@
+name: Bewaking
+
+# Kijkt elk uur of waakzaam.com werkt. Mislukt dit, dan stuurt GitHub een mail.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      proefalarm:
+        description: Laat de bewaking expres mislukken, om de mail te testen
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: bewaking
+
+jobs:
+  bewaking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tools/bewaking.mjs
+        env:
+          PROEFALARM: ${{ inputs.proefalarm }}
