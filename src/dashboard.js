@@ -22,17 +22,20 @@ const ZONDER_LABEL = {
 };
 // Advertentiegroepen: de labels (utm_content) in de links van de Google-campagne.
 const GROEPEN = {
-  'google/wachtlijst-2027/zelf': 'Zelf leren herkennen',
-  'google/wachtlijst-2027/ouders': 'Ouders beschermen',
-  'google/wachtlijst-2027/cursus': 'Cursus of training',
-  'google/wachtlijst-2027/datalek': 'Datalek',
+  'google/gratis-2027/zelf': 'Zelf leren herkennen',
+  'google/gratis-2027/ouders': 'Ouders beschermen',
+  'google/gratis-2027/cursus': 'Cursus of training',
+  'google/gratis-2027/datalek': 'Datalek',
 };
 const SITELINKS = {
-  'google/wachtlijst-2027/sitelink-hoe': 'Extra link: Hoe het werkt',
-  'google/wachtlijst-2027/sitelink-formules': 'Extra link: Formules',
-  'google/wachtlijst-2027/sitelink-veiligheid': 'Extra link: Veiligheid',
-  'google/wachtlijst-2027/sitelink-vragen': 'Extra link: Vragen',
+  'google/gratis-2027/sitelink-hoe': 'Extra link: Hoe het werkt',
+  'google/gratis-2027/sitelink-formules': 'Extra link: Formules',
+  'google/gratis-2027/sitelink-veiligheid': 'Extra link: Veiligheid',
+  'google/gratis-2027/sitelink-vragen': 'Extra link: Vragen',
 };
+// De campagne van december 2026, voor de wachtlijst. Ze blijft leesbaar, zodat Dries beide kan vergelijken.
+const oud = (namen) => Object.fromEntries(Object.entries(namen).map(([k, v]) => [k.replace('/gratis-2027/', '/wachtlijst-2027/'), `${v} (oud)`]));
+const OUDE_CAMPAGNE = { ...oud(GROEPEN), ...oud(SITELINKS) };
 const PAGINANAMEN = {
   '/': 'Startpagina', '/hoe-het-werkt': 'Hoe het werkt', '/formules': 'Formules', '/veiligheid': 'Veiligheid',
   '/vragen': 'Vragen', '/contact': 'Contact', '/datalek': 'Datalek', '/privacy': 'Privacyverklaring', '/voorwaarden': 'Voorwaarden', '/gebruiksvoorwaarden': 'Gebruiksvoorwaarden',
@@ -43,9 +46,10 @@ const getal = (n) => n.toLocaleString('nl-BE');
 const datum = (dag) => new Date(`${dag}T12:00:00Z`).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 export function kanaalnaam(bron) {
-  const bekend = ZONDER_LABEL[bron] || GROEPEN[bron] || SITELINKS[bron];
+  const bekend = ZONDER_LABEL[bron] || GROEPEN[bron] || SITELINKS[bron] || OUDE_CAMPAGNE[bron];
   if (bekend) return bekend;
   if (bron === '~overige') return 'Overige labels';
+  if (bron === 'onbekend') return 'Zonder folder of advertentie';
   const [eerste, ...rest] = bron.split('/');
   const extra = rest.length ? `: ${rest.join(', ')}` : '';
   if (bron === 'google') return 'Google-advertenties';
@@ -132,7 +136,34 @@ ${inhoud}</main>
 const mailregel = (mails) => (mails === null ? 'Het aantal mails is nu niet te lezen.'
   : `Vandaag vertrokken er <strong>${getal(mails)}</strong> van de ${LIMIET} mails die per dag gratis zijn. Nieuwsmails tellen hier niet mee.`);
 
-export function pagina(rijen, periode, productie, mails) {
+const enkel = (n, een, meer) => `<strong>${getal(n)}</strong> ${n === 1 ? een : meer}`;
+
+/** Gratis accounts op mijn.waakzaam.com. De klantenzone geeft enkel totalen. null = niet te lezen, undefined = testversie. */
+export function accountdeel(c, periode) {
+  if (c === undefined) return '';
+  const kop = '<h2>Gratis accounts</h2>\n';
+  if (c === null) return `${kop}<p>De cijfers van mijn.waakzaam.com zijn nu niet te lezen.</p>\n`;
+  const som = (veld) => [...c.accounts.reduce((m, r) => m.set(r[veld], (m.get(r[veld]) || 0) + r.aantal), new Map())];
+  const nieuw = c.accounts.reduce((n, r) => n + r.aantal, 0);
+  const deel = (n, van) => (van ? ` (${Math.round((n / van) * 100)}%)` : '');
+  return `${kop}<p>${enkel(nieuw, 'nieuw account', 'nieuwe accounts')} in deze periode.</p>
+${nieuw ? tabel('Via', som('bron').sort((a, b) => b[1] - a[1]).map(([b, n]) => [kanaalnaam(b), [n]]), ['Accounts']) : ''}
+${nieuw && (periode === 7 || periode === 30) ? `<h3>Per dag</h3>\n${tabel('Dag', som('dag').sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([d, n]) => [datum(d), [n]]), ['Accounts'])}\n` : ''}<h3>Wat doen ze?</h3>
+<ul>
+<li>${enkel(c.actief, 'persoon bekeek een filmpje of loste een vraag op', 'mensen bekeken een filmpje of losten een vraag op')} in deze periode.</li>
+<li>Ze bekeken ${enkel(c.films, 'filmpje', 'filmpjes')} en losten ${enkel(c.vragen, 'testvraag', 'testvragen')} op, met ${enkel(c.reeksen, 'oefenreeks', 'oefenreeksen')}.</li>
+<li>Op de wachtlijst via hun account: ${enkel(c.digitaal, 'persoon', 'mensen')} voor Digitaal en ${enkel(c.compleet, 'persoon', 'mensen')} voor Compleet.</li>
+</ul>
+<h3>Alle accounts samen</h3>
+<ul>
+<li>Er zijn nu ${enkel(c.totaal, 'account', 'accounts')}.</li>
+<li>${enkel(c.metFilm, 'account bekeek', 'accounts bekeken')} minstens één filmpje${deel(c.metFilm, c.totaal)}.</li>
+<li>${c.weekOud ? `Van de ${enkel(c.weekOud, 'account', 'accounts')} ouder dan een week ${c.terug === 1 ? 'kwam' : 'kwamen'} er <strong>${getal(c.terug)}</strong> na 7 dagen nog eens terug${deel(c.terug, c.weekOud)}.` : 'Of mensen na 7 dagen terugkomen, zie je zodra de eerste accounts een week oud zijn.'}</li>
+</ul>
+`;
+}
+
+export function pagina(rijen, periode, productie, mails, accounts) {
   const s = vatSamen(rijen);
   const beide = ['Bezoeken', 'Aanmeldingen'];
   const keuze = Object.entries(PERIODES).map(([d, naam]) => (Number(d) === periode
@@ -140,7 +171,7 @@ export function pagina(rijen, periode, productie, mails) {
   return omslag('Marketing-dashboard', `<h1>Bezoeken en aanmeldingen</h1>
 ${productie ? '' : '<p><strong>Dit is een testversie.</strong> Ze telt alleen bezoeken aan deze testversie, niet aan waakzaam.com.</p>\n'}<p>Periode: ${keuze}</p>
 <p><strong>${getal(s.totaal[0])}</strong> bezoeken en <strong>${getal(s.totaal[1])}</strong> aanmeldingen voor de wachtlijst.</p>
-<h2>Via je folder of een advertentie</h2>
+${accountdeel(accounts, periode)}<h2>Via je folder of een advertentie</h2>
 ${tabel('Kanaal', s.metLabel.map(([b, c]) => [kanaalnaam(b), c]), beide)}
 <h3>Google-advertenties per groep</h3>
 ${tabel('Groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
@@ -158,8 +189,9 @@ ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), bei
 <li>Een bezoek is iemand die op de site binnenkomt. Verder klikken op de site telt niet opnieuw. Wie later terugkomt, telt wel opnieuw.</li>
 <li>Wie een QR-code scant en de pagina opent, telt als één bezoek bij die folder.</li>
 <li>Onder een Google-advertentie staan ook extra links, zoals “Formules”. Wie daarop klikt, staat apart. Van die mensen weten we de advertentiegroep niet.</li>
-<li>Een aanmelding is een ingevuld formulier. In Brevo zie je wie zijn inschrijving ook bevestigde.</li>
-<li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
+<li>Een aanmelding is een ingevuld formulier voor de wachtlijst op waakzaam.com. In Brevo zie je wie zijn inschrijving ook bevestigde.</li>
+${accounts === undefined ? '' : `<li>Een account is iemand die zich aanmeldde op mijn.waakzaam.com. We tellen via welke folder of advertentie dat gebeurde sinds 29 december 2026. Je eigen testaccounts tellen ook mee.</li>
+`}<li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
 </ul>
 <form method="post" action="${DASHBOARD}/afmelden"><button class="knop" type="submit">Afmelden</button></form>
 `);
@@ -231,6 +263,16 @@ async function meldAan(request, env, wachtwoord, productie) {
   return naar(koekje(`${tot}.${await handtekening(tot, wachtwoord)}`, seconden));
 }
 
+/** Lukt het niet, dan toont het dashboard de rest gewoon wel. */
+async function leesAccounts(env, vanaf) {
+  try {
+    return await env.KLANTENZONE.sinds(vanaf);
+  } catch {
+    console.error('Dashboard: klantenzone niet te lezen');
+    return null;
+  }
+}
+
 export async function dashboard(request, env, productie) {
   const url = new URL(request.url);
   // Testversies hebben een vast testwachtwoord: daar staan alleen testcijfers. Dat geldt enkel als de omgeving zelf
@@ -252,8 +294,9 @@ export async function dashboard(request, env, productie) {
   const gevraagd = Number(url.searchParams.get('dagen'));
   const periode = PERIODES[gevraagd] ? gevraagd : 30;
   try {
-    const [rijen, mails] = await Promise.all([leesTelling(env, dagenTerug(dagInBelgie(), periode - 1)), productie ? mailsVandaag(env) : undefined]);
-    return antwoord(pagina(rijen, periode, productie, mails));
+    const vanaf = dagenTerug(dagInBelgie(), periode - 1);
+    const [rijen, mails, accounts] = await Promise.all([leesTelling(env, vanaf), productie ? mailsVandaag(env) : undefined, productie ? leesAccounts(env, vanaf) : undefined]);
+    return antwoord(pagina(rijen, periode, productie, mails, accounts));
   } catch {
     console.error('Dashboard: teller werkt niet');
     return antwoord(omslag('Dashboard', '<h1>Even niet beschikbaar</h1>\n<p>De cijfers zijn nu niet beschikbaar. Probeer het straks opnieuw.</p>\n'), 503);
