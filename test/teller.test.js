@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker, { Teller } from '../src/index.js';
 import { dagInBelgie, dagenTerug } from '../src/bezoek.js';
 import { telOp } from '../src/teller.js';
-import { kanaalnaam, pagina, vatSamen } from '../src/dashboard.js';
+import { accountdeel, kanaalnaam, pagina, vatSamen } from '../src/dashboard.js';
 
 const CHROME = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
 
@@ -186,7 +186,7 @@ test('het adres van het dashboard staat nergens op de site', () => {
 
 test('namen, datums en veilige weergave', () => {
   assert.equal(kanaalnaam('folder-hasselt'), 'QR-code folder: hasselt');
-  assert.equal(kanaalnaam('google/wachtlijst-2027/ouders'), 'Ouders beschermen');
+  assert.equal(kanaalnaam('google/wachtlijst-2027/ouders'), 'Ouders beschermen (oud)');
   assert.equal(kanaalnaam('google/zomer/nieuw'), 'zomer, nieuw');
   assert.equal(dagenTerug('2027-01-01', 1), '2026-12-31');
   assert.equal(dagInBelgie(new Date('2027-01-04T23:30:00Z')), '2027-01-05');
@@ -199,8 +199,35 @@ test('alle kanalen staan er altijd, en Google-advertenties worden opgeteld', () 
   const r = (soort, bron, aantal) => ({ dag: '2027-01-04', soort, bron, pagina: '/', aantal });
   const s = vatSamen([r('bezoek', 'google/wachtlijst-2027/ouders', 3), r('bezoek', 'google/wachtlijst-2027/cursus', 2), r('bezoek', '~zoekmachine', 4), r('bezoek', '~rechtstreeks', 1), r('inschrijving', 'onbekend', 1), r('inschrijving', 'google/wachtlijst-2027/ouders', 1)]);
   assert.deepEqual(Object.fromEntries(s.metLabel), { google: [5, 1], folder: [0, 0] });
-  assert.equal(s.google.length, 4);
+  assert.equal(s.google.length, 6); // de vier van nu, en de twee oude die bezoekers hadden
   assert.deepEqual(s.google[0], ['google/wachtlijst-2027/ouders', [3, 1]]);
   assert.deepEqual(s.zonder, [5, 1]);
   assert.deepEqual(s.totaal, [10, 2]);
+});
+
+const ACCOUNTS = { accounts: [{ dag: '2026-12-29', bron: 'google/gratis-2027/ouders', aantal: 3 }, { dag: '2026-12-29', bron: 'onbekend', aantal: 1 }, { dag: '2026-12-30', bron: 'google/gratis-2027/ouders', aantal: 2 }, { dag: '2026-12-30', bron: '<b>', aantal: 1 }], actief: 5, films: 14, vragen: 11, reeksen: 1, digitaal: 1, compleet: 2, totaal: 7, metFilm: 5, weekOud: 4, terug: 1 };
+
+test('dashboard: gratis accounts per advertentie en per dag, enkel totalen', () => {
+  const h = accountdeel(ACCOUNTS, 30).replace(/<\/?strong>/g, '');
+  assert.match(h, /7 nieuwe accounts in deze periode/);
+  assert.match(h, /Ouders beschermen<\/th><td class="getal">5</); assert.match(h, /Zonder folder of advertentie<\/th><td class="getal">1</);
+  assert.match(h, /30 december<\/th><td class="getal">3</); assert.doesNotMatch(accountdeel(ACCOUNTS, 1), /Per dag/); assert.doesNotMatch(h, /<b>/);
+  assert.match(h, /1 oefenreeks\./); assert.match(h, /5 accounts bekeken minstens één filmpje \(71%\)/); assert.match(h, /kwam er 1 na 7 dagen nog eens terug \(25%\)/);
+  assert.match(accountdeel({ ...ACCOUNTS, accounts: [], weekOud: 0, totaal: 0, metFilm: 0 }, 30), /<strong>0<\/strong> nieuwe accounts/);
+  assert.equal(accountdeel(undefined, 30), ''); assert.match(accountdeel(null, 30), /niet te lezen/);
+});
+
+test('dashboard: het echte dashboard vraagt de klantenzone om cijfers, een testversie nooit', async () => {
+  let vanaf = 0;
+  const KLANTENZONE = { sinds: async (d) => { vanaf++; assert.match(d, /^\d{4}-\d{2}-\d{2}$/); return ACCOUNTS; } };
+  for (const [host, extra, keer] of [['waakzaam.com', { DASHBOARD_WACHTWOORD: 'een-lang-wachtwoord' }, 1], ['test.workers.dev', { PRODUCTIE_HOSTS: '' }, 0]]) {
+    vanaf = 0;
+    const o = omgeving({ KLANTENZONE, ...extra }), adres = `https://${host}/marketing-dashboard`;
+    const aan = await worker.fetch(new Request(adres, { method: 'POST', body: new URLSearchParams({ wachtwoord: extra.DASHBOARD_WACHTWOORD || 'testversie-2026' }), headers: { Origin: `https://${host}` } }), o.env, o.ctx);
+    assert.equal(aan.status, 303);
+    const r = await worker.fetch(new Request(adres, { headers: { Cookie: aan.headers.get('Set-Cookie').split(';')[0] } }), o.env, o.ctx), h = await r.text();
+    assert.equal(r.status, 200); assert.equal(vanaf, keer); assert.equal(h.includes('Gratis accounts'), !!keer);
+    // Valt de klantenzone uit, dan blijft de rest van het dashboard werken.
+    if (keer) { o.env.KLANTENZONE = undefined; const s = await worker.fetch(new Request(adres, { headers: { Cookie: aan.headers.get('Set-Cookie').split(';')[0] } }), o.env, o.ctx); assert.equal(s.status, 200); assert.match(await s.text(), /nu niet te lezen/); }
+  }
 });
