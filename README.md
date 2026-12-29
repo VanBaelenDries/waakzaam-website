@@ -25,6 +25,8 @@ Landingspagina met wachtlijst. Draait als Cloudflare Worker met statische bestan
 | `src/index.js` | Worker: beveiligingsheaders, www-doorsturing, `/api/wachtlijst`, `/api/contact` (mailt naar CONTACT_NAAR via Brevo; testversies versturen nooit) |
 | `src/validatie.js` | Controle van een inschrijving |
 | `src/cijfers.js` | Aantallen voor de widget op de gsm (`/api/widget/…`) en ontvangst van de Google Ads-cijfers (`/api/advertenties/…`). Alleen de vingerafdruk van elk adres staat in de code |
+| `src/gezond.js` | `/api/gezond`: controleert of inschrijven, spamcontrole en teller werken (200 = alles goed, 503 = er hapert iets) |
+| `tools/bewaking.mjs` | Bewaking van buitenaf: site, `/api/gezond`, certificaat en domeinnamen. Draait elk uur via `.github/workflows/bewaking.yml`. Mislukt ze, dan stuurt GitHub een mail |
 | `test/` | Tests (`npm test`) |
 | `wrangler.jsonc` | Cloudflare-instellingen |
 

@@ -7,3 +7,4 @@
 - Testversies (alles behalve `PRODUCTIE_HOSTS`) mogen nooit naar de echte Brevo-lijst schrijven.
 - Voor elke wijziging: `npm run check` moet slagen.
 - Placeholders zoals `[PRIJS START]`, `[NAAM]` en `[E-MAILADRES]` vult alleen Dries in.
+- Elk nieuw systeem of nieuwe dienst krijgt vóór gebruik: back-up, beveiliging, bewaking met alarm, updates en een nagekeken limiet. Nieuw onderdeel van de site? Voeg het toe aan `src/gezond.js`.
