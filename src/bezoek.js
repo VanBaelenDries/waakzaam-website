@@ -2,6 +2,8 @@
 // Hier komt niets uit dat naar een persoon verwijst: geen IP-adres, geen toestel, geen volledig webadres.
 
 const PAGINAS = new Set(['/', '/hoe-het-werkt', '/formules', '/veiligheid', '/vragen', '/contact', '/datalek', '/sms-van-bpost', '/valse-link', '/mama-nieuw-nummer', '/telefoon-van-je-bank', '/valse-mail', '/privacy', '/voorwaarden', '/gebruiksvoorwaarden']);
+export const isPagina = (pad) => PAGINAS.has(pad);
+export const isBot = (request) => !request.headers.get('User-Agent') || BOTS.test(request.headers.get('User-Agent'));
 const BOTS = /bot|crawl|spider|slurp|preview|scan|monitor|headless|lighthouse|facebookexternalhit|whatsapp|curl|wget|python|java\/|go-http|node|axios|https?:/i;
 
 const ZOEKMACHINES = /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant|startpage|brave|yandex)\.[a-z.]+$/;
@@ -10,6 +12,8 @@ const SOCIAAL = /(^|\.)(facebook\.com|instagram\.com|messenger\.com|linkedin\.co
 function schoon(waarde) {
   return (waarde || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 }
+
+export const schoonLabel = (bron) => (typeof bron === 'string' ? bron.slice(0, 200).split('/').slice(0, 3).map(schoon).filter(Boolean).join('/') : '');
 
 /** Zelfde regels als public/js/bron.js, zodat bezoeken en inschrijvingen dezelfde naam krijgen. */
 export function bronUitAdres(p) {

@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker, { Teller } from '../src/index.js';
 import { dagInBelgie, dagenTerug } from '../src/bezoek.js';
 import { telOp } from '../src/teller.js';
-import { accountdeel, kanaalnaam, pagina, vatSamen } from '../src/dashboard.js';
+import { accountdeel, kanaalnaam, pagina, vatSamen, wegdeel } from '../src/dashboard.js';
 
 const CHROME = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
 
@@ -219,15 +219,36 @@ test('dashboard: gratis accounts per advertentie en per dag, enkel totalen', () 
 
 test('dashboard: het echte dashboard vraagt de klantenzone om cijfers, een testversie nooit', async () => {
   let vanaf = 0;
-  const KLANTENZONE = { sinds: async (d) => { vanaf++; assert.match(d, /^\d{4}-\d{2}-\d{2}$/); return ACCOUNTS; } };
+  const KLANTENZONE = { trechter: async () => [{ stap: 'scherm', bron: 'onbekend', aantal: 4 }], sinds: async (d) => { vanaf++; assert.match(d, /^\d{4}-\d{2}-\d{2}$/); return ACCOUNTS; } };
   for (const [host, extra, keer] of [['waakzaam.com', { DASHBOARD_WACHTWOORD: 'een-lang-wachtwoord' }, 1], ['test.workers.dev', { PRODUCTIE_HOSTS: '' }, 0]]) {
     vanaf = 0;
     const o = omgeving({ KLANTENZONE, ...extra }), adres = `https://${host}/marketing-dashboard`;
     const aan = await worker.fetch(new Request(adres, { method: 'POST', body: new URLSearchParams({ wachtwoord: extra.DASHBOARD_WACHTWOORD || 'testversie-2026' }), headers: { Origin: `https://${host}` } }), o.env, o.ctx);
     assert.equal(aan.status, 303);
     const r = await worker.fetch(new Request(adres, { headers: { Cookie: aan.headers.get('Set-Cookie').split(';')[0] } }), o.env, o.ctx), h = await r.text();
-    assert.equal(r.status, 200); assert.equal(vanaf, keer); assert.equal(h.includes('Gratis accounts'), !!keer);
+    assert.equal(r.status, 200); assert.equal(vanaf, keer); assert.equal(h.includes('Gratis accounts'), !!keer); assert.equal(h.includes('Zag het aanmeldscherm'), !!keer); assert.match(h, /Waar haken bezoekers af/);
     // Valt de klantenzone uit, dan blijft de rest van het dashboard werken.
     if (keer) { o.env.KLANTENZONE = undefined; const s = await worker.fetch(new Request(adres, { headers: { Cookie: aan.headers.get('Set-Cookie').split(';')[0] } }), o.env, o.ctx); assert.equal(s.status, 200); assert.match(await s.text(), /nu niet te lezen/); }
   }
+});
+
+test('de weg van een bezoeker: enkel bekende stappen, zonder robots, en nooit als bezoek', async () => {
+  const o = omgeving(), bron = 'google/gratis-2027/zelf';
+  const stuur = async (body, extra = {}) => (await worker.fetch(new Request('https://waakzaam.com/api/stap', { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', Origin: 'https://waakzaam.com', 'User-Agent': CHROME, ...extra } }), o.env, o.ctx)).status;
+  await bezoek(o, `/?bron=${bron}`);
+  assert.equal(await stuur({ stap: 'klik', bron, pagina: '/', mail: 'a@b.be' }), 200); assert.equal(await stuur({ stap: 'bleef', pagina: '/' }), 200);
+  assert.equal(await stuur({ stap: 'klik', bron, pagina: '/' }, { 'User-Agent': 'Googlebot' }), 200);
+  assert.equal(await stuur({ stap: 'inschrijving', bron, pagina: '/' }), 400); assert.equal(await stuur({ stap: 'klik', pagina: '/geheim' }), 400); assert.equal(await stuur({ stap: 'klik', pagina: '/' }, { Origin: 'https://elders.be' }), 403);
+  assert.equal((await o.rijen()).length, 1, 'een stap is geen bezoek');
+  assert.deepEqual(o.object.leesStappen('').map((r) => [r.stap, r.bron, r.pagina, r.aantal]), [['bezoek', bron, '/', 1], ['bleef', 'onbekend', '/', 1], ['klik', bron, '/', 1]]);
+  o.env.STAPREM = { limit: async () => ({ success: false }) }; assert.equal(await stuur({ stap: 'klik', pagina: '/' }), 429);
+});
+
+test('dashboard: waar haken bezoekers af', () => {
+  const r = (stap, aantal, bron = 'google/gratis-2027/zelf') => ({ stap, bron, aantal });
+  const site = [r('bezoek', 40), r('bezoek', 10, '~rechtstreeks'), r('bleef', 30), r('klik', 25), r('formulier', 3), r('inschrijving', 1)], zone = [r('scherm', 24), r('mail', 6), r('code', 5), r('juist', 4), r('account', 4), r('film', 3), r('spam', 2)];
+  const h = wegdeel(site, zone);
+  assert.match(h, /“Kwam op waakzaam.com” \(<strong>50<\/strong>\) naar “Drukte op een knop naar de filmpjes” \(<strong>25</); assert.match(h, /Zag het aanmeldscherm<\/th><td class="getal">24<br><small>60%<\/small><\/td><td class="getal">24<br><small>48%/);
+  assert.match(h, /<summary>Zelf leren herkennen<\/summary>/); assert.match(h, /<strong>2<\/strong> bezoekers laadde de spamcontrole niet/);
+  assert.match(wegdeel([r('bezoek', 5)], []), /te weinig bezoeken/); assert.match(wegdeel(site, null), /nu niet te lezen/); assert.doesNotMatch(wegdeel(site, undefined), /aanmeldscherm/); assert.ok(!wegdeel([r('bezoek', 1, 'google/<b>')], []).includes('<b>'));
 });

@@ -4,7 +4,7 @@
 
 import { dagInBelgie, dagenTerug } from './bezoek.js';
 import { LIMIET, mailsVandaag } from './mails.js';
-import { leesTelling } from './teller.js';
+import { leesStappen, leesTelling } from './teller.js';
 
 export const DASHBOARD = '/marketing-dashboard';
 const KOEKJE = '__Host-dashboard';
@@ -124,6 +124,8 @@ function omslag(titel, inhoud) {
 .aanmelden { max-width: 420px; }
 .aanmelden .veld, .lezen form { margin-block: 24px; }
 .fout { font-weight: 600; }
+.lezen summary { font-weight: 600; padding-block: 12px; cursor: pointer; }
+.lezen small { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -165,7 +167,53 @@ ${nieuw && (periode === 7 || periode === 30) ? `<h3>Per dag</h3>\n${tabel('Dag',
 `;
 }
 
-export function pagina(rijen, periode, productie, mails, accounts) {
+const WEG = [
+  ['bezoek', 'Kwam op waakzaam.com'],
+  ['bleef', 'Bleef minstens 10 seconden'],
+  ['klik', 'Drukte op een knop naar de filmpjes'],
+  ['scherm', 'Zag het aanmeldscherm'],
+  ['mail', 'Begon een e-mailadres in te vullen'],
+  ['code', 'Vroeg een code'],
+  ['juist', 'Vulde de juiste code in'],
+  ['account', 'Maakte een account'],
+  ['film', 'Startte het eerste filmpje'],
+];
+const OP_DE_SITE = 3; // zoveel stappen telt de website zelf
+const GENOEG = 30;
+
+/** Hoe ver geraken bezoekers? site en zone: [{ stap, bron, aantal }]. zone null = niet te lezen, undefined = testversie. */
+export function wegdeel(site, zone) {
+  const alles = [...site, ...(zone || [])];
+  const tel = (stap, past = () => true) => alles.reduce((n, r) => (r.stap === stap && past(r.bron) ? n + r.aantal : n), 0);
+  const stappen = zone ? WEG : WEG.slice(0, OP_DE_SITE);
+  const advertentie = (bron) => bron.split('/')[0] === 'google';
+  const cel = (n, van) => `${getal(n)}${van ? `<br><small>${Math.round((n / van) * 100)}%</small>` : ''}`;
+  const weg = (kolommen) => `<table>
+<thead><tr><th scope="col">Stap</th>${kolommen.map(([k]) => `<th scope="col" class="getal">${k}</th>`).join('')}</tr></thead>
+<tbody>
+${stappen.map(([stap, naam]) => `<tr><th scope="row">${naam}</th>${kolommen.map(([, past]) => `<td class="getal">${cel(tel(stap, past), stap === 'bezoek' ? 0 : tel('bezoek', past))}</td>`).join('')}</tr>`).join('\n')}
+</tbody>
+</table>`;
+  // Wie snel drukt, blijft geen 10 seconden. Die stap telt dus niet mee in de vergelijking.
+  const rij = stappen.filter(([stap]) => stap !== 'bleef').map(([stap, naam]) => [naam, tel(stap)]);
+  let grootst = [0];
+  for (let i = 1; i < rij.length; i++) if (rij[i - 1][1] - rij[i][1] > grootst[0]) grootst = [rij[i - 1][1] - rij[i][1], rij[i - 1], rij[i]];
+  const uitleg = rij[0][1] < GENOEG
+    ? `Er zijn nog te weinig bezoeken om iets te besluiten. Wacht tot er minstens ${GENOEG} zijn.`
+    : grootst[0] ? `Hier haken de meeste mensen af: van “${grootst[1][0]}” (<strong>${getal(grootst[1][1])}</strong>) naar “${grootst[2][0]}” (<strong>${getal(grootst[2][1])}</strong>).` : 'Er haakt bijna niemand af.';
+  const groepen = [...new Set(alles.map((r) => r.bron).filter((b) => advertentie(b) && b !== 'google'))]
+    .map((b) => [b, (x) => x === b]).sort((a, b) => tel('bezoek', b[1]) - tel('bezoek', a[1]));
+  const spam = tel('spam');
+  return `<h2>Waar haken bezoekers af?</h2>
+<p>${uitleg}</p>
+${weg([['Google Ads', advertentie], ['Iedereen', () => true]])}
+<p>Het percentage zegt hoeveel van de bezoekers zo ver geraakten.</p>
+${zone === null ? '<p>De stappen op mijn.waakzaam.com zijn nu niet te lezen.</p>\n' : ''}${spam ? `<p>Bij ${enkel(spam, 'bezoeker', 'bezoekers')} laadde de spamcontrole niet. Daar lukt aanmelden dan niet.</p>\n` : ''}<p>Wachtlijst op waakzaam.com: ${enkel(tel('formulier'), 'persoon begon', 'mensen begonnen')} het formulier in te vullen, ${enkel(tel('inschrijving'), 'persoon verstuurde', 'mensen verstuurden')} het.</p>
+${groepen.map(([b, past]) => `<details><summary>${veilig(kanaalnaam(b))}</summary>\n${weg([['Aantal', past]])}\n</details>`).join('\n')}
+`;
+}
+
+export function pagina(rijen, periode, productie, mails, accounts, site = [], zone = undefined) {
   const s = vatSamen(rijen);
   const beide = ['Bezoeken', 'Aanmeldingen'];
   const keuze = Object.entries(PERIODES).map(([d, naam]) => (Number(d) === periode
@@ -173,7 +221,7 @@ export function pagina(rijen, periode, productie, mails, accounts) {
   return omslag('Marketing-dashboard', `<h1>Bezoeken en aanmeldingen</h1>
 ${productie ? '' : '<p><strong>Dit is een testversie.</strong> Ze telt alleen bezoeken aan deze testversie, niet aan waakzaam.com.</p>\n'}<p>Periode: ${keuze}</p>
 <p><strong>${getal(s.totaal[0])}</strong> bezoeken en <strong>${getal(s.totaal[1])}</strong> aanmeldingen voor de wachtlijst.</p>
-${accountdeel(accounts, periode)}<h2>Via je folder of een advertentie</h2>
+${wegdeel(site, zone)}${accountdeel(accounts, periode)}<h2>Via je folder of een advertentie</h2>
 ${tabel('Kanaal', s.metLabel.map(([b, c]) => [kanaalnaam(b), c]), beide)}
 <h3>Google-advertenties per groep</h3>
 ${tabel('Groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
@@ -193,7 +241,8 @@ ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), bei
 <li>Onder een Google-advertentie staan ook extra links, zoals “Formules”. Wie daarop klikt, staat apart. Van die mensen weten we de advertentiegroep niet.</li>
 <li>Een aanmelding is een ingevuld formulier voor de wachtlijst op waakzaam.com. In Brevo zie je wie zijn inschrijving ook bevestigde.</li>
 ${accounts === undefined ? '' : `<li>Een account is iemand die zich aanmeldde op mijn.waakzaam.com. We tellen via welke folder of advertentie dat gebeurde sinds 29 december 2026. Je eigen testaccounts tellen ook mee.</li>
-`}<li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
+`}<li>Bij “Waar haken bezoekers af?” tellen we stappen, geen personen. Wie op een ander toestel verder doet of opnieuw aanmeldt, telt apart. We tellen dit pas sinds eind december 2026.</li>
+<li>De cijfers zijn een goede schatting. Sommige robots glippen erdoor en sommige apps geven niet door waar iemand vandaan komt.</li>
 </ul>
 <form method="post" action="${DASHBOARD}/afmelden"><button class="knop" type="submit">Afmelden</button></form>
 `);
@@ -266,9 +315,9 @@ async function meldAan(request, env, wachtwoord, productie) {
 }
 
 /** Lukt het niet, dan toont het dashboard de rest gewoon wel. */
-async function leesAccounts(env, vanaf) {
+async function leesZone(env, wat, vanaf) {
   try {
-    return await env.KLANTENZONE.sinds(vanaf);
+    return await env.KLANTENZONE[wat](vanaf);
   } catch {
     console.error('Dashboard: klantenzone niet te lezen');
     return null;
@@ -297,8 +346,11 @@ export async function dashboard(request, env, productie) {
   const periode = PERIODES[gevraagd] ? gevraagd : 30;
   try {
     const vanaf = dagenTerug(dagInBelgie(), periode - 1);
-    const [rijen, mails, accounts] = await Promise.all([leesTelling(env, vanaf), productie ? mailsVandaag(env) : undefined, productie ? leesAccounts(env, vanaf) : undefined]);
-    return antwoord(pagina(rijen, periode, productie, mails, accounts));
+    const [rijen, mails, accounts, site, zone] = await Promise.all([
+      leesTelling(env, vanaf), productie ? mailsVandaag(env) : undefined, productie ? leesZone(env, 'sinds', vanaf) : undefined,
+      leesStappen(env, vanaf), productie ? leesZone(env, 'trechter', vanaf) : undefined,
+    ]);
+    return antwoord(pagina(rijen, periode, productie, mails, accounts, site, zone));
   } catch {
     console.error('Dashboard: teller werkt niet');
     return antwoord(omslag('Dashboard', '<h1>Even niet beschikbaar</h1>\n<p>De cijfers zijn nu niet beschikbaar. Probeer het straks opnieuw.</p>\n'), 503);
