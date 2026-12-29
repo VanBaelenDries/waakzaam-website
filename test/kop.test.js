@@ -16,9 +16,10 @@ function kop(naam) {
     .replace('href="#wachtlijst"', 'href="/#wachtlijst"');
 }
 
-test('elke pagina heeft dezelfde kop met menuknop en wachtlijstknop', () => {
+test('elke pagina heeft dezelfde kop met menuknop, wachtlijst en knop naar de gratis filmpjes', () => {
   const voorbeeld = kop('index.html');
   assert.match(voorbeeld, /class="menuknop"/);
-  assert.match(voorbeeld, /class="knop" href="\/#wachtlijst"/);
+  assert.match(voorbeeld, /class="knop" href="https:\/\/mijn\.waakzaam\.com\/"/);
+  assert.match(voorbeeld, /<a class="alleen-uitklap" href="\/#wachtlijst">Wachtlijst<\/a>/);
   for (const naam of paginas) assert.equal(kop(naam), voorbeeld, naam);
 });
