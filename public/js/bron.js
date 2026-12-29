@@ -1,10 +1,18 @@
 // Onthoudt via welke weg iemand op de site kwam (folder, poster of advertentie), zonder cookies
 // en zonder iets op het toestel te bewaren: de bron staat alleen in het webadres en gaat mee
-// in de links naar onze eigen pagina's. Ze wordt pas bewaard als iemand zich inschrijft.
+// in de links naar onze eigen pagina's en naar de webapp op mijn.waakzaam.com. Ze wordt pas bewaard als iemand zich inschrijft.
 //   /?bron=folder-hasselt                               -> folder-hasselt
 //   /?utm_source=google&utm_campaign=x&utm_content=y    -> google/x/y
 (function () {
   'use strict';
+
+  var ZONE = 'https://mijn.waakzaam.com/';
+  var zonelinks = document.querySelectorAll('a[href="' + ZONE + '"]');
+  // In een testversie van de site gaan de knoppen naar de testversie van de webapp.
+  if (/\.workers\.dev$/.test(location.hostname)) {
+    ZONE = 'https://waakzaam-klantenzone-test.vanbaelen-dries.workers.dev/';
+    zonelinks.forEach(function (a) { a.setAttribute('href', ZONE); });
+  }
 
   function schoon(waarde) {
     return (waarde || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
@@ -23,4 +31,5 @@
     if (u.origin !== location.origin) return;
     a.setAttribute('href', u.pathname + '?bron=' + bron + u.hash);
   });
+  zonelinks.forEach(function (a) { a.setAttribute('href', ZONE + '?bron=' + bron); });
 })();
