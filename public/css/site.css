@@ -521,12 +521,9 @@ form .knop { width: 100%; }
 }
 
 /* ---------- Gratis filmpjes, en Digitaal en Compleet via de wachtlijst (29 dec 2026) ---------- */
-.gsm .filmtitel { font: 800 20px/1.25 var(--titel); letter-spacing: -.02em; margin-bottom: 14px; }
-.film, .films .still { position: relative; display: block; }
-.film { margin-inline: -18px; }
-.film img, .films img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-.speel, .films .still::after { content: ''; position: absolute; right: 16px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #FFFFFF; background: var(--wz-blauw) url(/img/speel.svg) center / 28px no-repeat; }
-.held .uitleg { top: 436px; }
+.films .still { position: relative; display: block; }
+.films img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.films .still::after { content: ''; position: absolute; right: 16px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #FFFFFF; background: var(--wz-blauw) url(/img/speel.svg) center / 28px no-repeat; }
 .stappen.drietal { grid-template-columns: repeat(3, 1fr); }
 .filmkop { margin-top: clamp(40px, 5vw, 64px); }
 .films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 22px; }
@@ -552,14 +549,14 @@ form .knop { width: 100%; }
   .stappen.drietal h3 { padding-top: 9px; }
 }
 @media (max-width: 860px) {
-  .held .uitleg { top: 420px; }
   .prijzen > li > .vinkjes { margin-bottom: 24px; }
   .wachtzin { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) {
-  .films { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  .films { grid-template-columns: 1fr; gap: 16px; }
+  .films a { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: center; }
   .films .still { border-radius: 14px; }
-  .films .naam { font-size: 18px; line-height: 1.3; margin-top: 8px; }
+  .films .naam { font-size: 20px; line-height: 1.3; margin-top: 0; }
   .films .still::after { width: 42px; height: 42px; right: 8px; bottom: 8px; background-size: 22px; }
   .midden .knop, .wachtzin .knop { width: 100%; }
 }
