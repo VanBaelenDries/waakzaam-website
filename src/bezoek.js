@@ -1,7 +1,7 @@
 // Bepaalt of een verzoek een nieuw bezoek is, en via welke weg iemand kwam.
 // Hier komt niets uit dat naar een persoon verwijst: geen IP-adres, geen toestel, geen volledig webadres.
 
-const PAGINAS = new Set(['/', '/hoe-het-werkt', '/formules', '/veiligheid', '/vragen', '/contact', '/datalek', '/privacy', '/voorwaarden', '/gebruiksvoorwaarden']);
+const PAGINAS = new Set(['/', '/hoe-het-werkt', '/formules', '/veiligheid', '/vragen', '/contact', '/datalek', '/sms-van-bpost', '/valse-link', '/mama-nieuw-nummer', '/telefoon-van-je-bank', '/valse-mail', '/privacy', '/voorwaarden', '/gebruiksvoorwaarden']);
 const BOTS = /bot|crawl|spider|slurp|preview|scan|monitor|headless|lighthouse|facebookexternalhit|whatsapp|curl|wget|python|java\/|go-http|node|axios|https?:/i;
 
 const ZOEKMACHINES = /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant|startpage|brave|yandex)\.[a-z.]+$/;
