@@ -8,6 +8,7 @@ import { telOp } from './teller.js';
 import { DASHBOARD, dashboard } from './dashboard.js';
 import { LEZEN, SCHRIJVEN, ontvangAdvertenties, widgetCijfers } from './cijfers.js';
 import { gezondheid } from './gezond.js';
+import { mailruimte } from './mails.js';
 
 export { Teller } from './teller.js';
 
@@ -281,6 +282,7 @@ export default {
     if (url.pathname === '/api/wachtlijst') response = await wachtlijst(request, env, ctx);
     else if (url.pathname === '/api/contact') response = await contact(request, env);
     else if (url.pathname === '/api/gezond') response = antwoord(...await gezondheid(env, productie));
+    else if (url.pathname === '/api/mails') response = antwoord(...await mailruimte(env, productie));
     else if (url.pathname.startsWith(LEZEN)) response = antwoord(...await widgetCijfers(request, env, productie));
     else if (url.pathname.startsWith(SCHRIJVEN)) response = antwoord(...await ontvangAdvertenties(request, env));
     else if (url.pathname.startsWith('/api/')) response = antwoord(404, { ok: false, fout: 'Niet gevonden.' });

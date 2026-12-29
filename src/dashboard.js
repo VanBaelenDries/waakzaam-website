@@ -3,6 +3,7 @@
 // want deze code is openbaar.
 
 import { dagInBelgie, dagenTerug } from './bezoek.js';
+import { LIMIET, mailsVandaag } from './mails.js';
 import { leesTelling } from './teller.js';
 
 export const DASHBOARD = '/marketing-dashboard';
@@ -127,7 +128,11 @@ ${inhoud}</main>
 `;
 }
 
-export function pagina(rijen, periode, productie) {
+/** null = Brevo gaf geen aantal. Een testversie toont dit deel niet. */
+const mailregel = (mails) => (mails === null ? 'Het aantal mails is nu niet te lezen.'
+  : `Vandaag vertrokken er <strong>${getal(mails)}</strong> van de ${LIMIET} mails die per dag gratis zijn. Nieuwsmails tellen hier niet mee.`);
+
+export function pagina(rijen, periode, productie, mails) {
   const s = vatSamen(rijen);
   const beide = ['Bezoeken', 'Aanmeldingen'];
   const keuze = Object.entries(PERIODES).map(([d, naam]) => (Number(d) === periode
@@ -146,6 +151,8 @@ ${tabel('Kanaal', s.zonderLabel.map(([b, c]) => [kanaalnaam(b), c]), ['Bezoeken'
 ${s.paginas.length ? tabel('Pagina', s.paginas.map(([p, c]) => [PAGINANAMEN[p] || p, c]), ['Bezoeken']) : '<p>Nog geen bezoeken in deze periode.</p>'}
 ${periode === 1 ? '' : `<h2>Per week</h2>
 ${s.weken.length ? tabel('Week van', s.weken.map(([w, c]) => [datum(w), c]), beide) : '<p>Nog geen cijfers in deze periode.</p>'}
+`}${mails === undefined ? '' : `<h2>Mails via Brevo</h2>
+<p>${mailregel(mails)}</p>
 `}<h2>Zo lees je dit</h2>
 <ul>
 <li>Een bezoek is iemand die op de site binnenkomt. Verder klikken op de site telt niet opnieuw. Wie later terugkomt, telt wel opnieuw.</li>
@@ -245,7 +252,8 @@ export async function dashboard(request, env, productie) {
   const gevraagd = Number(url.searchParams.get('dagen'));
   const periode = PERIODES[gevraagd] ? gevraagd : 30;
   try {
-    return antwoord(pagina(await leesTelling(env, dagenTerug(dagInBelgie(), periode - 1)), periode, productie));
+    const [rijen, mails] = await Promise.all([leesTelling(env, dagenTerug(dagInBelgie(), periode - 1)), productie ? mailsVandaag(env) : undefined]);
+    return antwoord(pagina(rijen, periode, productie, mails));
   } catch {
     console.error('Dashboard: teller werkt niet');
     return antwoord(omslag('Dashboard', '<h1>Even niet beschikbaar</h1>\n<p>De cijfers zijn nu niet beschikbaar. Probeer het straks opnieuw.</p>\n'), 503);
