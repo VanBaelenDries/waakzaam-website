@@ -182,7 +182,7 @@ const OP_DE_SITE = 3; // zoveel stappen telt de website zelf
 const GENOEG = 30;
 
 // Zelfde vragen en volgorde als KORTE_TEST in de webapp. V-nummers van de vaste lijst, want de teksten staan niet in deze openbare repository.
-const TESTVRAGEN = [['g-chat-hotel', 'V021'], ['g-mail-melding', 'V019'], ['q-brief-energie', 'V013'], ['g-chat-stem', 'V023'], ['x-brief-politie-echt', 'V132']];
+const TESTVRAGEN = [['x-mail-rekeningnummer', 'V180'], ['x-telefoon-annuleren', 'V181'], ['x-site-kamp-echt', 'V182'], ['x-mail-toestel', 'V183'], ['x-mail-streepje', 'V184']];
 
 /** De korte test "Hoe waakzaam ben jij?": hoeveel mensen deden mee, hoeveel kwamen via een doorgestuurde link, en welke vraag is te makkelijk? */
 export function testdeel(site, zone) {

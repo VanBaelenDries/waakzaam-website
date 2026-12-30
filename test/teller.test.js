@@ -255,7 +255,7 @@ test('dashboard: waar haken bezoekers af', () => {
 
 test('de korte test op het dashboard: via doorsturen, en per vraag hoe moeilijk ze is', () => {
   const r = (stap, aantal, bron = 'alle') => ({ stap, bron, aantal });
-  const h = testdeel([r('deel', 2, 'google/<b>')], [r('testzien', 10, 'gedeeld'), r('testzien', 5, 'folder'), r('testklaar', 4, 'gedeeld'), r('testdeel', 3, 'folder'), r('goed-g-chat-hotel', 3), r('fout-g-chat-hotel', 1)]);
-  assert.match(h, /Opende de test<\/th><td class="getal">10<\/td><td class="getal">15</); assert.match(h, /<strong>5<\/strong> keer doorgestuurd/); assert.match(h, /V021: 75% juist/); assert.ok(!h.includes('<b>'));
+  const h = testdeel([r('deel', 2, 'google/<b>')], [r('testzien', 10, 'gedeeld'), r('testzien', 5, 'folder'), r('testklaar', 4, 'gedeeld'), r('testdeel', 3, 'folder'), r('goed-x-site-kamp-echt', 3), r('fout-x-site-kamp-echt', 1)]);
+  assert.match(h, /Opende de test<\/th><td class="getal">10<\/td><td class="getal">15</); assert.match(h, /<strong>5<\/strong> keer doorgestuurd/); assert.match(h, /V182: 75% juist/); assert.ok(!h.includes('<b>'));
   assert.equal(testdeel([], []), ''); assert.equal(testdeel([], undefined), ''); assert.equal(testdeel([], null), '');
 });
