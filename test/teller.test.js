@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker, { Teller } from '../src/index.js';
 import { dagInBelgie, dagenTerug } from '../src/bezoek.js';
 import { telOp } from '../src/teller.js';
-import { accountdeel, kanaalnaam, pagina, vatSamen, wegdeel } from '../src/dashboard.js';
+import { accountdeel, kanaalnaam, pagina, testdeel, vatSamen, wegdeel } from '../src/dashboard.js';
 
 const CHROME = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
 
@@ -248,7 +248,14 @@ test('dashboard: waar haken bezoekers af', () => {
   const r = (stap, aantal, bron = 'google/gratis-2027/zelf') => ({ stap, bron, aantal });
   const site = [r('bezoek', 40), r('bezoek', 10, '~rechtstreeks'), r('bleef', 30), r('klik', 25), r('formulier', 3), r('inschrijving', 1)], zone = [r('scherm', 24), r('mail', 6), r('code', 5), r('juist', 4), r('account', 4), r('film', 3), r('spam', 2)];
   const h = wegdeel(site, zone);
-  assert.match(h, /“Kwam op waakzaam.com” \(<strong>50<\/strong>\) naar “Drukte op een knop naar de filmpjes” \(<strong>25</); assert.match(h, /Zag het aanmeldscherm<\/th><td class="getal">24<br><small>60%<\/small><\/td><td class="getal">24<br><small>48%/);
+  assert.match(h, /“Kwam op waakzaam.com” \(<strong>50<\/strong>\) naar “Drukte op een knop naar de filmpjes of de test” \(<strong>25</); assert.match(h, /Zag het aanmeldscherm<\/th><td class="getal">24<br><small>60%<\/small><\/td><td class="getal">24<br><small>48%/);
   assert.match(h, /<summary>Zelf leren herkennen<\/summary>/); assert.match(h, /<strong>2<\/strong> bezoekers laadde de spamcontrole niet/);
   assert.match(wegdeel([r('bezoek', 5)], []), /te weinig bezoeken/); assert.match(wegdeel(site, null), /nu niet te lezen/); assert.doesNotMatch(wegdeel(site, undefined), /aanmeldscherm/); assert.ok(!wegdeel([r('bezoek', 1, 'google/<b>')], []).includes('<b>'));
+});
+
+test('de korte test op het dashboard: via doorsturen, en per vraag hoe moeilijk ze is', () => {
+  const r = (stap, aantal, bron = 'alle') => ({ stap, bron, aantal });
+  const h = testdeel([r('deel', 2, 'google/<b>')], [r('testzien', 10, 'gedeeld'), r('testzien', 5, 'folder'), r('testklaar', 4, 'gedeeld'), r('testdeel', 3, 'folder'), r('goed-x-site-kamp-echt', 3), r('fout-x-site-kamp-echt', 1)]);
+  assert.match(h, /Opende de test<\/th><td class="getal">10<\/td><td class="getal">15</); assert.match(h, /<strong>5<\/strong> keer doorgestuurd/); assert.match(h, /V182: 75% juist/); assert.ok(!h.includes('<b>'));
+  assert.equal(testdeel([], []), ''); assert.equal(testdeel([], undefined), ''); assert.equal(testdeel([], null), '');
 });

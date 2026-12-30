@@ -168,7 +168,7 @@ ${nieuw && (periode === 7 || periode === 30) ? `<h3>Per dag</h3>\n${tabel('Dag',
 const WEG = [
   ['bezoek', 'Kwam op waakzaam.com'],
   ['bleef', 'Bleef minstens 10 seconden'],
-  ['klik', 'Drukte op een knop naar de filmpjes'],
+  ['klik', 'Drukte op een knop naar de filmpjes of de test'],
   ['proef', 'Startte een filmpje zonder account'],
   ['proefvraag', 'Beantwoordde daar de testvraag'],
   ['scherm', 'Zag het aanmeldscherm'],
@@ -180,6 +180,23 @@ const WEG = [
 ];
 const OP_DE_SITE = 3; // zoveel stappen telt de website zelf
 const GENOEG = 30;
+
+// Zelfde vragen en volgorde als KORTE_TEST in de webapp. V-nummers van de vaste lijst, want de teksten staan niet in deze openbare repository.
+const TESTVRAGEN = [['x-mail-rekeningnummer', 'V180'], ['x-telefoon-annuleren', 'V181'], ['x-site-kamp-echt', 'V182'], ['x-mail-toestel', 'V183'], ['x-mail-streepje', 'V184']];
+
+/** De korte test "Hoe waakzaam ben jij?": hoeveel mensen deden mee, hoeveel kwamen via een doorgestuurde link, en welke vraag is te makkelijk? */
+export function testdeel(site, zone) {
+  if (!zone) return '';
+  const tel = (stap, past = () => true) => zone.reduce((n, r) => (r.stap === stap && past(r.bron) ? n + r.aantal : n), 0);
+  const gedeeld = (bron) => bron.split('/')[0] === 'gedeeld', stappen = [['testzien', 'Opende de test'], ['test', 'Begon eraan'], ['testklaar', 'Deed alle vragen']];
+  const site_ = site.reduce((n, r) => (r.stap === 'deel' ? n + r.aantal : n), 0);
+  if (!tel('testzien') && !site_) return '';
+  const vragen = TESTVRAGEN.map(([id, ref]) => [ref, tel(`goed-${id}`), tel(`fout-${id}`)]).filter(([, g, f]) => g + f);
+  return `<h2>Korte test: hoe waakzaam ben jij?</h2>
+${tabel('Stap', stappen.map(([s, naam]) => [naam, [tel(s, gedeeld), tel(s)]]), ['Via doorsturen', 'Iedereen'])}
+<p>De test werd ${enkel(tel('testdeel') + site_, 'keer', 'keer')} doorgestuurd: <strong>${getal(tel('testdeel'))}</strong> na de test en <strong>${getal(site_)}</strong> vanaf de homepagina.</p>
+${vragen.length ? `<h3>Hoe moeilijk zijn de vragen?</h3>\n${tabel('Vraag', vragen.map(([ref, g, f]) => [`${ref}: ${Math.round((g / (g + f)) * 100)}% juist`, [g, f]]), ['Juist', 'Fout'])}\n` : ''}`;
+}
 
 /** Hoe ver geraken bezoekers? site en zone: [{ stap, bron, aantal }]. zone null = niet te lezen, undefined = testversie. */
 export function wegdeel(site, zone) {
@@ -221,7 +238,7 @@ export function pagina(rijen, periode, productie, mails, accounts, site = [], zo
   return omslag('Marketing-dashboard', `<h1>Bezoeken en aanmeldingen</h1>
 ${productie ? '' : '<p><strong>Dit is een testversie.</strong> Ze telt alleen bezoeken aan deze testversie, niet aan waakzaam.com.</p>\n'}<p>Periode: ${keuze}</p>
 <p><strong>${getal(s.totaal[0])}</strong> bezoeken en <strong>${getal(s.totaal[1])}</strong> aanmeldingen voor de wachtlijst.</p>
-${wegdeel(site, zone)}${accountdeel(accounts, periode)}<h2>Via je folder of een advertentie</h2>
+${wegdeel(site, zone)}${testdeel(site, zone)}${accountdeel(accounts, periode)}<h2>Via je folder of een advertentie</h2>
 ${tabel('Kanaal', s.metLabel.map(([b, c]) => [kanaalnaam(b), c]), beide)}
 <h3>Google-advertenties per groep</h3>
 ${tabel('Groep', s.google.map(([b, c]) => [kanaalnaam(b), c]), beide)}
