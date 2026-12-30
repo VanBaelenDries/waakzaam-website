@@ -7,11 +7,14 @@
   'use strict';
 
   var ZONE = 'https://mijn.waakzaam.com/';
-  var zonelinks = document.querySelectorAll('a[href="' + ZONE + '"]');
+  // Elke link houdt zijn eigen pagina, bijvoorbeeld les/pakje voor precies dat filmpje.
+  var zonelinks = Array.prototype.map.call(document.querySelectorAll('a[href^="' + ZONE + '"]'), function (a) {
+    return { a: a, pad: a.getAttribute('href').slice(ZONE.length) };
+  });
   // In een testversie van de site gaan de knoppen naar de testversie van de webapp.
   if (/\.workers\.dev$/.test(location.hostname)) {
     ZONE = 'https://waakzaam-klantenzone-test.vanbaelen-dries.workers.dev/';
-    zonelinks.forEach(function (a) { a.setAttribute('href', ZONE); });
+    zonelinks.forEach(function (l) { l.a.setAttribute('href', ZONE + l.pad); });
   }
 
   function schoon(waarde) {
@@ -31,5 +34,5 @@
     if (u.origin !== location.origin) return;
     a.setAttribute('href', u.pathname + '?bron=' + bron + u.hash);
   });
-  zonelinks.forEach(function (a) { a.setAttribute('href', ZONE + '?bron=' + bron); });
+  zonelinks.forEach(function (l) { l.a.setAttribute('href', ZONE + l.pad + '?bron=' + bron); });
 })();

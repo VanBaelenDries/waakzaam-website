@@ -594,3 +594,35 @@ form .knop { width: 100%; }
 .hulplinks a { display: flex; align-items: center; height: 100%; min-height: 72px; padding: 16px 22px; background: #FFFFFF; border: 1px solid var(--lijn); border-radius: 16px; font-weight: 600; text-decoration: none; }
 .hulplinks a:hover { border-color: var(--wz-blauw); text-decoration: underline; }
 @media (max-width: 700px) { .hulplinks { grid-template-columns: 1fr; } }
+
+/* ---------- Korte test "Hoe waakzaam ben jij?" ---------- */
+.testvlak { padding-block: clamp(48px, 6vw, 84px); }
+.testvlak .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.testvlak h2 { font-size: clamp(34px, 4.4vw, 54px); }
+.testvlak h2 span { color: var(--wz-groen-licht); }
+.testvlak .inleiding { margin-top: 16px; }
+.testvlak [hidden] { display: none; }
+.deelkeuze { margin-top: 26px; }
+.deelkeuze ul { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 14px; }
+.deelkeuze [role="status"] { font-weight: 600; overflow-wrap: anywhere; }
+.testkaart { display: block; text-decoration: none; transition: transform .15s; background: #FFFFFF; color: var(--wz-inkt); border-radius: 26px; padding: 30px; box-shadow: 12px 14px 0 var(--schaduw); }
+.testkaart .titel { font-size: 32px; margin-block: 20px 18px; }
+.testkaart span { display: block; }
+.testkaart .voortgang { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.testkaart .voortgang span { height: 8px; border-radius: 4px; background: var(--wz-rand); }
+.testkaart .voortgang span:first-child { background: var(--wz-groen); }
+.testkaart .regels { background: var(--wz-mist); border-radius: 18px; padding: 22px; }
+.testkaart .regels span { height: 12px; border-radius: 6px; background: var(--wz-rand-invoer); }
+.testkaart .regels span + span { margin-top: 12px; }
+.testkaart .regels span:last-child { width: 62%; }
+.testkaart .kies { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; text-align: center; font: 800 22px/1.2 var(--titel); }
+.testkaart .kies span { border-radius: 14px; padding: 15px 0; background: var(--wz-blauw); color: #FFFFFF; }
+.testkaart .kies span:last-child { background: var(--wz-groen-licht); color: var(--wz-inkt); }
+.testkaart:hover { transform: translateY(-4px); }
+.testkaart:hover .kies span:first-child { background: var(--wz-blauw-hover, #122C78); }
+@media (prefers-reduced-motion: reduce) { .testkaart, .testkaart:hover { transition: none; transform: none; } }
+@media (max-width: 860px) {
+  .testvlak .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .testkaart { max-width: 520px; padding: 24px; box-shadow: 8px 10px 0 var(--schaduw); }
+}
+@media (max-width: 600px) { .testvlak .knop { width: 100%; } .deelkeuze li { width: 100%; } }

@@ -167,7 +167,7 @@ async function stap(request, env, ctx) {
   const geweigerd = controleerVerzoek(request, url);
   if (geweigerd) return geweigerd;
   const x = await request.json().catch(() => null);
-  if (!['bleef', 'klik', 'formulier'].includes(x?.stap) || !isPagina(x.pagina)) return antwoord(400, { ok: false, fout: 'Onbekende stap.' });
+  if (!['bleef', 'klik', 'formulier', 'deel'].includes(x?.stap) || !isPagina(x.pagina)) return antwoord(400, { ok: false, fout: 'Onbekende stap.' });
   if (env.STAPREM && !(await env.STAPREM.limit({ key: request.headers.get('CF-Connecting-IP') || 'onbekend' }).catch(() => ({ success: true }))).success) return antwoord(429, { ok: false, fout: REM_FOUT });
   if (!isBot(request)) telOp(env, ctx, { dag: dagInBelgie(), stap: x.stap, bron: schoonLabel(x.bron) || 'onbekend', pagina: x.pagina }, '/stap');
   return antwoord(200, { ok: true });
