@@ -6,7 +6,7 @@
   if (!knop || !test) return;
   // bron.js zorgde er al voor dat een testversie van de site naar de testversie van de webapp gaat.
   var link = new URL('/test?bron=gedeeld', test.href).href;
-  var tekst = 'Hoe waakzaam ben jij? Vijf berichten, en jij kiest: vals of echt? Ze zijn moeilijk. Doe jij ook mee? Het is gratis en je hebt geen account nodig.';
+  var tekst = 'Hoe waakzaam ben jij? Test of je de technieken van oplichters kan herkennen. Ik deed de gratis test van Waakzaam, doe je ook mee?';
   var alles = tekst + '\n' + link, gsm = navigator.share && window.matchMedia('(pointer: coarse)').matches;
   function klaar() { if (window.waakzaamTel) window.waakzaamTel('deel'); }
   function toon() { keuze.hidden = false; knop.setAttribute('aria-expanded', 'true'); }
