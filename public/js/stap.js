@@ -16,6 +16,8 @@
     } catch (e) { /* tellen mag nooit iets stukmaken */ }
   }
 
+  window.waakzaamTel = tel; // voor deel.js
+
   // Alleen op de pagina waar iemand binnenkomt, en alleen terwijl ze in beeld staat.
   var intern = document.referrer.indexOf(location.origin + '/') === 0;
   if (!intern) {

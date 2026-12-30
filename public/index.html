@@ -27,6 +27,7 @@
 <script src="/js/anker.js" defer></script>
 <script src="/js/bron.js" defer></script>
 <script src="/js/stap.js" defer></script>
+<script src="/js/deel.js" defer></script>
 <script src="/js/menu.js" defer></script>
 <script src="/js/mail.js" defer></script>
 <script src="/js/spamcontrole.js" defer></script>
@@ -80,7 +81,7 @@
       <p class="inleiding">Bekijk gratis korte filmpjes over de technieken van oplichters. Na elk filmpje los je een testvraag op, en zie je meteen waar je op kan letten. Zo wordt herkennen een reflex.</p>
       <div class="knoppen">
         <a class="knop licht" href="https://mijn.waakzaam.com/">Bekijk de gratis filmpjes</a>
-        <a class="knop open" href="#hoe">Hoe werkt het?</a>
+        <a class="knop open" href="#test">Test jezelf</a>
       </div>
       <ul class="beloften">
         <li><svg class="ico" aria-hidden="true"><use href="/img/iconen.svg#wereld"/></svg>Gegevens in Europa</li>
@@ -138,6 +139,35 @@
       <li><a href="https://mijn.waakzaam.com/les/mama"><span class="still"><img src="/img/films/mama.webp" width="640" height="640" loading="lazy" alt=""></span><span class="naam">Hallo mama, nieuw nummer</span></a></li>
     </ul>
     <p class="midden"><a class="knop" href="https://mijn.waakzaam.com/">Bekijk alle gratis filmpjes</a></p>
+  </div>
+</section>
+
+<section id="test" class="blauwvlak testvlak">
+  <div class="wrap">
+    <div>
+      <p class="label">Korte test, zonder account</p>
+      <h2>Hoe <span>waakzaam</span> ben jij?</h2>
+      <p class="inleiding">Je krijgt vijf van onze moeilijkste berichten. Jij kiest telkens: vals of echt? Na elke vraag lees je waarom, en op het einde zie je je score.</p>
+      <div class="knoppen">
+        <a id="testknop" class="knop licht" href="https://mijn.waakzaam.com/test">Doe de test</a>
+        <button id="deelknop" class="knop open" type="button" aria-controls="deelkeuze" hidden>Stuur de test door</button>
+      </div>
+      <div id="deelkeuze" class="deelkeuze" hidden>
+        <p>Wie daag jij uit? Zet er zelf een woordje bij, dan weet de ander dat het van jou komt.</p>
+        <ul>
+          <li><a id="deel-whatsapp" class="knop licht" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Via WhatsApp</a></li>
+          <li><a id="deel-mail" class="knop licht" href="mailto:">Via mail</a></li>
+          <li><button id="deel-kopie" class="knop licht" type="button">Kopieer het bericht</button></li>
+        </ul>
+        <p id="deelmelding" role="status"></p>
+      </div>
+    </div>
+    <div class="testkaart" aria-hidden="true">
+      <p class="voortgang"><span></span><span></span><span></span><span></span><span></span></p>
+      <p class="titel">Vals of echt?</p>
+      <p class="regels"><span></span><span></span><span></span></p>
+      <p class="kies"><span>Vals</span><span>Echt</span></p>
+    </div>
   </div>
 </section>
 
