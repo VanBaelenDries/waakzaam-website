@@ -169,12 +169,14 @@ const WEG = [
   ['bezoek', 'Kwam op waakzaam.com'],
   ['bleef', 'Bleef minstens 10 seconden'],
   ['klik', 'Drukte op een knop naar de filmpjes'],
+  ['proef', 'Startte een filmpje zonder account'],
+  ['proefvraag', 'Beantwoordde daar de testvraag'],
   ['scherm', 'Zag het aanmeldscherm'],
   ['mail', 'Begon een e-mailadres in te vullen'],
   ['code', 'Vroeg een code'],
   ['juist', 'Vulde de juiste code in'],
   ['account', 'Maakte een account'],
-  ['film', 'Startte het eerste filmpje'],
+  ['film', 'Startte een filmpje met het nieuwe account'],
 ];
 const OP_DE_SITE = 3; // zoveel stappen telt de website zelf
 const GENOEG = 30;
