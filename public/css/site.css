@@ -200,6 +200,10 @@ ul.kanalen { margin-top: 0; padding: 0; background: none; border-radius: 0; }
 .prijzen h3 { font-size: 24px; }
 .prijzen .bedrag { font: 800 clamp(30px, 3.1vw, 38px)/1.2 var(--titel); letter-spacing: -.025em; color: var(--wz-blauw); margin: 10px 0 22px; padding-bottom: 22px; border-bottom: 1px solid var(--lijn); }
 .prijzen .bedrag small { font: 600 18px/1.3 Inter, sans-serif; letter-spacing: 0; color: var(--wz-leisteen); }
+.prijzen .bedrag .jaar { display: block; margin-top: 4px; font-size: 20px; }
+.prijzen .bedrag .spaar { display: block; margin-top: 6px; font-weight: 400; }
+@media (min-width: 901px) { .prijzen .bedrag { min-height: calc(1.2em + 83px); } }
+.onder-tabel { margin-top: 20px; }
 .prijzen .top { position: relative; background: var(--wz-inkt); color: #FFFFFF; margin-block: -18px; border-radius: 26px; padding-block: calc(clamp(26px, 3vw, 40px) + 18px); }
 .prijzen .top .looptijd { color: var(--wz-tekst-op-donker); }
 .prijzen .top .bedrag { color: #FFFFFF; border-color: #333E61; }
@@ -311,7 +315,7 @@ form { display: grid; gap: 24px; }
 fieldset { border: 0; }
 .keuzes { display: grid; gap: 10px; }
 .keuzes.per2 { grid-template-columns: 1fr 1fr; }
-.keuze { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--wz-rand-invoer); border-radius: 12px; padding: 11px 14px; font-size: 17px; line-height: 1.35; cursor: pointer; }
+.keuze { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--wz-rand-invoer); border-radius: 12px; padding: 11px 14px; font-size: 18px; line-height: 1.35; cursor: pointer; }
 .keuze:hover { border-color: var(--wz-blauw); }
 .keuze:has(input:checked) { border-color: var(--wz-blauw); background: var(--wz-blauw-tint); box-shadow: inset 0 0 0 1px var(--wz-blauw); }
 .korting { display: block; margin-top: 8px; background: var(--wz-groen-tint); color: var(--wz-inkt); border-radius: 10px; padding: 9px 12px; }
