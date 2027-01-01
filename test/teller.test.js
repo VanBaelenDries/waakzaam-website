@@ -257,5 +257,9 @@ test('de korte test op het dashboard: via doorsturen, en per vraag hoe moeilijk 
   const r = (stap, aantal, bron = 'alle') => ({ stap, bron, aantal });
   const h = testdeel([r('deel', 2, 'google/<b>')], [r('testzien', 10, 'gedeeld'), r('testzien', 5, 'folder'), r('testklaar', 4, 'gedeeld'), r('testdeel', 3, 'folder'), r('goed-x-site-kamp-echt', 3), r('fout-x-site-kamp-echt', 1)]);
   assert.match(h, /Opende de test<\/th><td class="getal">10<\/td><td class="getal">15</); assert.match(h, /<strong>5<\/strong> keer doorgestuurd/); assert.match(h, /V182: 75% juist/); assert.ok(!h.includes('<b>'));
+  assert.ok(!h.includes('Facebook'));
+  const f = testdeel([], [r('testzien', 9, 'facebook/test-2027/adres'), r('testklaar', 2, 'facebook/test-2027/adres'), r('testzien', 8, 'facebook/test-2027/score'), r('test', 7, 'facebook/test-2027/score'), r('testklaar', 6, 'facebook/test-2027/score'), r('testdeel', 1, 'facebook/test-2027/score'), r('testzien', 1, 'facebook/<b>')]);
+  assert.match(f, /Hoe waakzaam ben jij\?<\/th><td class="getal">8<\/td><td class="getal">7<\/td><td class="getal">6<\/td><td class="getal">1</);
+  assert.ok(f.indexOf('ben jij?</th>') < f.indexOf('het verschil?</th>')); assert.ok(!f.includes('<b>'));
   assert.equal(testdeel([], []), ''); assert.equal(testdeel([], undefined), ''); assert.equal(testdeel([], null), '');
 });
