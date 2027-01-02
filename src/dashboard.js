@@ -39,6 +39,7 @@ const FACEBOOK = {
   'facebook/test-2027/score': 'Hoe waakzaam ben jij?',
   'facebook/test-2027/adres': 'Zie jij het verschil?',
   'facebook/test-2027/doorsturen': 'Wie is thuis het meest waakzaam?',
+  'facebook/test-2027/ai': 'Wie is thuis het meest waakzaam? (beeld van Meta AI)',
 };
 // De campagne van december 2026, voor de wachtlijst. Ze blijft leesbaar, zodat Dries beide kan vergelijken.
 const oud = (namen) => Object.fromEntries(Object.entries(namen).map(([k, v]) => [k.replace('/gratis-2027/', '/wachtlijst-2027/'), `${v} (oud)`]));
