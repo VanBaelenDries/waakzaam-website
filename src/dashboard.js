@@ -33,6 +33,14 @@ const SITELINKS = {
   'google/gratis-2027/sitelink-veiligheid': 'Extra link: Veiligheid',
   'google/gratis-2027/sitelink-vragen': 'Extra link: Vragen',
 };
+// Facebook-advertenties voor de korte test (januari 2027). Ze gaan rechtstreeks naar mijn.waakzaam.com/test?bron=facebook/test-2027/...
+const FACEBOOK = {
+  'facebook/test-2027/bericht': 'Zou jij hierop klikken?',
+  'facebook/test-2027/score': 'Hoe waakzaam ben jij?',
+  'facebook/test-2027/adres': 'Zie jij het verschil?',
+  'facebook/test-2027/doorsturen': 'Wie is thuis het meest waakzaam?',
+  'facebook/test-2027/ai': 'Wie is thuis het meest waakzaam? (beeld van Meta AI)',
+};
 // De campagne van december 2026, voor de wachtlijst. Ze blijft leesbaar, zodat Dries beide kan vergelijken.
 const oud = (namen) => Object.fromEntries(Object.entries(namen).map(([k, v]) => [k.replace('/gratis-2027/', '/wachtlijst-2027/'), `${v} (oud)`]));
 const OUDE_CAMPAGNE = { ...oud(GROEPEN), ...oud(SITELINKS) };
@@ -46,7 +54,7 @@ const getal = (n) => n.toLocaleString('nl-BE');
 const datum = (dag) => new Date(`${dag}T12:00:00Z`).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 export function kanaalnaam(bron) {
-  const bekend = ZONDER_LABEL[bron] || GROEPEN[bron] || SITELINKS[bron] || OUDE_CAMPAGNE[bron];
+  const bekend = ZONDER_LABEL[bron] || GROEPEN[bron] || SITELINKS[bron] || OUDE_CAMPAGNE[bron] || (FACEBOOK[bron] && `Facebook: ${FACEBOOK[bron]}`);
   if (bekend) return bekend;
   if (bron === '~overige') return 'Overige labels';
   if (bron === 'onbekend') return 'Zonder folder of advertentie';
@@ -191,11 +199,14 @@ export function testdeel(site, zone) {
   const gedeeld = (bron) => bron.split('/')[0] === 'gedeeld', stappen = [['testzien', 'Opende de test'], ['test', 'Begon eraan'], ['testklaar', 'Deed alle vragen']];
   const site_ = site.reduce((n, r) => (r.stap === 'deel' ? n + r.aantal : n), 0);
   if (!tel('testzien') && !site_) return '';
+  const facebook = (bron) => bron.split('/')[0] === 'facebook', is = (b) => (x) => x === b;
+  const perAdvertentie = [...new Set(zone.filter((r) => facebook(r.bron) && (r.stap === 'testdeel' || stappen.some(([s]) => s === r.stap))).map((r) => r.bron))]
+    .map((b) => [FACEBOOK[b] || kanaalnaam(b), [...stappen.map(([s]) => tel(s, is(b))), tel('testdeel', is(b))]]).sort((a, b) => b[1][2] - a[1][2]);
   const vragen = TESTVRAGEN.map(([id, ref]) => [ref, tel(`goed-${id}`), tel(`fout-${id}`)]).filter(([, g, f]) => g + f);
   return `<h2>Korte test: hoe waakzaam ben jij?</h2>
 ${tabel('Stap', stappen.map(([s, naam]) => [naam, [tel(s, gedeeld), tel(s)]]), ['Via doorsturen', 'Iedereen'])}
 <p>De test werd ${enkel(tel('testdeel') + site_, 'keer', 'keer')} doorgestuurd: <strong>${getal(tel('testdeel'))}</strong> na de test en <strong>${getal(site_)}</strong> vanaf de homepagina.</p>
-${vragen.length ? `<h3>Hoe moeilijk zijn de vragen?</h3>\n${tabel('Vraag', vragen.map(([ref, g, f]) => [`${ref}: ${Math.round((g / (g + f)) * 100)}% juist`, [g, f]]), ['Juist', 'Fout'])}\n` : ''}`;
+${perAdvertentie.length ? `<h3>Facebook-advertenties voor de test</h3>\n${tabel('Advertentie', perAdvertentie, ['Opende', 'Begon', 'Deed alles', 'Stuurde door'])}\n` : ''}${vragen.length ? `<h3>Hoe moeilijk zijn de vragen?</h3>\n${tabel('Vraag', vragen.map(([ref, g, f]) => [`${ref}: ${Math.round((g / (g + f)) * 100)}% juist`, [g, f]]), ['Juist', 'Fout'])}\n` : ''}`;
 }
 
 /** Hoe ver geraken bezoekers? site en zone: [{ stap, bron, aantal }]. zone null = niet te lezen, undefined = testversie. */
