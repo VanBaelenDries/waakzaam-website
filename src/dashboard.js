@@ -46,7 +46,9 @@ const oud = (namen) => Object.fromEntries(Object.entries(namen).map(([k, v]) => 
 const OUDE_CAMPAGNE = { ...oud(GROEPEN), ...oud(SITELINKS) };
 const PAGINANAMEN = {
   '/': 'Startpagina', '/hoe-het-werkt': 'Hoe het werkt', '/formules': 'Formules', '/veiligheid': 'Veiligheid',
-  '/vragen': 'Vragen', '/contact': 'Contact', '/datalek': 'Datalek', '/privacy': 'Privacyverklaring', '/voorwaarden': 'Voorwaarden', '/gebruiksvoorwaarden': 'Gebruiksvoorwaarden',
+  '/vragen': 'Vragen', '/contact': 'Contact', '/datalek': 'Datalek',
+  '/sms-van-bpost': 'Hulp: sms van bpost', '/valse-link': 'Hulp: valse link', '/mama-nieuw-nummer': 'Hulp: nieuw nummer', '/telefoon-van-je-bank': 'Hulp: telefoon van je bank', '/valse-mail': 'Hulp: valse mail',
+  '/privacy': 'Privacyverklaring', '/voorwaarden': 'Voorwaarden', '/gebruiksvoorwaarden': 'Gebruiksvoorwaarden',
 };
 
 const veilig = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

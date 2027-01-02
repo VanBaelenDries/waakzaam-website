@@ -567,6 +567,38 @@ form .knop { width: 100%; }
 /* De wachtlijst staat enkel in het uitklapmenu: op een breed scherm past ze niet naast de rest. */
 @media (min-width: 1161px) { .kop .menu .alleen-uitklap { display: none; } }
 
+/* ---------- Hulppagina's met een kort antwoord bovenaan (30 dec 2026) ---------- */
+.kopvlak .kortantwoord { margin: 24px 0 0; }
+.kopvlak .kortantwoord + .inleiding { margin-top: 6px; }
+.hulptekst { max-width: 800px; }
+.hulptekst > h2 { font-size: clamp(25px, 2.5vw, 31px); margin: 48px 0 16px; }
+.hulptekst > h2:first-child { margin-top: 0; }
+.hulptekst > p, .gevallen p { color: var(--wz-leisteen); max-width: 66ch; }
+.hulptekst > p + p, .gevallen p + p, .hulptekst .cadeau p + p { margin-top: 12px; }
+.hulptekst > :is(.vinkjes, .letop), .hulptekst > :is(.vinkjes, .letop) + p, .hulptekst > .stappen + p { margin-top: 16px; }
+.hulptekst > .stappen { margin-top: 24px; }
+.hulptekst > .stappen li { padding-bottom: 28px; }
+.gevallen { border-top: 1px solid var(--lijn); }
+.gevallen h3 { margin-top: 24px; margin-bottom: 6px; }
+.gevallen { padding-bottom: 24px; border-bottom: 1px solid var(--lijn); }
+.voorbeeld { background: var(--wz-mist); border-radius: 24px; padding: clamp(20px, 3vw, 32px); margin-bottom: 20px; }
+.voorbeeld .bericht { max-width: 520px; background: #FFFFFF; border: 1px solid var(--lijn); border-radius: 20px 20px 20px 5px; padding: 18px 22px; }
+.voorbeeld .bericht p + p { margin-top: 10px; }
+.voorbeeld .van { font-weight: 700; color: var(--wz-grijsblauw); }
+.voorbeeld .bericht span { color: var(--wz-blauw); text-decoration: underline; text-underline-offset: 3px; }
+.voorbeeld figcaption { margin-top: 16px; color: var(--wz-leisteen); max-width: 62ch; }
+.hulptekst .letop li { position: relative; padding-left: 28px; }
+.hulptekst .letop li + li { margin-top: 10px; }
+.hulptekst .letop li::before { content: ''; position: absolute; left: 4px; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--wz-blauw); }
+.meerhulp { margin-top: clamp(40px, 5vw, 64px); }
+.meerhulp h2 { font-size: clamp(23px, 2.2vw, 28px); margin-bottom: 8px; }
+.meerhulp a { display: block; padding: 14px 0; font-weight: 600; }
+.herkomst { margin-top: 32px; }
+.hulplinks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.hulplinks a { display: flex; align-items: center; height: 100%; min-height: 72px; padding: 16px 22px; background: #FFFFFF; border: 1px solid var(--lijn); border-radius: 16px; font-weight: 600; text-decoration: none; }
+.hulplinks a:hover { border-color: var(--wz-blauw); text-decoration: underline; }
+@media (max-width: 700px) { .hulplinks { grid-template-columns: 1fr; } }
+
 /* ---------- Korte test "Hoe waakzaam ben jij?" ---------- */
 .testvlak { padding-block: clamp(48px, 6vw, 84px); }
 .testvlak .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
